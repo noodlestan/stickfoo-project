@@ -21,7 +21,6 @@ _backlog/           — project-level plans, instructions, and reports
 _records/           — project, repository, namespace, and license records
 _roadmap/           — project roadmap and architect briefing
 metro/apps/one/     — Metro One planning artefacts
-metro/apps/one/knowledge/ — Metro One knowledge, planning, research, and decisions
 ```
 
 ## Records Management
@@ -32,17 +31,6 @@ Records are co-located with the resources they describe in `_records/` directori
 - **Repository:** `_records/repository.art`
 - **Namespace:** `_records/namespace.art`
 - **License:** `_records/license.art`
-
-## Conventions
-
-This repository follows strict conventions.
-
-Read the convention indexes listed below and follow them when planning and executing work.
-
-The following conventions apply to all planning artefacts in this repository:
-
-- `./node_modules/@noodlestan/conventions-typescript/art/index.md` — TypeScript conventions.
-- `./node_modules/@noodlestan/conventions-unit-tests/art/index.md` — Unit Test conventions.
 
 ## Workflows
 
@@ -57,10 +45,11 @@ Projects in this repository use the following workflows:
 
 ### Roadmapping
 
-This repository maintains one project-level roadmap:
+This repository maintains a project-wide roadmap and a roadmap for each implementation application:
 
 - The roadmap lives at `_roadmap/` with subdirectories such as `/3-now` and `/4-next/`.
 - The short-term roadmapping focus is captured in `_roadmap/_parking-lot.md`.
+- Example application roadmap: Metro One at `metro/apps/one/_roadmap/`.
 
 ### Planning Work
 

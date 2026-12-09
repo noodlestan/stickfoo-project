@@ -1,0 +1,15 @@
+{
+  "name": "noodlestan/stickfoo-project",
+  "private": true,
+  "artDependencies": [
+    {
+      "type": "implementation",
+      "package": "@stickfoo/metro-one",
+      "url": "https://github.com/noodlestan/stickfoo-metro.git",
+      "directory": "apps/one",
+      "roles": [
+        "primary"
+      ]
+    }
+  ]
+}

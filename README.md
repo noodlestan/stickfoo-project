@@ -17,6 +17,7 @@ Planning repository containing the Stickfoo project roadmap and application back
 ### Scripts
 
 - **$** `npm run lint` — Check planning artefacts with Prettier.
+- **$** `npm run lint:fix` — Format planning artefacts with Prettier.
 - **$** `npm run ci` — Run repository verification.
 
 ## License

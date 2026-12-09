@@ -160,13 +160,13 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | #1    | Prototype baseline   | `PLANNING` |
 | #2    | Metronome playback   | `PLANNING` |
 | #3    | Flash MVP experience | `PLANNING` |
-| #4    | MVP verification     | `PLANNING` |
+| #4    | MVP consolidation    | `PLANNING` |
 
 ### Phase: 1 — Prototype baseline
 
-**Goal:** Establish a runnable TypeScript, SolidJS, and Vite application baseline.
+**Goal:** Establish the application shell, conventions, screens, and UI integration.
 
-**Description:** Create the first executable Metro One application surface and local development loop.
+**Description:** Build the smallest navigable SolidJS application from the root scaffold through a default Visualization screen, settings overlay, and About screen.
 
 **Status:** `PLANNING`
 
@@ -176,115 +176,673 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 ### Phase: 2 — Metronome playback
 
-**Goal:** Configure tempo and time signature and play the measure-start and beat samples.
+**Goal:** Establish reliable Tone.js audio, tempo, signature, sampling, and scheduling services.
 
-**Description:** Implement input handling, timing, start/stop behaviour, and Tone.js audio playback.
+**Description:** Adapt the proven Studio sandbox service boundaries for Metro One instead of designing a new timing system.
 
 **Status:** `PLANNING`
 
 **Dependencies:**
 
-- **MVP input design** — `$PROJECT/knowledge/design/ux-mvp.md`.
+- **Tone.js integration example** — `$STUDIO_SANDBOX`.
 
 ### Phase: 3 — Flash MVP experience
 
-**Goal:** Show the current beat clearly in the full-screen Flash visualisation.
+**Goal:** Deliver the default Flash visualisation and its editing and navigation surfaces.
 
-**Description:** Implement current, previous, and upcoming beat states with the specified beat numbering and colours.
-
-**Status:** `PLANNING`
-
-**Dependencies:**
-
-- **MVP UX design** — `$PROJECT/knowledge/design/ux-mvp.md`.
-
-### Phase: 4 — MVP verification
-
-**Goal:** Verify the complete MVP locally and prepare it for the next release decision.
-
-**Description:** Validate the configured inputs, audio behaviour, Stop reset, Flash states, and accessibility concerns.
+**Description:** Connect the playback services to the visualisation screen, settings overlay, and About screen.
 
 **Status:** `PLANNING`
 
 **Dependencies:**
 
-- **Beat-one sample behaviour** remains open in the MVP design.
+- **Metronome playback services** — Phase 2.
+
+### Phase: 4 — MVP consolidation
+
+**Goal:** Consolidate the complete MVP into a maintainable, tested, and documented application.
+
+**Description:** Resolve remaining product details, refactor the prototype structure, consolidate coverage, clean up, and update the application knowledge.
+
+**Status:** `PLANNING`
+
+**Dependencies:**
+
+- **Beat-one sample behaviour** — the measure-start sample replaces the ordinary beat sample on beat 1.
 
 ## Items:
 
-| Phase | Resource / Record | Status |
-| ----- | ----------------- | ------ |
+| Phase | Resource / Record                          | Status  |
+| ----- | ------------------------------------------ | ------- |
+| 1     | Plan: Scaffold Metro One                   | `DRAFT` |
+| 1     | Plan: Install Metro One Conventions        | `DRAFT` |
+| 1     | Plan: SolidJS Hello World                  | `DRAFT` |
+| 1     | Plan: No Comply UI Hello World             | `DRAFT` |
+| 1     | Plan: Establish Screen Shell               | `DRAFT` |
+| 1     | Plan: Add Settings Overlay Shell           | `DRAFT` |
+| 1     | Plan: Add About Screen                     | `DRAFT` |
+| 1     | Plan: Consolidate Prototype Tests          | `DRAFT` |
+| 1     | Plan: Update Prototype Knowledge           | `DRAFT` |
+| 2     | Plan: Tone.js Audio Hello World            | `DRAFT` |
+| 2     | Plan: Establish Tone Service               | `DRAFT` |
+| 2     | Plan: Establish Tempo Service              | `DRAFT` |
+| 2     | Plan: Establish Signature Service          | `DRAFT` |
+| 2     | Plan: Establish Sampler Service            | `DRAFT` |
+| 2     | Plan: Establish Transport Scheduling       | `DRAFT` |
+| 2     | Plan: Implement Metronome Service          | `DRAFT` |
+| 2     | Plan: Consolidate Playback Tests           | `DRAFT` |
+| 2     | Plan: Update Playback Knowledge            | `DRAFT` |
+| 3     | Plan: Render Flash Screen                  | `DRAFT` |
+| 3     | Plan: Render Beat State                    | `DRAFT` |
+| 3     | Plan: Connect Flash to Playback            | `DRAFT` |
+| 3     | Plan: Implement Metronome Settings Overlay | `DRAFT` |
+| 3     | Plan: Implement Start and Stop Controls    | `DRAFT` |
+| 3     | Plan: Implement Visualization About Button | `DRAFT` |
+| 3     | Plan: Consolidate Flash Tests              | `DRAFT` |
+| 3     | Plan: Update Flash Knowledge               | `DRAFT` |
+| 4     | Plan: Record MVP Decisions                 | `DRAFT` |
+| 4     | Plan: Consolidate Application Architecture | `DRAFT` |
+| 4     | Plan: Refactor MVP Structure               | `DRAFT` |
+| 4     | Plan: Consolidate MVP Test Coverage        | `DRAFT` |
+| 4     | Plan: Complete MVP Cleanup                 | `DRAFT` |
+| 4     | Plan: Update MVP Knowledge                 | `DRAFT` |
 
 The following items are not yet captured in work item documents.
 
-### Plan: Scaffold Metro One MVP
+### Plan: Scaffold Metro One
 
 **Status:** `DRAFT`
 
-**Purpose:** Establish the runnable Metro One application baseline.
+**Purpose:** Establish the runnable Metro One application package.
 
-**Description:** Scaffold the TypeScript, SolidJS, and Vite application package.
+**Description:** Turn the existing workspace package scaffold into a runnable SolidJS/Vite application.
 
 **Changes:**
 
-- Create the initial application surface and local development loop.
+- Establish the app package entry points, Vite entry, HTML root, and TypeScript configuration.
+- Keep the implementation under `apps/one`.
 
 **Dependencies:**
 
-- Native wrapper selection is not required for the initial prototype.
+- Native wrapper selection is not required for the web prototype.
 
-### Plan: Implement Metro One Playback
+### Plan: Install Metro One Conventions
 
 **Status:** `DRAFT`
 
-**Purpose:** Provide configurable metronome playback.
+**Purpose:** Make the repository’s TypeScript and unit-testing conventions executable.
 
-**Description:** Implement inputs, timing, Tone.js audio, and Start/Stop behaviour.
+**Description:** Install and configure the Noodlestan TypeScript and unit-testing convention packages before feature work begins.
 
 **Changes:**
 
-- Implement BPM and time-signature input.
-- Play measure-start and beat samples.
+- Install `@noodlestan/conventions-typescript`.
+- Install `@noodlestan/conventions-unit-tests`.
+- Wire the convention indexes and test commands into the package.
+
+**Dependencies:**
+
+- Plan: Scaffold Metro One.
+
+### Plan: SolidJS Hello World
+
+**Status:** `DRAFT`
+
+**Purpose:** Prove that the SolidJS application renders.
+
+**Description:** Render a single `<h1>` from the Metro One application entry.
+
+**Changes:**
+
+- Create the minimal SolidJS application entry.
+- Render an `<h1>` in the browser.
+- Add the first render test.
+
+**Dependencies:**
+
+- Plan: Install Metro One Conventions.
+
+### Plan: No Comply UI Hello World
+
+**Status:** `DRAFT`
+
+**Purpose:** Prove that Metro One can render a No Comply standard-ui component.
+
+**Description:** Establish the provider setup used by the Standard UI demo and render a standard-ui `<Button>`.
+
+**Changes:**
+
+- Add the No Comply UI dependency set.
+- Establish the required root provider setup.
+- Render a `<Button>` from `@no-comply/standard-ui`.
+- Add a render test for the button.
+
+**Dependencies:**
+
+- Plan: SolidJS Hello World.
+- Example App: No Comply Standard UI Demo — `$NO_COMPLY_STANDARD_UI`.
+
+### Plan: Establish Screen Shell
+
+**Status:** `DRAFT`
+
+**Purpose:** Establish the application’s screen structure before feature implementation.
+
+**Description:** Create the default Visualization screen and the route/screen composition around it.
+
+**Changes:**
+
+- Create the default Visualization screen.
+- Establish the application screen and navigation boundary.
+- Keep Visualization as the default and only visualisation mode.
+
+**Dependencies:**
+
+- Plan: No Comply UI Hello World.
+
+### Plan: Add Settings Overlay Shell
+
+**Status:** `DRAFT`
+
+**Purpose:** Establish the editing surface for metronome settings.
+
+**Description:** Add an overlay opened from the Visualization screen without implementing the final settings behaviour yet.
+
+**Changes:**
+
+- Create the settings overlay boundary.
+- Render the overlay using No Comply UI primitives.
+- Define the open/close interaction.
+
+**Dependencies:**
+
+- Plan: Establish Screen Shell.
+
+### Plan: Add About Screen
+
+**Status:** `DRAFT`
+
+**Purpose:** Complete the initial application screen structure.
+
+**Description:** Add an About screen and an About button on the Visualization screen.
+
+**Changes:**
+
+- Create the About screen.
+- Add the Visualization screen About button.
+- Add navigation from Visualization to About and back.
+
+**Dependencies:**
+
+- Plan: Establish Screen Shell.
+
+### Plan: Consolidate Prototype Tests
+
+**Status:** `DRAFT`
+
+**Purpose:** Consolidate baseline application and screen coverage.
+
+**Description:** Test rendering, screen navigation, overlay opening, and the About flow.
+
+**Changes:**
+
+- Consolidate SolidJS render tests.
+- Test the default Visualization screen.
+- Test settings overlay and About navigation.
+
+**Dependencies:**
+
+- Plans: Establish Screen Shell, Add Settings Overlay Shell, Add About Screen.
+
+### Plan: Update Prototype Knowledge
+
+**Status:** `DRAFT`
+
+**Purpose:** Capture the prototype application structure.
+
+**Description:** Update architecture and component knowledge after the screen shell is proven.
+
+**Changes:**
+
+- Create or refine `knowledge/design/overview.md`.
+- Create or refine `knowledge/design/components.md`.
+- Capture the screen, overlay, and navigation boundaries.
+
+**Dependencies:**
+
+- Plan: Consolidate Prototype Tests.
+
+### Plan: Tone.js Audio Hello World
+
+**Status:** `DRAFT`
+
+**Purpose:** Prove that Metro One can produce audio through Tone.js.
+
+**Description:** Implement the smallest user-triggered Tone.js sound.
+
+**Changes:**
+
+- Add Tone.js to the application package.
+- Resume the audio context from a user action.
+- Play one sound and expose readiness.
+
+**Dependencies:**
+
+- Plan: Install Metro One Conventions.
+- Example App: Studio Sandbox — `$STUDIO_SANDBOX`.
+
+### Plan: Establish Tone Service
+
+**Status:** `DRAFT`
+
+**Purpose:** Own Tone.js context startup and readiness.
+
+**Description:** Adapt the Studio sandbox Tone service boundary so the application can start audio deliberately.
+
+**Changes:**
+
+- Create a Tone service with an `isReady` state.
+- Resume the Tone context from an explicit user interaction.
+- Keep direct Tone context access behind the service.
+
+**Dependencies:**
+
+- Plan: Tone.js Audio Hello World.
+
+### Plan: Establish Tempo Service
+
+**Status:** `DRAFT`
+
+**Purpose:** Control BPM through the Tone.js transport.
+
+**Description:** Adapt the sandbox Tempo service’s clamped state and `Transport.bpm.value` update.
+
+**Changes:**
+
+- Define the MVP BPM range.
+- Store the current BPM as reactive state.
+- Update Tone.js transport BPM when the value changes.
+
+**Dependencies:**
+
+- Plan: Establish Tone Service.
+
+### Plan: Establish Signature Service
+
+**Status:** `DRAFT`
+
+**Purpose:** Represent the configured time signature.
+
+**Description:** Adapt the sandbox Signature service’s numerator/denominator state for the MVP.
+
+**Changes:**
+
+- Store top and bottom time-signature values.
+- Validate the MVP ranges.
+- Expose the current beats-per-measure information.
+
+**Dependencies:**
+
+- Plan: Establish Tone Service.
+
+### Plan: Establish Sampler Service
+
+**Status:** `DRAFT`
+
+**Purpose:** Load and expose the measure-start and beat samples.
+
+**Description:** Adapt the sandbox Sampler service’s readiness state and Tone Sampler mapping.
+
+**Changes:**
+
+- Map the measure-start and beat samples.
+- Expose sample readiness.
+- Route samples to the audio destination.
+
+**Dependencies:**
+
+- Plan: Establish Tone Service.
+
+### Plan: Establish Transport Scheduling
+
+**Status:** `DRAFT`
+
+**Purpose:** Reuse the sandbox’s proven scheduling model.
+
+**Description:** Adapt the sandbox Transport service and `createTransportSchedule` pattern instead of creating ad hoc timers.
+
+**Changes:**
+
+- Establish Tone.js transport start/pause/reset boundaries.
+- Schedule callbacks against transport time.
+- Maintain current beat and measure timing.
+- Support schedule registration and cleanup.
+
+**Dependencies:**
+
+- Plans: Establish Tempo Service, Establish Signature Service.
+- Example App: Studio Sandbox — `$STUDIO_SANDBOX`.
+
+### Plan: Implement Metronome Service
+
+**Status:** `DRAFT`
+
+**Purpose:** Combine signature, sampler, and transport services into metronome playback.
+
+**Description:** Adapt the sandbox Metronome service’s scheduled note triggering for the Metro One MVP.
+
+**Changes:**
+
+- Trigger the measure-start and beat samples at scheduled audio times.
+- Expose playback state and current beat.
+- Implement Start and Stop service operations.
 - Reset playback to beat 1 on Stop.
 
 **Dependencies:**
 
-- None.
+- Plans: Establish Sampler Service, Establish Transport Scheduling.
 
-### Plan: Implement Flash UX
+### Plan: Consolidate Playback Tests
 
 **Status:** `DRAFT`
 
-**Purpose:** Provide the MVP beat visualisation.
+**Purpose:** Consolidate coverage for the playback service layer.
 
-**Description:** Implement the full-screen Flash visualisation and its beat states.
+**Description:** Test audio readiness, tempo, signature, scheduling, sampling, and reset behaviour.
 
 **Changes:**
 
-- Display current, previous, and upcoming beats.
-- Display the beat number with the specified styling.
+- Test reactive tempo and signature state.
+- Test schedule registration and cleanup.
+- Test metronome state transitions.
+- Test sample-trigger decisions without requiring uncontrolled audio playback.
+
+**Dependencies:**
+
+- Plan: Implement Metronome Service.
+
+### Plan: Update Playback Knowledge
+
+**Status:** `DRAFT`
+
+**Purpose:** Capture the proven Metro One playback architecture.
+
+**Description:** Record the adapted Tone.js service boundaries and scheduling model.
+
+**Changes:**
+
+- Create `knowledge/adr/tonejs.md`.
+- Update `knowledge/design/components.md`.
+- Update `knowledge/design/overview.md`.
+- Record the Studio sandbox as the reference implementation.
+
+**Dependencies:**
+
+- Plan: Consolidate Playback Tests.
+
+### Plan: Render Flash Screen
+
+**Status:** `DRAFT`
+
+**Purpose:** Implement the default and only Metro One visualisation screen.
+
+**Description:** Render a full-screen Flash screen with a stable application shell.
+
+**Changes:**
+
+- Render the Flash screen as the default screen.
+- Reserve the screen regions for beat spaces and controls.
+- Keep the visualisation mode non-switchable.
+
+**Dependencies:**
+
+- Plan: Establish Screen Shell.
+
+### Plan: Render Beat State
+
+**Status:** `DRAFT`
+
+**Purpose:** Render the current, previous, and upcoming beat states.
+
+**Description:** Turn playback beat state into the Flash visual layout.
+
+**Changes:**
+
+- Render one space per beat in the measure.
+- Display the beat number in each space.
+- Apply current, previous, and upcoming states.
+- Apply the specified colours and typography.
+
+**Dependencies:**
+
+- Plans: Render Flash Screen, Implement Metronome Service.
+
+### Plan: Connect Flash to Playback
+
+**Status:** `DRAFT`
+
+**Purpose:** Synchronise the Flash visualisation with metronome playback.
+
+**Description:** Connect the current beat emitted by playback services to the Flash state.
+
+**Changes:**
+
+- Update Flash on scheduled beat events.
+- Reset Flash to beat 1 on Stop.
+- Preserve the visual state when playback is stopped.
+
+**Dependencies:**
+
+- Plans: Render Beat State, Implement Metronome Service.
+
+### Plan: Implement Metronome Settings Overlay
+
+**Status:** `DRAFT`
+
+**Purpose:** Make the metronome settings editable from the Visualization screen.
+
+**Description:** Implement the overlay inputs for BPM and time signature using No Comply standard-ui controls.
+
+**Changes:**
+
+- Add BPM input.
+- Add time-signature top-number input.
+- Add time-signature bottom-number input.
+- Validate the MVP ranges.
+- Apply changes to the reactive playback services.
+
+**Dependencies:**
+
+- Plans: Add Settings Overlay Shell, Establish Tempo Service, Establish Signature Service.
+- Example App: No Comply Standard UI Demo — `$NO_COMPLY_STANDARD_UI`.
+
+### Plan: Implement Start and Stop Controls
+
+**Status:** `DRAFT`
+
+**Purpose:** Expose playback control in the Visualization screen.
+
+**Description:** Add Start and Stop controls and connect them to the metronome service.
+
+**Changes:**
+
+- Render Start and Stop controls.
+- Start the configured metronome.
+- Stop and reset playback to beat 1.
+
+**Dependencies:**
+
+- Plans: Connect Flash to Playback, Implement Metronome Service.
+
+### Plan: Implement Visualization About Button
+
+**Status:** `DRAFT`
+
+**Purpose:** Complete the Visualization screen navigation surface.
+
+**Description:** Add the About button to the default Visualization screen and connect it to the About screen.
+
+**Changes:**
+
+- Render the About button using No Comply standard-ui.
+- Navigate to the About screen.
+- Preserve a path back to Visualization.
+
+**Dependencies:**
+
+- Plan: Add About Screen.
+
+### Plan: Consolidate Flash Tests
+
+**Status:** `DRAFT`
+
+**Purpose:** Consolidate coverage for the complete MVP interaction surface.
+
+**Description:** Test Flash rendering, playback synchronisation, settings editing, controls, and About navigation.
+
+**Changes:**
+
+- Test beat-state rendering.
+- Test settings overlay input and application.
+- Test Start/Stop and Flash reset.
+- Test Visualization/About navigation.
+
+**Dependencies:**
+
+- Plans: Implement Metronome Settings Overlay, Implement Start and Stop Controls, Implement Visualization About Button.
+
+### Plan: Update Flash Knowledge
+
+**Status:** `DRAFT`
+
+**Purpose:** Capture the complete MVP screen and interaction model.
+
+**Description:** Update the design knowledge after the Flash experience is integrated.
+
+**Changes:**
+
+- Update `knowledge/design/overview.md`.
+- Update `knowledge/design/components.md`.
+- Refine `knowledge/design/ux-mvp.md`.
+- Record stable application decisions in `knowledge/adr/application.md`.
+
+**Dependencies:**
+
+- Plan: Consolidate Flash Tests.
+
+### Plan: Record MVP Decisions
+
+**Status:** `DRAFT`
+
+**Purpose:** Record the accepted MVP behaviour decisions.
+
+**Description:** Capture the accepted beat-one sample behaviour for implementation and verification.
+
+**Changes:**
+
+- Record that the measure-start sample replaces the ordinary beat sample on beat 1.
+- Update the relevant UX or ADR knowledge when the implementation is consolidated.
 
 **Dependencies:**
 
 - None.
 
-### Plan: Verify Metro One MVP
+### Plan: Consolidate Application Architecture
 
 **Status:** `DRAFT`
 
-**Purpose:** Verify the complete MVP experience.
+**Purpose:** Stabilise the application architecture after the MVP surfaces exist.
 
-**Description:** Check functional behaviour, visual states, audio timing, and accessibility.
+**Description:** Ensure screens, overlays, services, and components have clear ownership and dependencies.
 
 **Changes:**
 
-- Verify valid and invalid input handling.
-- Verify Stop reset and Flash transitions.
-- Resolve beat-one sample behaviour.
+- Define screen, overlay, and service boundaries.
+- Remove accidental cross-layer dependencies.
+- Create or refine `knowledge/design/overview.md`.
+- Create or refine `knowledge/design/components.md`.
+- Create `knowledge/adr/application.md`.
 
 **Dependencies:**
 
-- **Beat-one sample behaviour** must be decided before final MVP acceptance.
+- All Phase 1–3 capability plans.
+
+### Plan: Refactor MVP Structure
+
+**Status:** `DRAFT`
+
+**Purpose:** Remove prototype structure that should not remain in the MVP.
+
+**Description:** Refactor naming, module boundaries, state ownership, and dependency wiring without changing behaviour.
+
+**Changes:**
+
+- Remove dead prototype code.
+- Consolidate duplicated state transitions.
+- Normalize exports and package boundaries.
+- Preserve the proven Tone.js scheduling model.
+
+**Dependencies:**
+
+- Plan: Consolidate Application Architecture.
+
+### Plan: Consolidate MVP Test Coverage
+
+**Status:** `DRAFT`
+
+**Purpose:** Produce one reliable MVP test and coverage surface.
+
+**Description:** Consolidate all phase coverage into the repository’s standard unit and integration test commands.
+
+**Changes:**
+
+- Remove duplicate or exploratory tests.
+- Add missing cross-layer tests.
+- Confirm coverage reporting.
+- Confirm the repository CI command exercises the MVP.
+
+**Dependencies:**
+
+- Plan: Refactor MVP Structure.
+
+### Plan: Complete MVP Cleanup
+
+**Status:** `DRAFT`
+
+**Purpose:** Prepare the MVP repository for the next milestone.
+
+**Description:** Complete cleanup of configuration, dependencies, documentation links, and temporary implementation details.
+
+**Changes:**
+
+- Remove unused dependencies and files.
+- Normalize scripts and local preview commands.
+- Confirm no prototype-only assumptions remain.
+
+**Dependencies:**
+
+- Plans: Refactor MVP Structure, Consolidate MVP Test Coverage.
+
+### Plan: Update MVP Knowledge
+
+**Status:** `DRAFT`
+
+**Purpose:** Make the knowledge base reflect the completed MVP.
+
+**Description:** Consolidate the final application, component, UX, dependency, and Tone.js knowledge.
+
+**Changes:**
+
+- Complete `knowledge/design/overview.md`.
+- Complete `knowledge/design/components.md`.
+- Complete `knowledge/adr/application.md`.
+- Complete `knowledge/adr/tonejs.md`.
+- Capture any remaining stable decisions in focused ADRs.
+- Update the knowledge index.
+
+**Dependencies:**
+
+- Plan: Complete MVP Cleanup.
 
 ---
 
@@ -292,11 +850,7 @@ The following items are not yet captured in work item documents.
 
 ### Next
 
-Draft the four implementation plans and resolve the beat-one sample behaviour.
-
-### Blockers
-
-- **Beat-one sample behaviour** is not yet decided.
+Draft the implementation plans.
 
 ---
 
