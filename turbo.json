@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "stream-with-experimental-timestamps",
+  "concurrency": "30",
+  "tasks": {
+    "build:clean": {
+      "cache": false
+    },
+    "ci": {
+      "cache": false
+    },
+    "lint": {}
+  }
+}

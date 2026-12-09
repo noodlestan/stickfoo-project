@@ -1,0 +1,30 @@
+# Module
+
+## Project: Stickfoo Project
+
+**Purpose:** Plan and coordinate the Stickfoo music applications and implementation packages.
+
+**Description:** Project-level roadmap and application-specific planning artefacts for the Stickfoo family of music applications.
+
+**Owner:** Project: Stickfoo Project
+
+**Repository:** Repository: Stickfoo Project
+
+**Planning:** Repository: Stickfoo Project
+
+**Resources:**
+
+- Namespace: Stickfoo
+- Package: Metro One
+
+**Keywords:**
+
+- stickfoo
+- music
+- planning
+
+**Private:** `true`
+
+**Management:** Uses Workflow: Planning Work with planning artefacts organised by implementation package, coordinating with Workflow: Roadmapping from one project-wide roadmap.
+
+**License:** License: Noodlestan 2026 MIT

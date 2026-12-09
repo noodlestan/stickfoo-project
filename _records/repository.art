@@ -1,0 +1,38 @@
+# Module
+
+## Repository: Stickfoo Project
+
+**Purpose:** Host and manage the Stickfoo project planning artefacts.
+
+**Description:** Planning repository for the Stickfoo project roadmap and the planning artefacts for its implementation repositories.
+
+**Owner:** Project: Stickfoo Project
+
+**Author:** Noodlestan Collective
+
+**Remote:** `git@github.com:noodlestan/stickfoo-project.git`
+
+**Canonical:** `noodlestan/stickfoo-project`
+
+**Consumers:** Stickfoo implementation repositories
+
+**Private:** `true`
+
+**Workspaces:** None
+
+**Language:** Markdown
+
+**Engines:**
+
+- Node: `>= 22`
+
+**PackageManager:** `npm@10.2.3`
+
+**PackageFile:** package.json
+
+**Dependency Set:**
+
+- Dependency Set: Root Tools
+- Dependency Set: Root Lint
+
+**License:** License: Noodlestan 2026 MIT

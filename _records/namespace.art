@@ -1,0 +1,23 @@
+# Module
+
+## Namespace: Stickfoo
+
+**Purpose:** Identify the Stickfoo family of music applications.
+
+**Description:** Stickfoo project planning and its application packages.
+
+**Canonical Name:** `@stickfoo`
+
+**Owner:** Project: Stickfoo Project
+
+**Author:** Noodlestan Collective
+
+**Resources:**
+
+- Package: Metro One
+
+**Scaffolders:**
+
+- None.
+
+**License:** License: Noodlestan 2026 MIT
