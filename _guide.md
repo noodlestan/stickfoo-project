@@ -21,6 +21,7 @@ _backlog/           — project-level plans, instructions, and reports
 _records/           — project, repository, namespace, and license records
 _roadmap/           — project roadmap and architect briefing
 metro/apps/one/     — Metro One planning artefacts
+metro/apps/one/knowledge/ — Metro One knowledge, planning, research, and decisions
 ```
 
 ## Records Management
