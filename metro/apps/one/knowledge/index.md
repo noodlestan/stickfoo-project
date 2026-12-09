@@ -5,7 +5,6 @@
 | Document                                     | Purpose                                             |
 | -------------------------------------------- | --------------------------------------------------- |
 | [planning/briefing.md](planning/briefing.md) | Product intent, constraints, and delivery direction |
-| [planning/mvp.md](planning/mvp.md)           | First-release scope and open MVP detail             |
 | [planning/roadmap.md](planning/roadmap.md)   | Later feature possibilities                         |
 
 ## Research Documents
