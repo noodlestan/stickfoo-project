@@ -50,10 +50,6 @@ This repository maintains a project-wide roadmap and a roadmap for each implemen
 - The roadmap lives at `_roadmap/` with subdirectories such as `/3-now` and `/4-next/`.
 - The short-term roadmapping focus is captured in `_roadmap/_parking-lot.md`.
 
-## Planning Work
-
-This repository maintains project-wide planning artefacts at `_backlog/`. Application-specific planning is maintained by each application’s guide.
-
 ## Operating Instructions
 
 ### Operating Instructions: Setting Up

@@ -13,16 +13,8 @@ knowledge/ — Metro One design, research, planning, and decisions
 
 ## Roadmapping
 
-This application maintains one roadmap:
-
-- The roadmap lives at `_roadmap/` with subdirectories such as `/4-next` and `/6-plan`.
-- The current focus is captured in the project roadmap at `../../../_roadmap/3-now/milestone-one/milestone.md`.
+This application uses Workflow: Roadmapping and maintains one roadmap at `_roadmap/` with subdirectories such as `/4-next` and `/6-plan`.
 
 ## Planning Work
 
-This application maintains one backlog:
-
-- The backlog lives at `_backlog/` with subdirectories such as `/6-plan`.
-- Metro One plans live at `_backlog/6-plan/`.
-
-Projects in this application use Workflow: Planning Work with one backlog coordinated by Workflow: Roadmapping.
+This application uses Workflow: Planning Work and maintains one backlog at `_backlog/` with subdirectories such as `/4-next` and `/6-plan`.

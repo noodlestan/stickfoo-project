@@ -2,7 +2,7 @@
 
 **ID:** `scaffold-metro-one`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -66,27 +66,31 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 ## Items:
 
-| Iteration / Instructions    | Status     |
-| --------------------------- | ---------- |
-| Iteration: Scaffold package | `PLANNING` |
+| Iteration / Instructions                                                                                        | Status  |
+| --------------------------------------------------------------------------------------------------------------- | ------- |
+| Iteration: Scaffold package `$PROJECT/_backlog/6-plan/plan-scaffold-metro-one/instructions/scaffold-package.md` | `READY` |
 
 ### Iteration: Scaffold package
 
 **Id:** `scaffold-package`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Create the first runnable Metro One application surface and development loop.
 
-**Description:** Establish the application HTML, SolidJS entry, Vite configuration, TypeScript configuration, and package scripts required to run and test the app.
+**Description:** Establish the application HTML, SolidJS entry, Vite configuration, TypeScript configuration, and package scripts required to run and test the app without implementing product UI.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PROJECT/_backlog/6-plan/plan-scaffold-metro-one/instructions/scaffold-package.md`
 
 **Changes:**
 
-- Create the application HTML root and SolidJS entry.
-- Configure Vite, TypeScript, and the package development scripts.
-- Verify the app starts locally.
+- Create the application HTML root and a minimal SolidJS application entry.
+- Configure Vite and TypeScript for Solid JSX and browser development.
+- Make the existing development, build, and test scripts execute against the new app surface.
+- Add only the minimal test/configuration entry needed to prove the scaffold is loadable; defer render assertions and convention wiring to dependent plans.
+- Verify the app starts locally, builds, and runs its test command.
 
 **Dependencies:**
 
@@ -94,9 +98,9 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
-| ------------------------ | ---------------------------------- | ------------ | ----- | ------------- |
-| `scaffold-metro-one-app` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| ID                       | Repository / Checkout / Branch     | Policy       | Hash  | Status     |
+| ------------------------ | ---------------------------------- | ------------ | ----- | ---------- |
+| `scaffold-metro-one-app` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `AUTHORED` |
 
 ##### Commit: `scaffold-metro-one-app`
 
@@ -110,9 +114,9 @@ scaffold(metro-one): Create SolidJS and Vite application shell.
 
 ### Next
 
-Refine the scaffold iteration.
+Delegate the `scaffold-package` instructions.
 
 ## Operating Instructions
 
-- Setting Up — `$PROJECT/_guide.md`
-- Verifying Completion — `$WORKSPACE/checkouts/stickfoo-project/_guide.md`
+- Setting Up — `$METRO/_guide.md`
+- Verifying Completion — `$METRO/_guide.md`
