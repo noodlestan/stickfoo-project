@@ -220,7 +220,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 1     | Plan: No Comply UI Hello World `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md`           | `READY`    |
 | 1     | Plan: Establish Screen Shell `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md`               | `READY`    |
 | 1     | Plan: Add Settings Overlay Shell `$PROJECT/_backlog/4-next/plan-add-settings-overlay-shell/plan.md`       | `READY`    |
-| 1     | Plan: Add About Screen `$PROJECT/_backlog/6-plan/plan-add-about-screen/plan.md`                           | `PLANNING` |
+| 1     | Plan: Add About Screen `$PROJECT/_backlog/4-next/plan-add-about-screen/plan.md`                           | `READY`    |
 | 1     | Plan: Consolidate Prototype Tests `$PROJECT/_backlog/6-plan/plan-consolidate-prototype-tests/plan.md`     | `PLANNING` |
 | 1     | Plan: Update Prototype Knowledge `$PROJECT/_backlog/6-plan/plan-update-prototype-knowledge/plan.md`       | `PLANNING` |
 | 2     | Plan: Tone.js Audio Hello World                                                                           | `DRAFT`    |
