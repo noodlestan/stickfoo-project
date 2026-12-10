@@ -43,22 +43,16 @@ Projects in this repository use the following workflows:
 | **Executing Work** `$DOMAINS/work/workflows/executing-work/workflow.art`   | Organize work execution in order to produce completed, verified outcomes and feedback.            |
 | **Roadmapping** `$DOMAINS/roadmaps/workflows/roadmapping/workflow.art`     | Organize roadmap creation and maintenance.                                                        |
 
-### Roadmapping
+## Roadmapping
 
 This repository maintains a project-wide roadmap and a roadmap for each implementation application:
 
 - The roadmap lives at `_roadmap/` with subdirectories such as `/3-now` and `/4-next/`.
 - The short-term roadmapping focus is captured in `_roadmap/_parking-lot.md`.
-- Example application roadmap: Metro One at `metro/apps/one/_roadmap/`.
 
-### Planning Work
+## Planning Work
 
-This repository maintains planning artefacts under one directory per implementation package:
-
-- Metro One planning lives at `metro/apps/one/`.
-- Its backlog will live at `metro/apps/one/_backlog/`.
-- Its roadmap will live at `metro/apps/one/_roadmap/`.
-- The project-wide backlog lives at `_backlog/`.
+This repository maintains project-wide planning artefacts at `_backlog/`. Application-specific planning is maintained by each application’s guide.
 
 ## Operating Instructions
 
