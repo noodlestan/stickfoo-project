@@ -2,7 +2,7 @@
 
 **ID:** `establish-screen-shell`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Establish the application’s screen structure before feature implementation.
 
-**Description:** Create the default Visualization screen and the route/screen composition around it.
+**Description:** Create the default Visualization screen and the route/screen composition around it, keeping the initial app structure explicit before metronome behaviour is added.
 
 ## Mandatory Reading
 
@@ -66,17 +66,17 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions       | Status  |
-| ------------------------------ | ------- |
-| Iteration: Create screen shell | `DRAFT` |
+| Iteration / Instructions       | Status     |
+| ------------------------------ | ---------- |
+| Iteration: Create screen shell | `PLANNING` |
 
 ### Iteration: Create screen shell
 
 **Id:** `create-screen-shell`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Establish the default Visualization screen.
+**Purpose:** Establish the default Visualization screen and application navigation boundary.
 
 **Description:** Create the screen and navigation boundary while keeping Visualization as the default and only visualisation mode.
 
@@ -87,10 +87,25 @@ Execute from `$METRO/`.
 - Create the Visualization screen.
 - Establish the application screen and navigation boundary.
 - Keep the visualisation mode non-switchable.
+- Render a stable screen shell for the later settings overlay and About screen.
 
 **Dependencies:**
 
 - Plan: No Comply UI Hello World.
+
+#### Commits:
+
+| ID                       | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| ------------------------ | ---------------------------------- | ------------ | ----- | ------------- |
+| `establish-screen-shell` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `establish-screen-shell`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+build(metro-one): Add default visualization screen shell.
 
 ## Work
 

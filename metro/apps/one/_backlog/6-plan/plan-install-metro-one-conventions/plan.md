@@ -2,7 +2,7 @@
 
 **ID:** `install-metro-one-conventions`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Make the TypeScript and unit-testing conventions executable.
 
-**Description:** Install and configure the Noodlestan convention packages before feature work begins.
+**Description:** Install and configure the Noodlestan TypeScript and unit-testing convention packages before feature work begins, then make their checks executable from the repository root.
 
 ## Mandatory Reading
 
@@ -66,31 +66,47 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions       | Status  |
-| ------------------------------ | ------- |
-| Iteration: Install conventions | `DRAFT` |
+| Iteration / Instructions       | Status     |
+| ------------------------------ | ---------- |
+| Iteration: Install conventions | `PLANNING` |
 
 ### Iteration: Install conventions
 
 **Id:** `install-conventions`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Add the required convention packages and checks.
+**Purpose:** Add the required convention packages and checks before application features are implemented.
 
-**Description:** Make TypeScript and unit-testing guidance available to the repository.
+**Description:** Install the pinned convention packages, expose their guidance, and connect repository verification commands to the conventions.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 
 **Changes:**
 
-- Install `@noodlestan/conventions-typescript`.
-- Install `@noodlestan/conventions-unit-tests`.
-- Wire their indexes into repository guidance and verification.
+- Add the exact `@noodlestan/conventions-typescript` dependency set.
+- Add the exact `@noodlestan/conventions-unit-tests` dependency set.
+- Wire the convention indexes into the app guide.
+- Add the minimum unit-test entry and ensure lint, type-check, unit-test, and CI commands invoke the configured conventions.
+- Verify installation and the root verification command.
 
 **Dependencies:**
 
 - Plan: Scaffold Metro One.
+
+#### Commits:
+
+| ID                              | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| ------------------------------- | ---------------------------------- | ------------ | ----- | ------------- |
+| `install-metro-one-conventions` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `install-metro-one-conventions`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+configs(metro-one): Install TypeScript and unit-testing conventions.
 
 ## Work
 

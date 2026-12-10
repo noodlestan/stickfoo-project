@@ -2,7 +2,7 @@
 
 **ID:** `add-settings-overlay-shell`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Establish the editing surface for metronome settings.
 
-**Description:** Add an overlay opened from the Visualization screen without implementing final settings behaviour.
+**Description:** Add an overlay opened from the Visualization screen without implementing final settings behaviour, preserving a dedicated editing surface for future controls.
 
 ## Mandatory Reading
 
@@ -66,17 +66,17 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions     | Status  |
-| ---------------------------- | ------- |
-| Iteration: Add overlay shell | `DRAFT` |
+| Iteration / Instructions     | Status     |
+| ---------------------------- | ---------- |
+| Iteration: Add overlay shell | `PLANNING` |
 
 ### Iteration: Add overlay shell
 
 **Id:** `add-overlay-shell`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Establish the settings overlay interaction.
+**Purpose:** Establish the settings overlay interaction and editing boundary.
 
 **Description:** Render and open/close an overlay without yet connecting final metronome state.
 
@@ -86,11 +86,26 @@ Execute from `$METRO/`.
 
 - Create the settings overlay boundary.
 - Render the overlay using No Comply UI primitives.
-- Define the open/close interaction.
+- Define the open/close interaction from the Visualization screen.
+- Leave final BPM and time-signature behaviour to the playback/UI plans.
 
 **Dependencies:**
 
 - Plan: Establish Screen Shell.
+
+#### Commits:
+
+| ID                           | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| ---------------------------- | ---------------------------------- | ------------ | ----- | ------------- |
+| `add-settings-overlay-shell` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `add-settings-overlay-shell`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+build(metro-one): Add metronome settings overlay shell.
 
 ## Work
 

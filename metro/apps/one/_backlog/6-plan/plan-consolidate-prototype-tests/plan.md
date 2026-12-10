@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-prototype-tests`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Consolidate baseline application and screen coverage.
 
-**Description:** Test rendering, screen navigation, overlay opening, and the About flow.
+**Description:** Test rendering, screen navigation, overlay opening, and the About flow as one coherent Phase 1 baseline.
 
 ## Mandatory Reading
 
@@ -66,32 +66,47 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions           | Status  |
-| ---------------------------------- | ------- |
-| Iteration: Test prototype baseline | `DRAFT` |
+| Iteration / Instructions           | Status     |
+| ---------------------------------- | ---------- |
+| Iteration: Test prototype baseline | `PLANNING` |
 
 ### Iteration: Test prototype baseline
 
 **Id:** `test-prototype-baseline`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Verify Phase 1 capabilities.
+**Purpose:** Verify and consolidate Phase 1 capabilities.
 
-**Description:** Consolidate the tests for the application shell and screen interactions.
+**Description:** Consolidate the tests for the application shell and screen interactions into the repository’s standard unit-test and coverage commands.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 
 **Changes:**
 
-- Test the SolidJS render surface.
+- Test the SolidJS render surface and No Comply Button.
 - Test the default Visualization screen.
-- Test settings overlay and About navigation.
-- Confirm the repository test command.
+- Test settings overlay open/close behaviour.
+- Test About navigation and return to Visualization.
+- Confirm the repository test and coverage commands.
 
 **Dependencies:**
 
 - Plans: Establish Screen Shell, Add Settings Overlay Shell, Add About Screen.
+
+#### Commits:
+
+| ID                            | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| ----------------------------- | ---------------------------------- | ------------ | ----- | ------------- |
+| `consolidate-prototype-tests` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `consolidate-prototype-tests`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+test(metro-one): Consolidate prototype screen coverage.
 
 ## Work
 

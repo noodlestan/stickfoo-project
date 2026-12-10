@@ -2,7 +2,7 @@
 
 **ID:** `solidjs-hello-world`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Prove that the SolidJS application renders.
 
-**Description:** Render a single `<h1>` from the Metro One application entry.
+**Description:** Render a single `<h1>` from the Metro One application entry and establish the first browser render test.
 
 ## Mandatory Reading
 
@@ -65,31 +65,46 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions  | Status  |
-| ------------------------- | ------- |
-| Iteration: Render heading | `DRAFT` |
+| Iteration / Instructions  | Status     |
+| ------------------------- | ---------- |
+| Iteration: Render heading | `PLANNING` |
 
 ### Iteration: Render heading
 
 **Id:** `render-heading`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Confirm the SolidJS application can render.
+**Purpose:** Confirm the SolidJS application can render a real screen surface.
 
-**Description:** Render an `<h1>` from the application entry and cover it with a basic test.
+**Description:** Render an `<h1>` from the application entry, verify it in the browser, and cover the entry with a basic unit/render test.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 
 **Changes:**
 
-- Create the minimal SolidJS entry.
+- Create the minimal SolidJS application entry.
 - Render an `<h1>` in the browser.
-- Add the first render test.
+- Add a render test that identifies the heading.
+- Verify the development and test commands.
 
 **Dependencies:**
 
 - Plan: Install Metro One Conventions.
+
+#### Commits:
+
+| ID                    | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| --------------------- | ---------------------------------- | ------------ | ----- | ------------- |
+| `solidjs-hello-world` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `solidjs-hello-world`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+build(metro-one): Render SolidJS hello world.
 
 ## Work
 

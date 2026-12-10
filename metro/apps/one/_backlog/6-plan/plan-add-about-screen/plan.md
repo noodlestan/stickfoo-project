@@ -2,7 +2,7 @@
 
 **ID:** `add-about-screen`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Complete the initial application screen structure.
 
-**Description:** Add an About screen and an About button on the Visualization screen.
+**Description:** Add an About screen and an About button on the Visualization screen to complete the initial screen capability set.
 
 ## Mandatory Reading
 
@@ -65,15 +65,15 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions        | Status  |
-| ------------------------------- | ------- |
-| Iteration: Add About navigation | `DRAFT` |
+| Iteration / Instructions        | Status     |
+| ------------------------------- | ---------- |
+| Iteration: Add About navigation | `PLANNING` |
 
 ### Iteration: Add About navigation
 
 **Id:** `add-about-navigation`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Purpose:** Provide About navigation from the default Visualization screen.
 
@@ -84,12 +84,27 @@ Execute from `$METRO/`.
 **Changes:**
 
 - Create the About screen.
-- Render the About button on Visualization.
+- Render the About button on Visualization using the established UI boundary.
 - Navigate to About and back.
+- Preserve the default Visualization screen as the application entry.
 
 **Dependencies:**
 
 - Plan: Establish Screen Shell.
+
+#### Commits:
+
+| ID                 | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| ------------------ | ---------------------------------- | ------------ | ----- | ------------- |
+| `add-about-screen` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `add-about-screen`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+build(metro-one): Add About screen and navigation.
 
 ## Work
 

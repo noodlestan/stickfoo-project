@@ -2,7 +2,7 @@
 
 **ID:** `scaffold-metro-one`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Establish the runnable Metro One application package.
 
-**Description:** Turn the existing workspace package scaffold into a runnable SolidJS and Vite application.
+**Description:** Turn the existing workspace package scaffold into a runnable SolidJS and Vite application with a browser entry point, test entry point, and local development loop.
 
 ## Mandatory Reading
 
@@ -66,31 +66,45 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 ## Items:
 
-| Iteration / Instructions    | Status  |
-| --------------------------- | ------- |
-| Iteration: Scaffold package | `DRAFT` |
+| Iteration / Instructions    | Status     |
+| --------------------------- | ---------- |
+| Iteration: Scaffold package | `PLANNING` |
 
 ### Iteration: Scaffold package
 
 **Id:** `scaffold-package`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Create the first runnable Metro One application surface.
+**Purpose:** Create the first runnable Metro One application surface and development loop.
 
-**Description:** Establish the minimum Vite and SolidJS entry points.
+**Description:** Establish the application HTML, SolidJS entry, Vite configuration, TypeScript configuration, and package scripts required to run and test the app.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 
 **Changes:**
 
-- Create the application HTML and SolidJS entry.
-- Configure Vite and TypeScript.
-- Confirm the app starts locally.
+- Create the application HTML root and SolidJS entry.
+- Configure Vite, TypeScript, and the package development scripts.
+- Verify the app starts locally.
 
 **Dependencies:**
 
 - None.
+
+#### Commits:
+
+| ID                       | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| ------------------------ | ---------------------------------- | ------------ | ----- | ------------- |
+| `scaffold-metro-one-app` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `scaffold-metro-one-app`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+scaffold(metro-one): Create SolidJS and Vite application shell.
 
 ## Work
 

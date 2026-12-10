@@ -2,7 +2,7 @@
 
 **ID:** `no-comply-ui-hello-world`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Prove that Metro One can render a No Comply standard-ui component.
 
-**Description:** Establish the provider setup used by the Standard UI demo and render a standard-ui `<Button>`.
+**Description:** Establish the provider setup used by the Standard UI demo and render a standard-ui `<Button>` through the Metro One application entry.
 
 ## Mandatory Reading
 
@@ -67,32 +67,47 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions          | Status  |
-| --------------------------------- | ------- |
-| Iteration: Render standard Button | `DRAFT` |
+| Iteration / Instructions          | Status     |
+| --------------------------------- | ---------- |
+| Iteration: Render standard Button | `PLANNING` |
 
 ### Iteration: Render standard Button
 
 **Id:** `render-standard-button`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Establish the No Comply standard-ui root integration.
+**Purpose:** Establish the No Comply standard-ui root integration as the application UI baseline.
 
-**Description:** Add the provider setup and render a standard-ui Button.
+**Description:** Add the required dependency set and provider boundary, render a standard-ui Button, and verify the component through the app’s test surface.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 
 **Changes:**
 
-- Add the No Comply UI dependency set.
-- Establish the required root provider setup.
+- Add the pinned No Comply UI dependency set.
+- Establish the required root provider and context setup used by the reference app.
 - Render a `<Button>` from `@no-comply/standard-ui`.
 - Add a render test for the Button.
+- Verify the app remains runnable through the standard UI provider.
 
 **Dependencies:**
 
 - Plan: SolidJS Hello World.
+
+#### Commits:
+
+| ID                         | Repository / Checkout / Branch     | Policy       | Hash  | Status        |
+| -------------------------- | ---------------------------------- | ------------ | ----- | ------------- |
+| `no-comply-ui-hello-world` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `no-comply-ui-hello-world`
+
+**Repository:** Stickfoo Metro `$METRO`
+
+**Message:**
+
+build(metro-one): Render No Comply standard UI hello world.
 
 ## Work
 

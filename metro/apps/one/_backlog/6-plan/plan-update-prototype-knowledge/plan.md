@@ -2,7 +2,7 @@
 
 **ID:** `update-prototype-knowledge`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Capture the prototype application structure.
 
-**Description:** Update architecture and component knowledge after the screen shell is proven.
+**Description:** Update architecture and component knowledge after the screen shell, settings overlay, and About screen are proven.
 
 ## Mandatory Reading
 
@@ -67,19 +67,19 @@ Execute from `$WORKSPACE/`; knowledge is maintained in the planning repository.
 
 ## Items:
 
-| Iteration / Instructions                | Status  |
-| --------------------------------------- | ------- |
-| Iteration: Document prototype structure | `DRAFT` |
+| Iteration / Instructions                | Status     |
+| --------------------------------------- | ---------- |
+| Iteration: Document prototype structure | `PLANNING` |
 
 ### Iteration: Document prototype structure
 
 **Id:** `document-prototype-structure`
 
-**Status:** `DRAFT`
+**Status:** `PLANNING`
 
-**Purpose:** Make the prototype architecture discoverable.
+**Purpose:** Make the prototype architecture and screen capabilities discoverable.
 
-**Description:** Capture the stable structure produced by Phase 1.
+**Description:** Capture the stable structure produced by Phase 1 without documenting speculative playback architecture.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 
@@ -88,10 +88,25 @@ Execute from `$WORKSPACE/`; knowledge is maintained in the planning repository.
 - Create or refine `knowledge/design/overview.md`.
 - Create or refine `knowledge/design/components.md`.
 - Record screen, overlay, navigation, and UI boundaries.
+- Record only decisions that are stable after the prototype tests pass.
 
 **Dependencies:**
 
 - Plan: Consolidate Prototype Tests.
+
+#### Commits:
+
+| ID                           | Repository / Checkout / Branch                                      | Policy       | Hash  | Status        |
+| ---------------------------- | ------------------------------------------------------------------- | ------------ | ----- | ------------- |
+| `update-prototype-knowledge` | Stickfoo Project / `$WORKSPACE/checkouts/stickfoo-project` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+
+##### Commit: `update-prototype-knowledge`
+
+**Repository:** Stickfoo Project `$WORKSPACE/checkouts/stickfoo-project`
+
+**Message:**
+
+docs(metro-one): Document prototype application structure.
 
 ## Work
 
