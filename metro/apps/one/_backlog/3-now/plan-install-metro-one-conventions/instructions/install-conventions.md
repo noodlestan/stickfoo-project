@@ -16,17 +16,17 @@ If the scaffold is absent, the dependency set cannot be reconciled exactly, or a
 
 1. Summarise the context and state whether this is completion or a BLOCKER.
 2. Record changed files, exact verification commands/results, and any dependency or scope issue.
-3. Write the durable report to `$PROJECT/_backlog/6-plan/plan-install-metro-one-conventions/instructions/install-conventions__report.md` using the plans instructions-report template.
+3. Write the durable report to `$PROJECT/_backlog/3-now/plan-install-metro-one-conventions/instructions/install-conventions__report.md` using the plans instructions-report template.
 4. Send a terse response pointing to the report.
 
 ## Path Variables
 
-| Variable     | Resolved Path                               | Purpose                             |
-| ------------ | ------------------------------------------- | ----------------------------------- |
-| `$WORKSPACE` | Workspace root                              | Shared guides and plan resources.   |
-| `$METRO`     | `checkouts/stickfoo-metro`                  | Implementation repository.          |
-| `$APP`       | `$METRO/apps/one`                           | Metro One package.                  |
-| `$PROJECT`   | `checkouts/stickfoo-project/metro/apps/one` | Planning scope and report location. |
+| Variable     | Resolved Path                                          | Purpose                             |
+| ------------ | ------------------------------------------------------ | ----------------------------------- |
+| `$WORKSPACE` | Workspace root                                         | Shared guides and plan resources.   |
+| `$METRO`     | `$WORKSPACE/checkouts/stickfoo-metro`                  | Implementation repository.          |
+| `$APP`       | `$METRO/apps/one`                                      | Metro One package.                  |
+| `$PROJECT`   | `$WORKSPACE/checkouts/stickfoo-project/metro/apps/one` | Planning scope and report location. |
 
 ## Working Agreements
 

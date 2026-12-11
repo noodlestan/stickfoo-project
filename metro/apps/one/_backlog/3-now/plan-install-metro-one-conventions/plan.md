@@ -2,7 +2,7 @@
 
 **ID:** `install-metro-one-conventions`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -22,12 +22,12 @@
 
 ## Path Variables
 
-| Variable     | Resolved Path                               | Purpose                     |
-| ------------ | ------------------------------------------- | --------------------------- |
-| `$WORKSPACE` | Workspace root                              | Workspace containing repos. |
-| `$METRO`     | `checkouts/stickfoo-metro`                  | Implementation repository.  |
-| `$APP`       | `$METRO/apps/one`                           | Metro One application.      |
-| `$PROJECT`   | `checkouts/stickfoo-project/metro/apps/one` | Metro One planning scope.   |
+| Variable     | Resolved Path                                          | Purpose                                 |
+| ------------ | ------------------------------------------------------ | --------------------------------------- |
+| `$WORKSPACE` | Workspace root                                         | Workspace containing managed checkouts. |
+| `$METRO`     | `$WORKSPACE/checkouts/stickfoo-metro`                  | Implementation repository.              |
+| `$APP`       | `$METRO/apps/one`                                      | Metro One application package.          |
+| `$PROJECT`   | `$WORKSPACE/checkouts/stickfoo-project/metro/apps/one` | Metro One planning scope.               |
 
 ## Summary
 
@@ -77,15 +77,15 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 ## Items:
 
-| Iteration / Instructions                                                                                                         | Status  |
-| -------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Install conventions `$PROJECT/_backlog/6-plan/plan-install-metro-one-conventions/instructions/install-conventions.md` | `READY` |
+| Iteration / Instructions                                                                                                        | Status    |
+| ------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Iteration: Install conventions `$PROJECT/_backlog/3-now/plan-install-metro-one-conventions/instructions/install-conventions.md` | `WORKING` |
 
 ### Iteration: Install conventions
 
 **Id:** `install-conventions`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Add the required convention packages and checks before application features are implemented.
 
@@ -93,7 +93,7 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/6-plan/plan-install-metro-one-conventions/instructions/install-conventions.md`
+**Instructions:** `$PROJECT/_backlog/3-now/plan-install-metro-one-conventions/instructions/install-conventions.md`
 
 **Changes:**
 
