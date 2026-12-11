@@ -22,6 +22,12 @@
 | ------------------------------------ | ------------------------------ |
 | [design/ux-mvp.md](design/ux-mvp.md) | Minimum viable user experience |
 
+## Process Documents
+
+| Document                                                                   | Purpose                                         |
+| -------------------------------------------------------------------------- | ----------------------------------------------- |
+| [process/critical-review-protocol.md](process/critical-review-protocol.md) | Graded review prompt and delegator triage rules |
+
 ## Decision Records
 
 | Record                                     | Purpose                             |

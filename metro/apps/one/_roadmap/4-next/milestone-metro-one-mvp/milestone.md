@@ -214,7 +214,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 | Phase | Resource / Record                                                                                         | Status     |
 | ----- | --------------------------------------------------------------------------------------------------------- | ---------- |
-| 1     | Plan: Scaffold Metro One `$PROJECT/_backlog/3-now/plan-scaffold-metro-one/plan.md`                        | `WORKING`  |
+| 1     | Plan: Scaffold Metro One `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md`                       | `DONE`     |
 | 1     | Plan: Install Metro One Conventions `$PROJECT/_backlog/4-next/plan-install-metro-one-conventions/plan.md` | `READY`    |
 | 1     | Plan: SolidJS Hello World `$PROJECT/_backlog/4-next/plan-solidjs-hello-world/plan.md`                     | `READY`    |
 | 1     | Plan: No Comply UI Hello World `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md`           | `READY`    |

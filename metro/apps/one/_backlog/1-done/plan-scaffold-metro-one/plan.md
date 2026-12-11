@@ -2,7 +2,7 @@
 
 **ID:** `scaffold-metro-one`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -66,15 +66,15 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 ## Items:
 
-| Iteration / Instructions                                                                                       | Status    |
-| -------------------------------------------------------------------------------------------------------------- | --------- |
-| Iteration: Scaffold package `$PROJECT/_backlog/3-now/plan-scaffold-metro-one/instructions/scaffold-package.md` | `WORKING` |
+| Iteration / Instructions                                                                                        | Status |
+| --------------------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Scaffold package `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/instructions/scaffold-package.md` | `DONE` |
 
 ### Iteration: Scaffold package
 
 **Id:** `scaffold-package`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Create the first runnable Metro One application surface and development loop.
 
@@ -82,7 +82,7 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/3-now/plan-scaffold-metro-one/instructions/scaffold-package.md`
+**Instructions:** `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/instructions/scaffold-package.md`
 
 **Changes:**
 
@@ -98,9 +98,9 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch     | Policy       | Hash  | Status     |
-| ------------------------ | ---------------------------------- | ------------ | ----- | ---------- |
-| `scaffold-metro-one-app` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch     | Policy       | Hash      | Status      |
+| ------------------------ | ---------------------------------- | ------------ | --------- | ----------- |
+| `scaffold-metro-one-app` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | `94d574c` | `COMMITTED` |
 
 ##### Commit: `scaffold-metro-one-app`
 
@@ -114,7 +114,42 @@ scaffold(metro-one): Create SolidJS and Vite application shell.
 
 ### Next
 
-Delegate the `scaffold-package` instructions.
+None. Downstream Phase 1 plans proceed in milestone order.
+
+### Blockers
+
+None.
+
+## Coordination
+
+### Not In Scope
+
+- Product UI, convention installation, No Comply UI, routing, audio, and metronome behaviour remain with downstream plans.
+
+### Evidence
+
+- The scaffold package builds, tests, type-checks, serves, and passes repository CI.
+
+### Findings
+
+- None.
+
+### Decisions
+
+- Keep the scaffold commit atomic and leave convention wiring to the next plan.
+
+### Knowledge to Update
+
+- None.
+
+### Follow Ups
+
+- [NICE_TO_HAVE] Extend the package TypeScript configuration from `@noodlestan/tsconfig/vite/tsconfig-solid.json` in the later convention-wiring iteration.
+- [NICE_TO_HAVE] Revisit `src/` module entry and barrel shape when the module gains submodules.
+
+### Feedback
+
+- Instruction boundaries and verification commands were sufficient; no plan correction was needed during delegation.
 
 ## Operating Instructions
 
