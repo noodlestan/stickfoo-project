@@ -2,7 +2,7 @@
 
 **ID:** `scaffold-metro-one`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -22,12 +22,12 @@
 
 ## Path Variables
 
-| Variable     | Resolved Path                               | Purpose                     |
-| ------------ | ------------------------------------------- | --------------------------- |
-| `$WORKSPACE` | Workspace root                              | Workspace containing repos. |
-| `$METRO`     | `checkouts/stickfoo-metro`                  | Implementation repository.  |
-| `$APP`       | `$METRO/apps/one`                           | Metro One application.      |
-| `$PROJECT`   | `checkouts/stickfoo-project/metro/apps/one` | Metro One planning scope.   |
+| Variable     | Resolved Path                                          | Purpose                                 |
+| ------------ | ------------------------------------------------------ | --------------------------------------- |
+| `$WORKSPACE` | Workspace root                                         | Workspace containing managed checkouts. |
+| `$METRO`     | `$WORKSPACE/checkouts/stickfoo-metro`                  | Implementation repository.              |
+| `$APP`       | `$METRO/apps/one`                                      | Metro One application package.          |
+| `$PROJECT`   | `$WORKSPACE/checkouts/stickfoo-project/metro/apps/one` | Metro One planning scope.               |
 
 ## Summary
 
@@ -66,15 +66,15 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 ## Items:
 
-| Iteration / Instructions                                                                                        | Status  |
-| --------------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Scaffold package `$PROJECT/_backlog/6-plan/plan-scaffold-metro-one/instructions/scaffold-package.md` | `READY` |
+| Iteration / Instructions                                                                                       | Status    |
+| -------------------------------------------------------------------------------------------------------------- | --------- |
+| Iteration: Scaffold package `$PROJECT/_backlog/3-now/plan-scaffold-metro-one/instructions/scaffold-package.md` | `WORKING` |
 
 ### Iteration: Scaffold package
 
 **Id:** `scaffold-package`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Create the first runnable Metro One application surface and development loop.
 
@@ -82,7 +82,7 @@ Execute from `$METRO/`; application work is under `$APP/`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/6-plan/plan-scaffold-metro-one/instructions/scaffold-package.md`
+**Instructions:** `$PROJECT/_backlog/3-now/plan-scaffold-metro-one/instructions/scaffold-package.md`
 
 **Changes:**
 

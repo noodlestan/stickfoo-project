@@ -18,17 +18,17 @@ If the commit policy is `MANUAL`, REPORT A BLOCKER instead of committing, and st
 
 1. Summarise the current context and state whether you are reporting completion or a BLOCKER.
 2. Gather the changed files, verification commands/results, and blocker evidence when applicable.
-3. Use the `render-template` skill with `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to write the durable report to `$PROJECT/_backlog/6-plan/plan-scaffold-metro-one/instructions/scaffold-package__report.md`.
+3. Use the `render-template` skill with `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to write the durable report to `$PROJECT/_backlog/3-now/plan-scaffold-metro-one/instructions/scaffold-package__report.md`.
 4. Send a terse chat response with a happy face and up to three bullets pointing to the report; the report is the durable evidence.
 
 ## Path Variables
 
-| Variable     | Resolved Path                               | Purpose                                   |
-| ------------ | ------------------------------------------- | ----------------------------------------- |
-| `$WORKSPACE` | Workspace root                              | Shared workspace and guides.              |
-| `$METRO`     | `checkouts/stickfoo-metro`                  | Implementation repository.                |
-| `$APP`       | `$METRO/apps/one`                           | Metro One package to scaffold.            |
-| `$PROJECT`   | `checkouts/stickfoo-project/metro/apps/one` | Planning repository and upstream context. |
+| Variable     | Resolved Path                                          | Purpose                                   |
+| ------------ | ------------------------------------------------------ | ----------------------------------------- |
+| `$WORKSPACE` | Workspace root                                         | Shared workspace and guides.              |
+| `$METRO`     | `$WORKSPACE/checkouts/stickfoo-metro`                  | Implementation repository.                |
+| `$APP`       | `$METRO/apps/one`                                      | Metro One package to scaffold.            |
+| `$PROJECT`   | `$WORKSPACE/checkouts/stickfoo-project/metro/apps/one` | Planning repository and upstream context. |
 
 ## Working Agreements
 
