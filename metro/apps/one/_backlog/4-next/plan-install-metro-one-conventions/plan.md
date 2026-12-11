@@ -97,8 +97,8 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 **Changes:**
 
-- Reconcile the exact Root TS dependency set, including `@noodlestan/conventions-typescript@0.1.0` and `@noodlestan/conventions-unit-tests@0.1.0`, without duplicate package-local copies.
-- Preserve or add the repository guide links to both convention indexes.
+- Reconcile the exact Root TS dependency set, including `@noodlestan/conventions-typescript@0.1.0` and `@noodlestan/conventions-unit-tests@0.1.0`, plus the plan-pinned `@noodlestan/conventions-solidjs@0.0.1` and `@noodlestan/conventions-scss@0.0.1`, without duplicate package-local copies.
+- Preserve or add the repository guide links to all four convention indexes.
 - Configure Metro One lint, type-check, unit-test, build, and CI scripts so the root `npm run ci` reaches them through Turbo.
 - Add only the minimum convention-compliant unit-test entry needed to prove the configured command runs; do not add product or render assertions.
 - Verify installation and the root verification command.
@@ -119,7 +119,7 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 **Message:**
 
-configs(metro-one): Install TypeScript and unit-testing conventions.
+configs(metro-one): Install TypeScript, unit-test, SolidJS, and SCSS conventions.
 
 - Configure package checks and root CI delegation.
 - Preserve the exact pinned convention dependency set.
@@ -143,12 +143,13 @@ After `scaffold-metro-one` is complete, delegate the `install-conventions` instr
 
 ### Evidence
 
-- **Pinned dependencies** — the root manifest and lockfile contain the Root TS dependency set with both convention packages at `0.1.0`.
+- **Pinned dependencies** — the root manifest and lockfile contain the Root TS dependency set with TypeScript and unit-test conventions at `0.1.0` and SolidJS and SCSS conventions at `0.0.1`.
 - **Executable checks** — Metro One package checks pass individually and through `npm run ci` from `$METRO`.
 
 ### Findings
 
 - **Root tooling** — the repository already owns the convention packages and shared verification gate; Metro One must consume them from the workspace root.
+- **Additional conventions** — SolidJS and SCSS convention versions are pinned by this plan because the Root TS dependency set covers only TypeScript tooling and unit tests.
 
 ### Decisions
 

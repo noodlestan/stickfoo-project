@@ -38,7 +38,7 @@ If the scaffold is absent, the dependency set cannot be reconciled exactly, or a
 
 ## Goals
 
-Make the TypeScript and unit-test conventions executable for Metro One and reachable through the repository verification gate. The completed repository must contain the exact convention packages from the Root TS dependency set and a minimal test command that runs without product assertions.
+Make the TypeScript, unit-test, SolidJS, and SCSS conventions executable for Metro One and reachable through the repository verification gate. The completed repository must contain the exact convention packages listed in Step 1 and a minimal test command that runs without product assertions.
 
 ## Mandatory Reading
 
@@ -54,7 +54,7 @@ Make the TypeScript and unit-test conventions executable for Metro One and reach
 - `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md` — scaffold boundary.
 - `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/instructions/scaffold-package.md` — files and checks already owned by the scaffold.
 
-Follow every link under a listed `## Mandatory Reading` section. If a link is unavailable, REPORT A BLOCKER.
+Follow every link under a listed `## Mandatory Reading` section. If a link is unavailable, REPORT A BLOCKER. The SolidJS and SCSS convention indexes are installed in Step 2 and linked in the repository guide; they are not mandatory reading before installation.
 
 ## Operating Instructions
 
@@ -73,7 +73,7 @@ Use `npm install --package-lock-only` or an equivalent lockfile update only when
 From `$METRO`, run:
 
 ```bash
-npm ls @noodlestan/conventions-typescript @noodlestan/conventions-unit-tests --depth=0
+npm ls @noodlestan/conventions-typescript @noodlestan/conventions-unit-tests @noodlestan/conventions-solidjs @noodlestan/conventions-scss --depth=0
 npm run lint
 npm run lint --workspace @stickfoo/metro-one
 npm run type-check --workspace @stickfoo/metro-one
@@ -107,16 +107,23 @@ Compare `$METRO/package.json` with the Root TS dependency set. The exact require
 - `@noodlestan/eslint-config`: `0.0.9`
 - `@types/node`: `24.13.0`
 
-Do not silently upgrade or relocate these packages.
+Metro One additionally requires these exact convention packages at the repository root:
+
+- `@noodlestan/conventions-solidjs`: `0.0.1`
+- `@noodlestan/conventions-scss`: `0.0.1`
+
+Do not silently upgrade or relocate these packages. The registry Root TS record covers the first group; the two additional versions are pinned by this plan.
 
 ### Step 2 / 6 — Reconcile dependencies and guidance
 
-Ensure the root manifest and lockfile contain the exact entries above, including both convention packages. Do not add the convention packages to `$APP/package.json` when the workspace root already supplies them.
+Ensure the root manifest and lockfile contain the exact entries above, including all four convention packages. Do not add the convention packages to `$APP/package.json` when the workspace root already supplies them.
 
 Ensure `$METRO/_guide.md` links to:
 
 - `./node_modules/@noodlestan/conventions-typescript/art/index.md`
 - `./node_modules/@noodlestan/conventions-unit-tests/art/index.md`
+- `./node_modules/@noodlestan/conventions-solidjs/art/index.md`
+- `./node_modules/@noodlestan/conventions-scss/art/index.md`
 
 If those links already exist, preserve them and make no cosmetic rewrite. Do not create a second application guide or duplicate the convention text.
 
@@ -146,7 +153,7 @@ Apply the TypeScript convention index to any new or edited TypeScript. In partic
 
 From `$METRO`, run `npm ci` and then all commands under **Verifying Completion**. Confirm that:
 
-- both convention packages resolve at `0.1.0`;
+- TypeScript and unit-test conventions resolve at `0.1.0`, and SolidJS and SCSS conventions at `0.0.1`;
 - the package lint, type-check, unit-test, and build checks pass;
 - `npm run ci` from the repository root invokes the package checks through Turbo;
 - no scaffold-owned product or render assertions were added.
@@ -158,7 +165,7 @@ If a failure belongs to the scaffold or a later feature plan, capture the comman
 Stage only implementation-repository changes and commit with:
 
 ```text
-configs(metro-one): Install TypeScript and unit-testing conventions.
+configs(metro-one): Install TypeScript, unit-test, SolidJS, and SCSS conventions.
 
 - Configure package checks and root CI delegation.
 - Preserve the exact pinned convention dependency set.
@@ -169,7 +176,7 @@ The commit policy is `AUTONOMOUS`; the worker may commit and push after the fina
 ## Final Verification
 
 - Verify the exact Root TS dependency versions and lockfile resolution.
-- Verify both convention index links are present once in the repository guide.
+- Verify all four convention index links are present once in the repository guide.
 - Verify `$APP` exposes lint, type-check, unit-test, build, and CI checks.
 - Verify one minimal non-product unit-test entry runs in non-watch mode.
 - Run `npm run ci` from `$METRO`.
