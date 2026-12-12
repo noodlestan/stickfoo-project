@@ -145,7 +145,7 @@ build(metro-one): Add settings overlay shell.
 - Setting Up — `$METRO/_guide.md`.
 - Verifying Completion — `$METRO/_guide.md` and `$WORKSPACE/_guide.md`.
 - Writing Commit Message — `$WORKSPACE/knowledge/conventions/writing-commit-message.art`.
-- Reporting — write the rendered report to `$PROJECT/_backlog/6-plan/plan-add-settings-overlay-shell/instructions/add-overlay-shell__report.md`.
+- Reporting — write the rendered report to `$PROJECT/_backlog/3-now/plan-add-settings-overlay-shell/instructions/add-overlay-shell__report.md`.
 
 ## Work
 
