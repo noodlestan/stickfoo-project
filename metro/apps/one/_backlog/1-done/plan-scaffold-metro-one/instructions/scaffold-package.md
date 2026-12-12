@@ -50,7 +50,7 @@ Create the smallest browser-runnable SolidJS/Vite application surface for `@stic
 - `$METRO/package.json` — workspace scripts, pinned tool versions, and package manager.
 - `$APP/package.json` — current package metadata, dependencies, and scripts.
 - `$METRO/node_modules/@noodlestan/conventions-typescript/art/index.md` — applicable TypeScript structure and strictness conventions.
-- `$METRO/node_modules/@noodlestan/conventions-unit-tests/art/index.md` — applicable test naming and structure conventions.
+- `$METRO/node_modules/@noodlestan/conventions-typescript-testing/art/index.md` — applicable test naming and structure conventions.
 
 ## Operating Instructions
 

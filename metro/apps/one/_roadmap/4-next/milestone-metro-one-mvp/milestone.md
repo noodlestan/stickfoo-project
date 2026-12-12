@@ -277,7 +277,7 @@ The Phase 1 plan records are captured in `$PROJECT/_backlog/6-plan/`. Later phas
 **Changes:**
 
 - Install `@noodlestan/conventions-typescript`.
-- Install `@noodlestan/conventions-unit-tests`.
+- Install `@noodlestan/conventions-typescript-testing`.
 - Wire the convention indexes and test commands into the package.
 
 **Dependencies:**

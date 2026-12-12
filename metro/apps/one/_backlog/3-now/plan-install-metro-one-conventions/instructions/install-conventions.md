@@ -10,7 +10,7 @@
 
 Work only in `$METRO`; application changes are limited to `$APP`. This instruction deliberately does not recreate the application shell owned by `scaffold-metro-one`.
 
-If the scaffold is absent, the dependency set cannot be reconciled exactly, or a check cannot be made green without implementing a later feature plan, REPORT A BLOCKER and stop. If any commit has `MANUAL` policy, REPORT A BLOCKER instead of committing.
+If the scaffold is absent, the dependency set cannot be reconciled exactly, a convention index cannot be read, or a check cannot be made green without implementing a later feature plan, REPORT A BLOCKER and stop. If any commit has `MANUAL` policy, REPORT A BLOCKER instead of committing.
 
 ## How to Report Back to the Delegator
 
@@ -38,9 +38,11 @@ If the scaffold is absent, the dependency set cannot be reconciled exactly, or a
 
 ## Goals
 
-Make the TypeScript, unit-test, SolidJS, and SCSS conventions executable for Metro One and reachable through the repository verification gate. The completed repository must contain the exact convention packages listed in Step 1 and a minimal test command that runs without product assertions.
+Make the Noodlestan convention set executable for Metro One and reachable through the repository verification gate. The completed repository must declare the exact `0.2.0` packages listed in Step 1, advertise them in the repository and application guides, and expose a minimal test command that runs without product assertions.
 
 ## Mandatory Reading
+
+Read the source copies in the conventions checkout; these resolve before installation. After installation, the guide files must link to the installed copies under `node_modules`.
 
 - `$METRO/_guide.md` — repository conventions, setup, and root verification.
 - `$PROJECT/_guide.md` — planning scope.
@@ -48,13 +50,22 @@ Make the TypeScript, unit-test, SolidJS, and SCSS conventions executable for Met
 - `$METRO/package.json` — root scripts and pinned dev dependencies.
 - `$APP/package.json` — application scripts and dependencies.
 - `$METRO/turbo.json` — task propagation into workspaces.
-- `$WORKSPACE/checkouts/registry/_records/dependency-sets/root-ts.art` — exact required versions.
-- `$METRO/node_modules/@noodlestan/conventions-typescript/art/index.md` — TypeScript convention index.
-- `$METRO/node_modules/@noodlestan/conventions-unit-tests/art/index.md` — unit-test convention index and mandatory TypeScript dependency.
-- `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md` — scaffold boundary.
-- `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/instructions/scaffold-package.md` — files and checks already owned by the scaffold.
+- `$WORKSPACE/checkouts/registry/_records/dependency-sets/root-ts.art` — exact TypeScript tooling versions.
+- `$WORKSPACE/checkouts/conventions/packages/typescript/art/index.md` — TypeScript conventions.
+- `$WORKSPACE/checkouts/conventions/packages/typescript-testing/art/index.md` — TypeScript Testing conventions.
+- `$WORKSPACE/checkouts/conventions/packages/solidjs/art/index.md` — SolidJS conventions.
+- `$WORKSPACE/checkouts/conventions/packages/jsx/art/index.md` — JSX conventions.
+- `$WORKSPACE/checkouts/conventions/packages/scss/art/index.md` — SCSS conventions.
+- `$WORKSPACE/checkouts/conventions/packages/application/art/index.md` — Application conventions.
+- `$WORKSPACE/checkouts/conventions/packages/project-repository/art/index.md` — Project Repository conventions.
+- `$WORKSPACE/checkouts/conventions/packages/repository/art/index.md` — Repository conventions.
+- `$WORKSPACE/checkouts/conventions/packages/npm-manifest/art/index.md` — NPM Manifest conventions.
+- `$WORKSPACE/checkouts/conventions/packages/package/art/index.md` — Package conventions.
+- `$WORKSPACE/checkouts/conventions/packages/knowledge/art/index.md` — Knowledge conventions.
+- `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md` — scaffold boundary.
+- `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/instructions/scaffold-package.md` — files and checks already owned by the scaffold.
 
-Follow every link under a listed `## Mandatory Reading` section. If a link is unavailable, REPORT A BLOCKER. The SolidJS and SCSS convention indexes are installed in Step 2 and linked in the repository guide; they are not mandatory reading before installation.
+Follow every link under a listed `## Mandatory Reading` section. If a link is unavailable, REPORT A BLOCKER.
 
 ## Operating Instructions
 
@@ -73,7 +84,7 @@ Use `npm install --package-lock-only` or an equivalent lockfile update only when
 From `$METRO`, run:
 
 ```bash
-npm ls @noodlestan/conventions-typescript @noodlestan/conventions-unit-tests @noodlestan/conventions-solidjs @noodlestan/conventions-scss --depth=0
+npm ls @noodlestan/conventions-project-repository @noodlestan/conventions-repository @noodlestan/conventions-npm-manifest @noodlestan/conventions-package @noodlestan/conventions-knowledge @noodlestan/conventions-typescript @noodlestan/conventions-typescript-testing @noodlestan/conventions-solidjs @noodlestan/conventions-jsx @noodlestan/conventions-scss @noodlestan/conventions-application --depth=0
 npm run lint
 npm run lint --workspace @stickfoo/metro-one
 npm run type-check --workspace @stickfoo/metro-one
@@ -84,8 +95,8 @@ npm run ci
 
 ## Changes
 
-- Step 1 / 6 — Confirm the scaffold boundary, current scripts, Turbo tasks, and exact Root TS dependency set.
-- Step 2 / 6 — Reconcile root convention dependencies and the convention-index guide links.
+- Step 1 / 6 — Confirm the scaffold boundary, current scripts, Turbo tasks, and exact convention dependency set.
+- Step 2 / 6 — Reconcile root and application manifests, lockfile, repository guide, and application guide.
 - Step 3 / 6 — Configure Metro One lint, type-check, unit-test, build, and CI scripts without recreating scaffold files.
 - Step 4 / 6 — Add or retain one minimal unit-test entry that exercises the configured Vitest command without product assertions.
 - Step 5 / 6 — Run package and repository verification gates.
@@ -97,35 +108,59 @@ npm run ci
 
 Read the scaffold instruction and inspect `$METRO/package.json`, `$APP/package.json`, `$METRO/turbo.json`, and the existing scaffold files. Confirm that the browser shell, Vite configuration, TypeScript configuration, and basic test entry are scaffold-owned. Do not replace them.
 
-Compare `$METRO/package.json` with the Root TS dependency set. The exact required entries are:
+Compare `$METRO/package.json` with this exact root convention set:
 
-- `@noodlestan/conventions-typescript`: `0.1.0`
-- `@noodlestan/conventions-unit-tests`: `0.1.0`
-- `typescript`: `5.9.3`
-- `@noodlestan/tsconfig`: `0.2.1`
-- `eslint`: `8.57.1`
-- `@noodlestan/eslint-config`: `0.0.9`
-- `@types/node`: `24.13.0`
+- `@noodlestan/conventions-project-repository`: `0.2.0`
+- `@noodlestan/conventions-repository`: `0.2.0`
+- `@noodlestan/conventions-npm-manifest`: `0.2.0`
+- `@noodlestan/conventions-package`: `0.2.0`
+- `@noodlestan/conventions-knowledge`: `0.2.0`
+- `@noodlestan/conventions-typescript`: `0.2.0`
+- `@noodlestan/conventions-typescript-testing`: `0.2.0`
+- `@noodlestan/conventions-solidjs`: `0.2.0`
+- `@noodlestan/conventions-jsx`: `0.2.0`
+- `@noodlestan/conventions-scss`: `0.2.0`
 
-Metro One additionally requires these exact convention packages at the repository root:
+The non-convention Root TS tooling entries remain as declared by the registry record: `typescript@5.9.3`, `@noodlestan/tsconfig@0.2.1`, `eslint@8.57.1`, `@noodlestan/eslint-config@0.0.9`, and `@types/node@24.13.0`.
 
-- `@noodlestan/conventions-solidjs`: `0.0.1`
-- `@noodlestan/conventions-scss`: `0.0.1`
+`$APP/package.json` must declare only this application convention dependency:
 
-Do not silently upgrade or relocate these packages. The registry Root TS record covers the first group; the two additional versions are pinned by this plan.
+- `@noodlestan/conventions-application`: `0.2.0`
+
+Do not silently upgrade, downgrade, rename, or duplicate these packages. The workspace root supplies the hoisted installation; the application manifest declares only its own package-level convention.
 
 ### Step 2 / 6 — Reconcile dependencies and guidance
 
-Ensure the root manifest and lockfile contain the exact entries above, including all four convention packages. Do not add the convention packages to `$APP/package.json` when the workspace root already supplies them.
+Ensure the root manifest and lockfile contain the exact root set above, and the application manifest contains `@noodlestan/conventions-application@0.2.0`. Do not duplicate the root convention packages in `$APP/package.json`.
 
-Ensure `$METRO/_guide.md` links to:
+Update `$METRO/_guide.md` so its `## Conventions` section lists the installed root entry points:
 
-- `./node_modules/@noodlestan/conventions-typescript/art/index.md`
-- `./node_modules/@noodlestan/conventions-unit-tests/art/index.md`
-- `./node_modules/@noodlestan/conventions-solidjs/art/index.md`
-- `./node_modules/@noodlestan/conventions-scss/art/index.md`
+- `./node_modules/@noodlestan/conventions-project-repository/art/index.md` — Project Repository conventions.
+- `./node_modules/@noodlestan/conventions-repository/art/index.md` — Repository conventions.
+- `./node_modules/@noodlestan/conventions-npm-manifest/art/index.md` — NPM Manifest conventions.
+- `./node_modules/@noodlestan/conventions-package/art/index.md` — Package conventions.
+- `./node_modules/@noodlestan/conventions-knowledge/art/index.md` — Knowledge conventions.
+- `./node_modules/@noodlestan/conventions-typescript/art/index.md` — TypeScript conventions.
+- `./node_modules/@noodlestan/conventions-typescript-testing/art/index.md` — TypeScript Testing conventions.
+- `./node_modules/@noodlestan/conventions-solidjs/art/index.md` — SolidJS conventions.
+- `./node_modules/@noodlestan/conventions-jsx/art/index.md` — JSX conventions.
+- `./node_modules/@noodlestan/conventions-scss/art/index.md` — SCSS conventions.
 
-If those links already exist, preserve them and make no cosmetic rewrite. Do not create a second application guide or duplicate the convention text.
+Preserve the existing setup and verification instructions; change only the convention list and its explanatory sentence.
+
+Create or update `$APP/_guide.md` with a deduplicated application conventions section that begins:
+
+```md
+This package follows strict conventions.
+
+::READ `../../_guide.md` for repository-wide conventions.
+```
+
+Then list only the application delta:
+
+- `../../node_modules/@noodlestan/conventions-application/art/index.md` — Application conventions.
+
+Use `../../node_modules/...` because workspace dependencies are hoisted to `$METRO/node_modules`. Do not repeat the root convention list in the application guide, and do not create a second copy of the guide at the repository root.
 
 ### Step 3 / 6 — Configure executable checks
 
@@ -145,7 +180,7 @@ If the scaffold’s test configuration uses a different explicit entry, keep it 
 
 Keep the scaffold smoke/configuration test if it already satisfies the unit-test command. Otherwise add exactly one small test under the scaffold’s existing test location. It may assert only a stable configuration or pure, non-product fact needed to prove Vitest is wired.
 
-Follow the unit-test conventions: descriptions begin with `WHEN`, `FOR`, or `GIVEN`; separate setup, invocation, and assertion blocks; do not add render-library dependencies; do not assert the placeholder heading or any future screen.
+Follow the TypeScript Testing conventions: descriptions begin with `WHEN`, `FOR`, or `GIVEN`; separate setup, invocation, and assertion blocks; do not add render-library dependencies; do not assert the placeholder heading or any future screen.
 
 Apply the TypeScript convention index to any new or edited TypeScript. In particular, do not introduce `any`, non-null assertions, interfaces, or unneeded exported types.
 
@@ -153,7 +188,8 @@ Apply the TypeScript convention index to any new or edited TypeScript. In partic
 
 From `$METRO`, run `npm ci` and then all commands under **Verifying Completion**. Confirm that:
 
-- TypeScript and unit-test conventions resolve at `0.1.0`, and SolidJS and SCSS conventions at `0.0.1`;
+- every root convention package and the application convention package resolve at `0.2.0`;
+- the repository guide lists the ten root entry points once, and `$APP/_guide.md` inherits them with `::READ ../../_guide.md` rather than duplicating them;
 - the package lint, type-check, unit-test, and build checks pass;
 - `npm run ci` from the repository root invokes the package checks through Turbo;
 - no scaffold-owned product or render assertions were added.
@@ -165,18 +201,19 @@ If a failure belongs to the scaffold or a later feature plan, capture the comman
 Stage only implementation-repository changes and commit with:
 
 ```text
-configs(metro-one): Install TypeScript, unit-test, SolidJS, and SCSS conventions.
+configs(metro-one): Install Noodlestan conventions.
 
 - Configure package checks and root CI delegation.
-- Preserve the exact pinned convention dependency set.
+- Preserve the exact pinned 0.2.0 convention set.
 ```
 
 The commit policy is `AUTONOMOUS`; the worker may commit and push after the final verification is green. Do not include planning files in the implementation-repository commit.
 
 ## Final Verification
 
-- Verify the exact Root TS dependency versions and lockfile resolution.
-- Verify all four convention index links are present once in the repository guide.
+- Verify the exact root and application convention versions and lockfile resolution.
+- Verify all root convention index links are present once in `$METRO/_guide.md`.
+- Verify `$APP/_guide.md` reads `../../_guide.md` and lists only the application convention delta.
 - Verify `$APP` exposes lint, type-check, unit-test, build, and CI checks.
 - Verify one minimal non-product unit-test entry runs in non-watch mode.
 - Run `npm run ci` from `$METRO`.

@@ -82,7 +82,7 @@ Execute from `$METRO/`. Package files and source are under `$APP/`.
 - Reference solid-dev-tools manifest — `$NO_COMPLY/libs/solid-dev-tools/package.json`
 - Reference standard-ui manifest — `$NO_COMPLY/libs/standard-ui/package.json`
 - TypeScript conventions — `$METRO/node_modules/@noodlestan/conventions-typescript/art/index.md`
-- Unit-test conventions — `$METRO/node_modules/@noodlestan/conventions-unit-tests/art/index.md`
+- TypeScript Testing conventions — `$METRO/node_modules/@noodlestan/conventions-typescript-testing/art/index.md`
 
 ## Items
 

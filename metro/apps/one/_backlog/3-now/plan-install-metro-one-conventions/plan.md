@@ -97,15 +97,15 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 **Changes:**
 
-- Reconcile the exact Root TS dependency set, including `@noodlestan/conventions-typescript@0.1.0` and `@noodlestan/conventions-unit-tests@0.1.0`, plus the plan-pinned `@noodlestan/conventions-solidjs@0.0.1` and `@noodlestan/conventions-scss@0.0.1`, without duplicate package-local copies.
-- Preserve or add the repository guide links to all four convention indexes.
+- Reconcile the exact `0.2.0` root convention set, including `@noodlestan/conventions-typescript-testing` in place of the retired unit-tests package, and `@noodlestan/conventions-application@0.2.0` in the application manifest only.
+- Add the repository guide entry points and a deduplicated application guide that reads `../../_guide.md` for repository-wide conventions.
 - Configure Metro One lint, type-check, unit-test, build, and CI scripts so the root `npm run ci` reaches them through Turbo.
 - Add only the minimum convention-compliant unit-test entry needed to prove the configured command runs; do not add product or render assertions.
 - Verify installation and the root verification command.
 
 **Dependencies:**
 
-- Plan: Scaffold Metro One — `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md`.
+- Plan: Scaffold Metro One — `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md`.
 
 #### Commits:
 
@@ -119,20 +119,20 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 **Message:**
 
-configs(metro-one): Install TypeScript, unit-test, SolidJS, and SCSS conventions.
+configs(metro-one): Install Noodlestan conventions.
 
 - Configure package checks and root CI delegation.
-- Preserve the exact pinned convention dependency set.
+- Preserve the exact pinned 0.2.0 convention set.
 
 ## Work
 
 ### Next
 
-After `scaffold-metro-one` is complete, delegate the `install-conventions` instructions.
+Delegate the refreshed `install-conventions` instructions.
 
 ### Blockers
 
-- **Scaffold Metro One** — the application shell and test entry owned by `scaffold-metro-one` must exist before this plan can be delegated.
+None.
 
 ## Coordination
 
@@ -143,13 +143,14 @@ After `scaffold-metro-one` is complete, delegate the `install-conventions` instr
 
 ### Evidence
 
-- **Pinned dependencies** — the root manifest and lockfile contain the Root TS dependency set with TypeScript and unit-test conventions at `0.1.0` and SolidJS and SCSS conventions at `0.0.1`.
+- **Pinned dependencies** — the root manifest and lockfile contain the complete `0.2.0` convention set, and the application manifest declares `@noodlestan/conventions-application@0.2.0`.
 - **Executable checks** — Metro One package checks pass individually and through `npm run ci` from `$METRO`.
 
 ### Findings
 
 - **Root tooling** — the repository already owns the convention packages and shared verification gate; Metro One must consume them from the workspace root.
-- **Additional conventions** — SolidJS and SCSS convention versions are pinned by this plan because the Root TS dependency set covers only TypeScript tooling and unit tests.
+- **Renamed conformance package** — TypeScript Testing replaces the retired unit-tests package at `0.2.0`; Project Repository replaces Project Repo.
+- **Hoisted guides** — application guide links use `../../node_modules/...` and inherit repository-wide conventions instead of duplicating them.
 
 ### Decisions
 
@@ -162,6 +163,7 @@ After `scaffold-metro-one` is complete, delegate the `install-conventions` instr
 
 ### Follow Ups
 
+- **Commits conventions** — install `@noodlestan/conventions-commits` separately once `0.2.0` is published; it is not part of this iteration.
 - **Feature work** — implement product and render behaviour in the dependent Metro One plans.
 
 ### Feedback

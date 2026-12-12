@@ -73,7 +73,7 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 - Metro One planning guide — `$PROJECT/_guide.md`
 - UX MVP — `$PROJECT/knowledge/design/ux-mvp.md`
 - Vitest dependency set — `$WORKSPACE/checkouts/registry/_records/dependency-sets/vitest.art`
-- Unit-test conventions — `$METRO/node_modules/@noodlestan/conventions-unit-tests/art/index.md` (workspace source: `$WORKSPACE/checkouts/conventions/packages/unit-tests/art/index.md`)
+- TypeScript Testing conventions — `$METRO/node_modules/@noodlestan/conventions-typescript-testing/art/index.md` (workspace source: `$WORKSPACE/checkouts/conventions/packages/typescript-testing/art/index.md`)
 - Reference helper layout — `$WORKSPACE/checkouts/art-works/cli/workspace/src/test/helpers/`
 - Reference single-unit test with externalized mocks and fixtures — `$WORKSPACE/checkouts/art-works/cli/workspace/src/commands/checkouts/runCheckoutsRun.test.ts`
 - Existing implementation and test files under `$APP` — inspect these before selecting paths or helpers.
