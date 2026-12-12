@@ -2,7 +2,7 @@
 
 **ID:** `solidjs-hello-world`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -65,15 +65,15 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions                                                                                     | Status  |
-| ------------------------------------------------------------------------------------------------------------ | ------- |
-| Iteration: Render heading `$PROJECT/_backlog/6-plan/plan-solidjs-hello-world/instructions/render-heading.md` | `READY` |
+| Iteration / Instructions                                                                                    | Status    |
+| ----------------------------------------------------------------------------------------------------------- | --------- |
+| Iteration: Render heading `$PROJECT/_backlog/3-now/plan-solidjs-hello-world/instructions/render-heading.md` | `WORKING` |
 
 ### Iteration: Render heading
 
 **Id:** `render-heading`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Confirm the SolidJS application can render a real screen surface.
 
@@ -81,7 +81,7 @@ Execute from `$METRO/`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/6-plan/plan-solidjs-hello-world/instructions/render-heading.md`
+**Instructions:** `$PROJECT/_backlog/3-now/plan-solidjs-hello-world/instructions/render-heading.md`
 
 **Changes:**
 
@@ -92,8 +92,8 @@ Execute from `$METRO/`.
 
 **Dependencies:**
 
-- Plan: Scaffold Metro One — `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md` — must be `DONE`.
-- Plan: Install Metro One Conventions — `$PROJECT/_backlog/4-next/plan-install-metro-one-conventions/plan.md` — must be `DONE`.
+- Plan: Scaffold Metro One — `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md` — must be `DONE`.
+- Plan: Install Metro One Conventions — `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/plan.md` — must be `DONE`.
 
 #### Commits:
 

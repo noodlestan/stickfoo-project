@@ -16,7 +16,7 @@ RULE: If a dependency is not `DONE`, if you are instructed to **REPORT A BLOCKER
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather evidence of changes and verification results, or exact blocker details.
-3. Render the report with `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to `$PROJECT/_backlog/6-plan/plan-solidjs-hello-world/instructions/render-heading__report.md`.
+3. Render the report with `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to `$PROJECT/_backlog/3-now/plan-solidjs-hello-world/instructions/render-heading__report.md`.
 4. Send the delegator a terse summary.
 
 ## Path Variables
@@ -45,8 +45,8 @@ Render the first SolidJS heading described by the `solidjs-hello-world` plan and
 - `$METRO/package.json`
 - `$APP/package.json`
 - `$PROJECT/knowledge/design/ux-mvp.md`
-- `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md`
-- `$PROJECT/_backlog/4-next/plan-install-metro-one-conventions/plan.md`
+- `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md`
+- `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/plan.md`
 - `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart`
 
 Follow any `## Mandatory Reading` links in these files. If a listed file or linked mandatory file cannot be read, REPORT A BLOCKER.
