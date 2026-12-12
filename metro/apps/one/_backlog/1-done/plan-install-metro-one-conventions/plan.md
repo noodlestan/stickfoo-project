@@ -2,7 +2,7 @@
 
 **ID:** `install-metro-one-conventions`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -77,15 +77,15 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 ## Items:
 
-| Iteration / Instructions                                                                                                        | Status    |
-| ------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Iteration: Install conventions `$PROJECT/_backlog/3-now/plan-install-metro-one-conventions/instructions/install-conventions.md` | `WORKING` |
+| Iteration / Instructions                                                                                                         | Status |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Install conventions `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/instructions/install-conventions.md` | `DONE` |
 
 ### Iteration: Install conventions
 
 **Id:** `install-conventions`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Add the required convention packages and checks before application features are implemented.
 
@@ -93,7 +93,7 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/3-now/plan-install-metro-one-conventions/instructions/install-conventions.md`
+**Instructions:** `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/instructions/install-conventions.md`
 
 **Changes:**
 
@@ -109,9 +109,9 @@ Execute from `$METRO/`; package-level changes are under `$APP/`.
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch     | Policy       | Hash  | Status     |
-| ------------------------------- | ---------------------------------- | ------------ | ----- | ---------- |
-| `install-metro-one-conventions` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `AUTHORED` |
+| ID                              | Repository / Checkout / Branch     | Policy       | Hash      | Status      |
+| ------------------------------- | ---------------------------------- | ------------ | --------- | ----------- |
+| `install-metro-one-conventions` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | `568172e` | `COMMITTED` |
 
 ##### Commit: `install-metro-one-conventions`
 
@@ -128,7 +128,7 @@ configs(metro-one): Install Noodlestan conventions.
 
 ### Next
 
-Delegate the refreshed `install-conventions` instructions.
+None. Downstream Phase 1 plans proceed in milestone order.
 
 ### Blockers
 
@@ -163,12 +163,15 @@ None.
 
 ### Follow Ups
 
+- [NICE_TO_HAVE] Align `$APP/.prettierignore` with root ignore patterns before coverage output or generated Vite types appear.
+- [NICE_TO_HAVE] Complete the `$APP/_guide.md` package sections — Recommended Reading, Resource Layout, Workflow, Setup, and Verification — in a later scaffold/guide iteration.
+- [NICE_TO_HAVE] Validate the exact commit message and body before the first push.
 - **Commits conventions** — install `@noodlestan/conventions-commits` separately once `0.2.0` is published; it is not part of this iteration.
 - **Feature work** — implement product and render behaviour in the dependent Metro One plans.
 
 ### Feedback
 
-None.
+- Convention instructions must be validated against published package names, versions, installed entry paths, and hoisted guide locations before delegation.
 
 ## Operating Instructions
 
