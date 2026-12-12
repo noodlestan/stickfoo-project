@@ -2,7 +2,7 @@
 
 **ID:** `no-comply-ui-hello-world`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -86,15 +86,15 @@ Execute from `$METRO/`. Package files and source are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions             | Status    |
-| ------------------------------------ | --------- |
-| Iteration: Render Standard UI Button | `WORKING` |
+| Iteration / Instructions             | Status |
+| ------------------------------------ | ------ |
+| Iteration: Render Standard UI Button | `DONE` |
 
 ### Iteration: Render Standard UI Button
 
 **Id:** `render-standard-button`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Establish the smallest working Standard UI provider boundary and prove that a real Standard UI Button renders in Metro One.
 
@@ -149,9 +149,9 @@ Execute from `$METRO/`. Package files and source are under `$APP/`.
 
 #### Commits
 
-| ID                         | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| -------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `no-comply-ui-hello-world` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| -------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `no-comply-ui-hello-world` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `c90a946` | `COMMITTED` |
 
 ##### Commit: `no-comply-ui-hello-world`
 
@@ -176,7 +176,7 @@ build(metro-one): Render No Comply Standard UI Button.
 
 ### Next
 
-Delegate `render-standard-button`.
+None. Downstream Phase 1 plans proceed in milestone order.
 
 ### Blockers
 
@@ -209,9 +209,15 @@ None.
 - The app loads through the existing dev entry without missing-provider errors.
 - The package build and repository `npm run ci` pass after lockfile resolution.
 
+### Follow Ups
+
+- [NICE_TO_HAVE] Stop exporting `AppNavigationAPI` and `AppStatusAPI` unless they become a real public contract outside `types.ts`.
+- [NICE_TO_HAVE] Report module-barrel files in the worker’s complete changed-file list.
+- [NICE_TO_HAVE] State dev-server smoke-check limitations explicitly when Button presence is proven only by the focused DOM test.
+
 ### Feedback
 
-None.
+- Browser test doubles belong in `test/helpers/{domain}/` from the start; the plan should state the helper location when a DOM shim is foreseeable.
 
 ## Operating Instructions
 
