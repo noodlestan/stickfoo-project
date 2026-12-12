@@ -2,7 +2,7 @@
 
 **ID:** `establish-screen-shell`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -59,7 +59,7 @@ Execute from `$METRO/`. Planning artefacts are maintained under `$PROJECT`.
 ### Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: No Comply UI Hello World — `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md`
+- Plan: No Comply UI Hello World — `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md`
 
 ### Required Skills
 
@@ -84,15 +84,15 @@ Execute from `$METRO/`. Planning artefacts are maintained under `$PROJECT`.
 
 ## Items
 
-| Iteration / Instructions                                                                                                  | Status  |
-| ------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Create screen shell `$PROJECT/_backlog/6-plan/plan-establish-screen-shell/instructions/create-screen-shell.md` | `READY` |
+| Iteration / Instructions                                                                                                 | Status    |
+| ------------------------------------------------------------------------------------------------------------------------ | --------- |
+| Iteration: Create screen shell `$PROJECT/_backlog/3-now/plan-establish-screen-shell/instructions/create-screen-shell.md` | `WORKING` |
 
 ### Iteration: Create screen shell
 
 **Id:** `create-screen-shell`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Establish the default Visualization screen and application navigation boundary.
 
@@ -100,7 +100,7 @@ Execute from `$METRO/`. Planning artefacts are maintained under `$PROJECT`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/6-plan/plan-establish-screen-shell/instructions/create-screen-shell.md`
+**Instructions:** `$PROJECT/_backlog/3-now/plan-establish-screen-shell/instructions/create-screen-shell.md`
 
 **Changes:**
 
@@ -113,10 +113,10 @@ Execute from `$METRO/`. Planning artefacts are maintained under `$PROJECT`.
 
 **Dependencies:**
 
-- Plan: Scaffold Metro One — `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md` — must be `DONE`.
-- Plan: Install Metro One Conventions — `$PROJECT/_backlog/4-next/plan-install-metro-one-conventions/plan.md` — must be `DONE`.
-- Plan: SolidJS Hello World — `$PROJECT/_backlog/4-next/plan-solidjs-hello-world/plan.md` — must be `DONE`.
-- Plan: No Comply UI Hello World — `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md` — must be `DONE`.
+- Plan: Scaffold Metro One — `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md` — must be `DONE`.
+- Plan: Install Metro One Conventions — `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/plan.md` — must be `DONE`.
+- Plan: SolidJS Hello World — `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/plan.md` — must be `DONE`.
+- Plan: No Comply UI Hello World — `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md` — must be `DONE`.
 
 #### Commits
 
@@ -147,12 +147,11 @@ build(metro-one): Establish routed visualization screen shell.
 
 ### Next
 
-Delegate `create-screen-shell` only after all four dependency plans are `DONE`.
+Delegate `create-screen-shell`.
 
 ### Blockers
 
-- The four prerequisite plans are currently `READY`, not `DONE`; delegation is gated until their implementation and verification complete.
-- The implementation checkout `$METRO` is a separate repository from this planning checkout; the worker must consume its actual generated source paths.
+None.
 
 ### Anti-scope
 

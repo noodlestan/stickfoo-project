@@ -16,7 +16,7 @@ RULE: If a dependency gate is not `DONE`, setup fails, or any verification canno
 
 1. Summarise whether this is a completion report or a BLOCKER.
 2. Gather the changed-file list, route/provider/screen evidence, verification results, dependency or lockfile changes, and anti-scope confirmation.
-3. Use the `render-template` skill with `.agents/domains/plans/templates/instructions-report.tart` to write the report to `$PROJECT/_backlog/6-plan/plan-establish-screen-shell/instructions/create-screen-shell__report.md`.
+3. Use the `render-template` skill with `.agents/domains/plans/templates/instructions-report.tart` to write the report to `$PROJECT/_backlog/3-now/plan-establish-screen-shell/instructions/create-screen-shell__report.md`.
 4. Respond tersely with the report path, outcome, and commit hash when successful.
 
 ## Path Variables
