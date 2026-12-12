@@ -2,7 +2,7 @@
 
 **ID:** `solidjs-hello-world`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -65,15 +65,15 @@ Execute from `$METRO/`.
 
 ## Items:
 
-| Iteration / Instructions                                                                                    | Status    |
-| ----------------------------------------------------------------------------------------------------------- | --------- |
-| Iteration: Render heading `$PROJECT/_backlog/3-now/plan-solidjs-hello-world/instructions/render-heading.md` | `WORKING` |
+| Iteration / Instructions                                                                                     | Status |
+| ------------------------------------------------------------------------------------------------------------ | ------ |
+| Iteration: Render heading `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/instructions/render-heading.md` | `DONE` |
 
 ### Iteration: Render heading
 
 **Id:** `render-heading`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Confirm the SolidJS application can render a real screen surface.
 
@@ -81,7 +81,7 @@ Execute from `$METRO/`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/3-now/plan-solidjs-hello-world/instructions/render-heading.md`
+**Instructions:** `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/instructions/render-heading.md`
 
 **Changes:**
 
@@ -97,9 +97,9 @@ Execute from `$METRO/`.
 
 #### Commits:
 
-| ID                    | Repository / Checkout / Branch     | Policy       | Hash  | Status     |
-| --------------------- | ---------------------------------- | ------------ | ----- | ---------- |
-| `solidjs-hello-world` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | (TBD) | `AUTHORED` |
+| ID                    | Repository / Checkout / Branch     | Policy       | Hash      | Status      |
+| --------------------- | ---------------------------------- | ------------ | --------- | ----------- |
+| `solidjs-hello-world` | Stickfoo Metro / `$METRO` / `main` | `AUTONOMOUS` | `b4d3cd6` | `COMMITTED` |
 
 ##### Commit: `solidjs-hello-world`
 
@@ -121,7 +121,11 @@ build(metro-one): Render SolidJS hello world.
 
 ### Next
 
-Delegate the `render-heading` instructions after the scaffold and conventions iterations are DONE.
+None. Downstream Phase 1 plans proceed in milestone order.
+
+### Blockers
+
+None.
 
 ### Anti-scope
 
@@ -146,6 +150,18 @@ Delegate the `render-heading` instructions after the scaffold and conventions it
 - `npm run build --workspace @stickfoo/metro-one` passes.
 - The dev server serves the application and mounts the heading.
 - `npm run ci` passes from `$METRO`.
+
+## Coordination
+
+### Follow Ups
+
+- [NICE_TO_HAVE] Derive the focused test's SSR plugin options from the package Vite config, or document why `configFile: false` and inline SSR options are required.
+- [NICE_TO_HAVE] Add an explicit component type assertion around the module loaded by `ssrLoadModule` instead of leaving it implicitly untyped.
+- [NICE_TO_HAVE] Assert heading count and text separately so future accessible/styling attributes do not break the test.
+
+### Feedback
+
+- The plan's SSR fallback note was sufficient to resolve the missing DOM-test environment without expanding scope.
 
 ## Operating Instructions
 
