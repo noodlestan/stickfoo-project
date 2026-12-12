@@ -2,7 +2,7 @@
 
 **ID:** `establish-screen-shell`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -84,15 +84,15 @@ Execute from `$METRO/`. Planning artefacts are maintained under `$PROJECT`.
 
 ## Items
 
-| Iteration / Instructions                                                                                                 | Status    |
-| ------------------------------------------------------------------------------------------------------------------------ | --------- |
-| Iteration: Create screen shell `$PROJECT/_backlog/3-now/plan-establish-screen-shell/instructions/create-screen-shell.md` | `WORKING` |
+| Iteration / Instructions                                                                                                  | Status |
+| ------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Create screen shell `$PROJECT/_backlog/1-done/plan-establish-screen-shell/instructions/create-screen-shell.md` | `DONE` |
 
 ### Iteration: Create screen shell
 
 **Id:** `create-screen-shell`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Establish the default Visualization screen and application navigation boundary.
 
@@ -100,7 +100,7 @@ Execute from `$METRO/`. Planning artefacts are maintained under `$PROJECT`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/3-now/plan-establish-screen-shell/instructions/create-screen-shell.md`
+**Instructions:** `$PROJECT/_backlog/1-done/plan-establish-screen-shell/instructions/create-screen-shell.md`
 
 **Changes:**
 
@@ -120,9 +120,9 @@ Execute from `$METRO/`. Planning artefacts are maintained under `$PROJECT`.
 
 #### Commits
 
-| ID                       | Repository / Checkout / Branch            | Policy   | Hash  | Status     |
-| ------------------------ | ----------------------------------------- | -------- | ----- | ---------- |
-| `establish-screen-shell` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch            | Policy   | Hash      | Status      |
+| ------------------------ | ----------------------------------------- | -------- | --------- | ----------- |
+| `establish-screen-shell` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | `17a8300` | `COMMITTED` |
 
 ##### Commit: `establish-screen-shell`
 
@@ -147,7 +147,7 @@ build(metro-one): Establish routed visualization screen shell.
 
 ### Next
 
-Delegate `create-screen-shell`.
+None. Downstream Phase 1 plans proceed in milestone order.
 
 ### Blockers
 
@@ -197,9 +197,14 @@ The worker report must include:
 - explicit confirmation that settings, About, alternate modes, and metronome behaviour were not implemented;
 - blockers or follow-up observations, using `NONE` when clear.
 
+### Follow Ups
+
+- [NICE_TO_HAVE] Assert the default `/` location separately from the accessible Visualization label in the focused test.
+- [NICE_TO_HAVE] Use a semantic role-based query instead of matching the raw `aria-label` string, and include explicit `NONE` lines in worker reports.
+
 ### Feedback
 
-None.
+- Reference-provider adaptation decisions should state which providers are intentionally omitted and why, so later plans do not assume the full demo chain.
 
 ## Operating Instructions
 
