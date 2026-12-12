@@ -2,7 +2,7 @@
 
 **ID:** `add-settings-overlay-shell`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -58,8 +58,8 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 ### Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: Establish Screen Shell — `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md`
-- Plan: No Comply UI Hello World — `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md`
+- Plan: Establish Screen Shell — `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`
+- Plan: No Comply UI Hello World — `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md`
 
 ### Required Skills
 
@@ -81,15 +81,15 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 ## Items
 
-| Iteration / Instructions                                                                                                  | Status  |
-| ------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Add overlay shell `$PROJECT/_backlog/6-plan/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md` | `READY` |
+| Iteration / Instructions                                                                                                 | Status    |
+| ------------------------------------------------------------------------------------------------------------------------ | --------- |
+| Iteration: Add overlay shell `$PROJECT/_backlog/3-now/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md` | `WORKING` |
 
 ### Iteration: Add overlay shell
 
 **Id:** `add-overlay-shell`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Establish a usable, accessible settings overlay boundary without implementing settings behavior.
 
@@ -97,7 +97,7 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/6-plan/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md`
+**Instructions:** `$PROJECT/_backlog/3-now/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md`
 
 **Changes:**
 
@@ -109,8 +109,8 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 **Dependencies:**
 
-- Plan: Establish Screen Shell — `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md` — must be `DONE`; this supplies the routed Visualization screen and provider boundary.
-- Plan: No Comply UI Hello World — `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md` — must be `DONE`; this supplies the direct Standard UI dependency and provider proof.
+- Plan: Establish Screen Shell — `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md` — must be `DONE`; this supplies the routed Visualization screen and provider boundary.
+- Plan: No Comply UI Hello World — `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md` — must be `DONE`; this supplies the direct Standard UI dependency and provider proof.
 - Existing `$APP` package/test scripts and the actual generated source files must be available in `$METRO`.
 
 #### Commits
@@ -151,12 +151,11 @@ build(metro-one): Add settings overlay shell.
 
 ### Next
 
-Delegate `add-overlay-shell` only after both dependency plans are `DONE` and `$METRO` contains the completed screen/provider shell.
+Delegate `add-overlay-shell`.
 
 ### Blockers
 
-- Delegation is gated until `establish-screen-shell` and `no-comply-ui-hello-world` are `DONE`; both current planning records are `READY`, not evidence of implementation completion.
-- The planning checkout and implementation checkout are separate repositories; the worker must inspect actual generated source paths in `$METRO`.
+None.
 
 ### Anti-scope
 

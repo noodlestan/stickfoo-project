@@ -14,7 +14,7 @@ Work from `$METRO`. If instructed to **REPORT A BLOCKER**, or if setup fails, a 
 
 1. Summarise whether this is a completion or `BLOCKER` report.
 2. Gather the changed-file, dependency, provider/modal, test, build, smoke-check, CI, commit, and scope evidence.
-3. Use `render-template` with `$DOMAINS/plans/templates/instructions-report.tart` and write the report to `$PROJECT/_backlog/6-plan/plan-add-settings-overlay-shell/instructions/add-overlay-shell__report.md`.
+3. Use `render-template` with `$DOMAINS/plans/templates/instructions-report.tart` and write the report to `$PROJECT/_backlog/3-now/plan-add-settings-overlay-shell/instructions/add-overlay-shell__report.md`.
 4. Include `NONE` for blockers or follow-ups when clear, then send a terse pointer to the delegator.
 
 ## Path Variables
@@ -72,8 +72,8 @@ Follow any `## Mandatory Reading` links in those files. If a required file canno
 
 Switch to `agent-worker`. From `$METRO`, run setup. Confirm both dependency plans are `DONE`:
 
-- `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md`
-- `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md`
+- `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`
+- `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md`
 
 If either is not `DONE`, or the routed/provider screen shell is absent, REPORT A BLOCKER and do not edit or commit. Inspect the actual `$APP` root, route/screen exports, test bootstrap, scripts, and provider composition; adapt reference patterns without assuming their directory layout.
 
