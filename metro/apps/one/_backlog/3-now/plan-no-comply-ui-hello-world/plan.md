@@ -2,7 +2,7 @@
 
 **ID:** `no-comply-ui-hello-world`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -86,15 +86,15 @@ Execute from `$METRO/`. Package files and source are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions             | Status  |
-| ------------------------------------ | ------- |
-| Iteration: Render Standard UI Button | `READY` |
+| Iteration / Instructions             | Status    |
+| ------------------------------------ | --------- |
+| Iteration: Render Standard UI Button | `WORKING` |
 
 ### Iteration: Render Standard UI Button
 
 **Id:** `render-standard-button`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Establish the smallest working Standard UI provider boundary and prove that a real Standard UI Button renders in Metro One.
 
@@ -113,9 +113,9 @@ Execute from `$METRO/`. Package files and source are under `$APP/`.
 
 **Dependencies:**
 
-- Plan: Scaffold Metro One — `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md` — must be `DONE`; consume its files and do not recreate them.
-- Plan: Install Metro One Conventions — `$PROJECT/_backlog/4-next/plan-install-metro-one-conventions/plan.md` — must be `DONE`; use its scripts and test conventions.
-- Plan: SolidJS Hello World — `$PROJECT/_backlog/4-next/plan-solidjs-hello-world/plan.md` — must be `DONE`; preserve its root render and test, extending rather than duplicating them.
+- Plan: Scaffold Metro One — `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md` — must be `DONE`; consume its files and do not recreate them.
+- Plan: Install Metro One Conventions — `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/plan.md` — must be `DONE`; use its scripts and test conventions.
+- Plan: SolidJS Hello World — `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/plan.md` — must be `DONE`; preserve its root render and test, extending rather than duplicating them.
 
 **Instructions:**
 
@@ -176,13 +176,11 @@ build(metro-one): Render No Comply Standard UI Button.
 
 ### Next
 
-Delegate `render-standard-button` after the three dependency plans listed above are `DONE`.
+Delegate `render-standard-button`.
 
 ### Blockers
 
-- **Scaffold Metro One** — `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md` is currently `READY`; its iteration must reach `DONE` before delegation.
-- **Install Metro One Conventions** — `$PROJECT/_backlog/4-next/plan-install-metro-one-conventions/plan.md` is currently `READY`; its iteration must reach `DONE` before delegation.
-- **SolidJS Hello World** — `$PROJECT/_backlog/4-next/plan-solidjs-hello-world/plan.md` is currently `READY`; its iteration must reach `DONE` before delegation.
+None.
 
 ### Anti-scope
 
