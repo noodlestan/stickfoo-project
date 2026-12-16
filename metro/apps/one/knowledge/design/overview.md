@@ -40,4 +40,4 @@ npm run ci
 
 The package's Vitest configuration is in `apps/one/vite.config.ts`. Coverage includes application and provider source, excludes tests and test helpers, and declares no numeric threshold.
 
-Phase 1 implementation plans keep each plan's implementation in one local `NOPUSH` commit. This delivery boundary applies to the Phase 1 implementation plans, not the earlier scaffold and convention setup plans.
+Each Phase 1 implementation iteration was delivered as one atomic commit. Commit policy varied by plan and is recorded in each plan's Commit table.
