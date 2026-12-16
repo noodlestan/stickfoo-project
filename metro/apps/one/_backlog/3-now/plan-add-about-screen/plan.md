@@ -2,7 +2,7 @@
 
 **ID:** `add-about-screen`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -64,7 +64,7 @@ extend those files rather than assuming a fixed source layout.
 ### Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: Establish Screen Shell — `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md`
+- Plan: Establish Screen Shell — `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`
 
 ### Required Skills
 
@@ -77,20 +77,20 @@ extend those files rather than assuming a fixed source layout.
 - Metro One planning guide — `$PROJECT/_guide.md`
 - UX MVP — `$PROJECT/knowledge/design/ux-mvp.md`
 - Screen-shell instructions and established route/provider boundary —
-  `$PROJECT/_backlog/4-next/plan-establish-screen-shell/instructions/create-screen-shell.md`
+  `$PROJECT/_backlog/1-done/plan-establish-screen-shell/instructions/create-screen-shell.md`
 - Commit convention — `$WORKSPACE/knowledge/conventions/writing-commit-message.art`
 
 ## Items
 
-| Iteration / Instructions                        | Status  |
-| ----------------------------------------------- | ------- |
-| Iteration: Add About navigation (inlined below) | `READY` |
+| Iteration / Instructions                        | Status    |
+| ----------------------------------------------- | --------- |
+| Iteration: Add About navigation (inlined below) | `WORKING` |
 
 ### Iteration: Add About navigation
 
 **Id:** `add-about-navigation`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Provide a complete, accessible About flow from the default Visualization screen.
 
@@ -101,7 +101,7 @@ the return control, focused tests, and verification.
 
 **Dependencies:**
 
-- Plan: Establish Screen Shell — `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md`
+- Plan: Establish Screen Shell — `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`
   must be `DONE`; its route/provider boundary and `VisualizationScreen` must exist before
   delegation.
 - The worker must confirm the implementation checkout contains the scaffold, SolidJS,
@@ -196,8 +196,8 @@ existing tests. Deliver one atomic local `NOPUSH` commit.
 - `$METRO/_guide.md` — repository setup and verification.
 - `$PROJECT/_guide.md` — planning layout.
 - `$PROJECT/knowledge/design/ux-mvp.md` — MVP experience boundary.
-- `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md` — dependency status and shell contract.
-- `$PROJECT/_backlog/4-next/plan-establish-screen-shell/instructions/create-screen-shell.md` — established route/provider boundary.
+- `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md` — dependency status and shell contract.
+- `$PROJECT/_backlog/1-done/plan-establish-screen-shell/instructions/create-screen-shell.md` — established route/provider boundary.
 - `$WORKSPACE/knowledge/conventions/writing-commit-message.art` — commit message convention.
 
 Follow any `## Mandatory Reading` directives in these files. If a listed file cannot be read,
@@ -339,7 +339,7 @@ The worker report must include:
 Use `render-template` with
 `.agents/domains/plans/templates/instructions-report.tart` when a delegation report is
 required, save it under
-`$PROJECT/_backlog/6-plan/plan-add-about-screen/instructions/add-about-navigation__report.md`,
+`$PROJECT/_backlog/3-now/plan-add-about-screen/instructions/add-about-navigation__report.md`,
 and respond tersely with the report path, outcome, and commit hash when successful.
 
 ## Final Verification
@@ -360,12 +360,11 @@ and respond tersely with the report path, outcome, and commit hash when successf
 
 ### Next
 
-Delegate `add-about-navigation` only after the screen-shell dependency is `DONE`.
+Delegate `add-about-navigation`.
 
 ### Blockers
 
-- The screen-shell dependency plan is `READY`, not `DONE`; do not delegate until its
-  implementation and verification are complete.
+None.
 
 ## Evidence
 
