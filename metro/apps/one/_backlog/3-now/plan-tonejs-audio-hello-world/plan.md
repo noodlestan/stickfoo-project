@@ -44,14 +44,14 @@ Establish the smallest safe Tone.js integration point before building audio serv
 
 **Changes:**
 
-- Add `tone@^14.7.77` to `$APP/package.json` dependencies, matching `$STUDIO`.
+- Add `tone@^14.9.17` to `$APP/package.json` dependencies; the `$STUDIO` pin is reference context, not a requirement.
 - Add a minimal user-gesture-driven audio proof under `$APP/src/app/audio/`.
 - Add focused mocked test coverage and a recorded browser smoke check.
-- Preserve all Phase 1 screens, tests, routes, providers, and Settings behaviour.
+- Preserve all Phase 1 screens, tests, routes, providers, and Settings behaviour, except the one existing button-name list assertion explicitly updated for the new proof control.
 
 **Expected Deliverables:**
 
-- Exact direct Tone.js dependency in `$APP/package.json`.
+- Exact direct `tone@^14.9.17` dependency in `$APP/package.json`.
 - One reachable proof control that unlocks `Tone.context` and starts a single oscillator tone only after a user gesture.
 - Focused test coverage with mocks/fixtures externalised under `src/test/helpers/{domain}/`.
 - Evidence that `npm run ci` and the browser smoke check pass.
@@ -102,7 +102,7 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 **Changes:**
 
-- Add `tone@^14.7.77` to `$APP/package.json` and update the lockfile through the supported package manager.
+- Add `tone@^14.9.17` to `$APP/package.json` and update the lockfile through the supported package manager.
 - Add `$APP/src/app/audio/AudioProof.tsx` (or an equivalent clearly named component module) that renders one No Comply `Button` labelled “Play test tone”.
 - On press, call `Tone.context.resume()` and start one short oscillator/synth note. Do not call audio APIs during module evaluation or render.
 - Export the proof through an `index.ts` barrel under the audio module and render it from the Visualization screen alongside the existing proof controls.
@@ -117,12 +117,12 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 1. Switch to `agent-worker` and read `$METRO/_guide.md`, the prototype overview, the dependencies ADR, the UX MVP, and the Tone sandbox references listed above.
 2. Work from `$METRO/`. Inspect the current `$APP` manifests, screen composition, test helpers, and scripts before selecting exact paths.
-3. Add the exact `tone@^14.7.77` dependency to `$APP/package.json`; do not copy other sandbox dependencies.
+3. Add the exact `tone@^14.9.17` dependency to `$APP/package.json`; do not copy other sandbox dependencies.
 4. Implement one user-gesture-driven proof component under `$APP/src/app/audio/`. Keep one component per file, public types in `types.ts` if needed, and barrel exports through `index.ts`. Do not create a Tone service.
-5. Render the proof from `VisualizationScreen` without changing the existing heading, Start metronome button, About button, Settings overlay, About route, provider order, or test assertions.
+5. Render the proof from `VisualizationScreen` without changing the existing heading, Start metronome button, About button, Settings overlay, About route, or provider order. Update only the existing button-name list assertion that enumerates the Visualization screen buttons (currently `src/app.test.tsx:55`) so it includes the new `Play test tone` button in rendered order; keep every other assertion and test unchanged.
 6. Follow TypeScript Testing conventions: `WHEN`/`GIVEN`/`FOR` descriptions, setup/act/assert spacing, one unit under test per test file, and mocks/fixtures externalised under `src/test/helpers/{domain}/` with `/** @mocks ... */` or `/** @provides ... */` headers. No local mock or fixture factories in test files.
-7. Mock Tone in unit tests. Do not start real audio in CI. Retain all prior tests unchanged.
-8. Verify: focused unit test, package build, `$METRO` `npm run ci`, dev-server load of `/`, and invocation of the proof control. Record that audible output cannot be verified in a headless run; manual listening is left to the delegator/user.
+7. Mock Tone in unit tests using an approach that fits existing conventions: either a global/externalised Vitest mock for `tone`, or a lazy `import('tone')` inside the user-gesture handler. Do not start real audio in CI. Retain all prior tests unchanged except the single button-name list assertion explicitly permitted in step 5. A static top-level `import * as Tone from 'tone'` must not break `src/app.test.tsx` module resolution.
+8. Verify: focused unit test, package build, `$METRO` `npm run ci` (including `src/app.test.tsx`), dev-server load of `/`, and invocation of the proof control. Record that audible output cannot be verified in a headless run; manual listening is left to the delegator/user.
 9. If any check fails, report a BLOCKER with command, error, affected files, and working-tree state; do not commit.
 10. When green, create exactly one local `NOPUSH` commit using the blueprint below. Do not push.
 11. Render the report with `$DOMAINS/plans/templates/instructions-report.tart` and write it to `$PROJECT/_backlog/3-now/plan-tonejs-audio-hello-world/instructions/prove-tonejs-audio-startup__report.md`.
@@ -146,9 +146,9 @@ build(tonejs-audio): Prove browser audio unlock and oscillator startup.
 
 **Green-state commit blueprint:**
 
-- One commit contains only the Tone.js dependency, proof component/module, focused test setup, minimal Visualization wiring, and lockfile update.
+- One commit contains only the Tone.js dependency, proof component/module, focused test setup (including a minimal test-only Tone mock or Vitest setup when used), minimal Visualization wiring, and lockfile update.
 - `npm run ci`, focused tests, package build, and browser smoke check are green.
-- Prior Phase 1 tests, routes, providers, screens, and Settings behaviour remain intact.
+- Prior Phase 1 tests, routes, providers, screens, and Settings behaviour remain intact; the only permitted change to an existing test is the button-name list assertion that includes the new proof control.
 - No service abstraction, metronome/transport/tempo/signature/sampler behaviour, Flash, persistence, or unrelated dependency is present.
 - The worker reports exact changed files, verification commands/results, commit hash, no-push confirmation, and blockers (`NONE` when clear).
 
@@ -173,7 +173,7 @@ None.
 
 ### Evidence
 
-- `npm ls tone --depth=0` resolves `14.7.77` from the exact `^14.7.77` declaration.
+- `npm ls tone --depth=0` resolves `14.9.17` from the exact `^14.9.17` declaration.
 - Focused unit test proves `context.resume()` and one oscillator start only after the proof button press.
 - `npm run ci` and the dev-server smoke check pass without browser exceptions.
 
@@ -184,7 +184,7 @@ None.
 
 ### Decisions
 
-- Use `tone@^14.7.77` to match the inspected sandbox manifest.
+- Use `tone@^14.9.17`; the inspected sandbox pin is reference context, not a hard requirement.
 - Keep the proof under `$APP/src/app/audio/` with a barrel export and one component per file.
 - Keep one iteration and one local `NOPUSH` commit.
 
