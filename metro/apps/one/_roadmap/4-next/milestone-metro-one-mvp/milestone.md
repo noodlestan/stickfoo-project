@@ -221,7 +221,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 1     | Plan: Establish Screen Shell `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`               | `DONE`     |
 | 1     | Plan: Add Settings Overlay Shell `$PROJECT/_backlog/1-done/plan-add-settings-overlay-shell/plan.md`       | `DONE`     |
 | 1     | Plan: Add About Screen `$PROJECT/_backlog/1-done/plan-add-about-screen/plan.md`                           | `DONE`     |
-| 1     | Plan: Consolidate Prototype Tests `$PROJECT/_backlog/4-next/plan-consolidate-prototype-tests/plan.md`     | `READY`    |
+| 1     | Plan: Consolidate Prototype Tests `$PROJECT/_backlog/3-now/plan-consolidate-prototype-tests/plan.md`      | `WORKING`  |
 | 1     | Plan: Update Prototype Knowledge `$PROJECT/_backlog/6-plan/plan-update-prototype-knowledge/plan.md`       | `PLANNING` |
 | 2     | Plan: Tone.js Audio Hello World                                                                           | `DRAFT`    |
 | 2     | Plan: Establish Tone Service                                                                              | `DRAFT`    |

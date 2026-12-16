@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-prototype-tests`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -56,11 +56,11 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 ### Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: SolidJS Hello World — `$PROJECT/_backlog/4-next/plan-solidjs-hello-world/plan.md`
-- Plan: No Comply UI Hello World — `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md`
-- Plan: Establish Screen Shell — `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md`
-- Plan: Add Settings Overlay Shell — `$PROJECT/_backlog/4-next/plan-add-settings-overlay-shell/plan.md`
-- Plan: Add About Screen — `$PROJECT/_backlog/4-next/plan-add-about-screen/plan.md`
+- Plan: SolidJS Hello World — `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/plan.md`
+- Plan: No Comply UI Hello World — `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md`
+- Plan: Establish Screen Shell — `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`
+- Plan: Add Settings Overlay Shell — `$PROJECT/_backlog/1-done/plan-add-settings-overlay-shell/plan.md`
+- Plan: Add About Screen — `$PROJECT/_backlog/1-done/plan-add-about-screen/plan.md`
 
 ### Required Skills
 
@@ -81,15 +81,15 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 ## Items
 
-| Iteration / Instructions           | Status  |
-| ---------------------------------- | ------- |
-| Iteration: Test prototype baseline | `READY` |
+| Iteration / Instructions           | Status    |
+| ---------------------------------- | --------- |
+| Iteration: Test prototype baseline | `WORKING` |
 
 ### Iteration: Test prototype baseline
 
 **Id:** `test-prototype-baseline`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Prove every Phase 1 shell and navigation capability through stable semantic UI tests and the repository’s standard verification gates.
 
@@ -108,13 +108,13 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 **Dependencies:**
 
-- Plan: Scaffold Metro One — `$PROJECT/_backlog/4-next/plan-scaffold-metro-one/plan.md` — must be `DONE`.
-- Plan: Install Metro One Conventions — `$PROJECT/_backlog/4-next/plan-install-metro-one-conventions/plan.md` — must be `DONE`.
-- Plan: SolidJS Hello World — `$PROJECT/_backlog/4-next/plan-solidjs-hello-world/plan.md` — must be `DONE`.
-- Plan: No Comply UI Hello World — `$PROJECT/_backlog/4-next/plan-no-comply-ui-hello-world/plan.md` — must be `DONE`.
-- Plan: Establish Screen Shell — `$PROJECT/_backlog/4-next/plan-establish-screen-shell/plan.md` — must be `DONE`.
-- Plan: Add Settings Overlay Shell — `$PROJECT/_backlog/4-next/plan-add-settings-overlay-shell/plan.md` — must be `DONE`.
-- Plan: Add About Screen — `$PROJECT/_backlog/4-next/plan-add-about-screen/plan.md` — must be `DONE`.
+- Plan: Scaffold Metro One — `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md` — must be `DONE`.
+- Plan: Install Metro One Conventions — `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/plan.md` — must be `DONE`.
+- Plan: SolidJS Hello World — `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/plan.md` — must be `DONE`.
+- Plan: No Comply UI Hello World — `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md` — must be `DONE`.
+- Plan: Establish Screen Shell — `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md` — must be `DONE`.
+- Plan: Add Settings Overlay Shell — `$PROJECT/_backlog/1-done/plan-add-settings-overlay-shell/plan.md` — must be `DONE`.
+- Plan: Add About Screen — `$PROJECT/_backlog/1-done/plan-add-about-screen/plan.md` — must be `DONE`.
 - The implementation checkout must contain the completed provider/root, Visualization, settings shell, About route/screen, and their prior focused tests. If any gate is not `DONE` or the expected surface is absent, report a blocker before changing files.
 
 #### Self-contained delegation instructions
@@ -198,12 +198,11 @@ test(metro-one): Consolidate prototype screen coverage.
 
 ### Next
 
-Delegate `test-prototype-baseline` only after all seven dependency plans are `DONE` and the implementation checkout contains their verified outputs.
+Delegate `test-prototype-baseline`.
 
 ### Blockers
 
-- All seven prerequisite plans are currently `READY` in planning records, not evidence of completed implementation. Delegation is blocked until each reaches `DONE`.
-- `$METRO` is a separate implementation repository; the worker must inspect its actual generated paths and scripts.
+None.
 
 ### Anti-scope
 
