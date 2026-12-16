@@ -18,9 +18,11 @@
 
 ## Design Documents
 
-| Document                             | Purpose                        |
-| ------------------------------------ | ------------------------------ |
-| [design/ux-mvp.md](design/ux-mvp.md) | Minimum viable user experience |
+| Document                                     | Purpose                                                    |
+| -------------------------------------------- | ---------------------------------------------------------- |
+| [design/ux-mvp.md](design/ux-mvp.md)         | Minimum viable user experience                             |
+| [design/overview.md](design/overview.md)     | Implemented Phase 1 application structure and verification |
+| [design/components.md](design/components.md) | Phase 1 component ownership and file locations             |
 
 ## Process Documents
 
