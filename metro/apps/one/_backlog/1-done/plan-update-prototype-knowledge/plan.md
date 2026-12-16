@@ -2,7 +2,7 @@
 
 **ID:** `update-prototype-knowledge`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -74,15 +74,15 @@ Execute from `$WORKSPACE/`; knowledge changes are limited to `$PROJECT/knowledge
 
 ## Items
 
-| Iteration / Instructions                | Status    |
-| --------------------------------------- | --------- |
-| Iteration: Document prototype structure | `WORKING` |
+| Iteration / Instructions                | Status |
+| --------------------------------------- | ------ |
+| Iteration: Document prototype structure | `DONE` |
 
 ### Iteration: Document prototype structure
 
 **Id:** `document-prototype-structure`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Make the prototype architecture and screen capabilities discoverable.
 
@@ -116,9 +116,9 @@ Execute from `$WORKSPACE/`; knowledge changes are limited to `$PROJECT/knowledge
 
 #### Commits
 
-| ID                           | Repository / Checkout / Branch                                      | Policy       | Hash  | Status     |
-| ---------------------------- | ------------------------------------------------------------------- | ------------ | ----- | ---------- |
-| `update-prototype-knowledge` | Stickfoo Project / `$WORKSPACE/checkouts/stickfoo-project` / `main` | `AUTONOMOUS` | (TBD) | `AUTHORED` |
+| ID                           | Repository / Checkout / Branch                                      | Policy       | Hash      | Status      |
+| ---------------------------- | ------------------------------------------------------------------- | ------------ | --------- | ----------- |
+| `update-prototype-knowledge` | Stickfoo Project / `$WORKSPACE/checkouts/stickfoo-project` / `main` | `AUTONOMOUS` | `7bd1fa4` | `COMMITTED` |
 
 ##### Commit: `update-prototype-knowledge`
 
@@ -142,7 +142,7 @@ docs(metro-one): Document prototype application structure.
 
 ### Next
 
-Delegate `document-prototype-structure` after all eight prerequisite plans are `DONE`.
+None. Phase 1 is complete.
 
 ### Blockers
 
@@ -183,7 +183,7 @@ None.
 
 ### Feedback
 
-None.
+- Do not encode push-policy summaries in knowledge documents; commit policies belong only in each plan's Commit table.
 
 ## Operating Instructions
 
