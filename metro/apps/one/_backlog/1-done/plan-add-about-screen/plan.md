@@ -2,7 +2,7 @@
 
 **ID:** `add-about-screen`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -82,15 +82,15 @@ extend those files rather than assuming a fixed source layout.
 
 ## Items
 
-| Iteration / Instructions                        | Status    |
-| ----------------------------------------------- | --------- |
-| Iteration: Add About navigation (inlined below) | `WORKING` |
+| Iteration / Instructions                        | Status |
+| ----------------------------------------------- | ------ |
+| Iteration: Add About navigation (inlined below) | `DONE` |
 
 ### Iteration: Add About navigation
 
 **Id:** `add-about-navigation`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Provide a complete, accessible About flow from the default Visualization screen.
 
@@ -130,9 +130,9 @@ the return control, focused tests, and verification.
 
 **Green-state commit blueprint:**
 
-| ID                 | Repository / Checkout / Branch            | Policy   | Hash  | Status     |
-| ------------------ | ----------------------------------------- | -------- | ----- | ---------- |
-| `add-about-screen` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                 | Repository / Checkout / Branch            | Policy   | Hash      | Status      |
+| ------------------ | ----------------------------------------- | -------- | --------- | ----------- |
+| `add-about-screen` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | `4a5ee3a` | `COMMITTED` |
 
 #### Commit: `add-about-screen`
 
@@ -360,7 +360,7 @@ and respond tersely with the report path, outcome, and commit hash when successf
 
 ### Next
 
-Delegate `add-about-navigation`.
+None. Downstream Phase 1 plans proceed in milestone order.
 
 ### Blockers
 
@@ -394,7 +394,11 @@ None.
 - Consolidate the complete prototype navigation coverage in the downstream prototype-tests
   plan.
 - Update application/design knowledge after the screen and interaction boundaries stabilize.
+- [NICE_TO_HAVE] Move focus to the destination landmark after SPA route transitions and assert
+  `document.activeElement`.
+- [NICE_TO_HAVE] Assert the Visualization landmark is absent after navigating to `/about`.
 
 ## Feedback
 
-None.
+- Route-transition checks should specify focus semantics when navigation moves between
+  independent screen components.
