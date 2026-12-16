@@ -2,7 +2,7 @@
 
 **ID:** `add-settings-overlay-shell`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -81,15 +81,15 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 ## Items
 
-| Iteration / Instructions                                                                                                 | Status    |
-| ------------------------------------------------------------------------------------------------------------------------ | --------- |
-| Iteration: Add overlay shell `$PROJECT/_backlog/3-now/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md` | `WORKING` |
+| Iteration / Instructions                                                                                                  | Status |
+| ------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Add overlay shell `$PROJECT/_backlog/1-done/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md` | `DONE` |
 
 ### Iteration: Add overlay shell
 
 **Id:** `add-overlay-shell`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Establish a usable, accessible settings overlay boundary without implementing settings behavior.
 
@@ -97,7 +97,7 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
-**Instructions:** `$PROJECT/_backlog/3-now/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md`
+**Instructions:** `$PROJECT/_backlog/1-done/plan-add-settings-overlay-shell/instructions/add-overlay-shell.md`
 
 **Changes:**
 
@@ -115,9 +115,9 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 #### Commits
 
-| ID                           | Repository / Checkout / Branch            | Policy   | Hash  | Status     |
-| ---------------------------- | ----------------------------------------- | -------- | ----- | ---------- |
-| `add-settings-overlay-shell` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                           | Repository / Checkout / Branch            | Policy   | Hash      | Status      |
+| ---------------------------- | ----------------------------------------- | -------- | --------- | ----------- |
+| `add-settings-overlay-shell` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | `c16df40` | `COMMITTED` |
 
 ##### Commit: `add-settings-overlay-shell`
 
@@ -151,7 +151,7 @@ build(metro-one): Add settings overlay shell.
 
 ### Next
 
-Delegate `add-overlay-shell`.
+None. Downstream Phase 1 plans proceed in milestone order.
 
 ### Blockers
 
@@ -202,3 +202,13 @@ The worker report must include:
 - focused test, build, dev-server smoke-check, and CI commands with pass/fail results;
 - explicit confirmation that BPM, time-signature, playback, About, and alternate visualization behavior were not implemented;
 - blockers or follow-ups, using `NONE` when clear.
+
+### Follow Ups
+
+- Remove `deferDetachedDialogShow` once the upstream Standard UI modal release is installed and verified.
+- [NICE_TO_HAVE] Cancel the detached-dialog `requestAnimationFrame` retry when the dialog is discarded before connection.
+- [NICE_TO_HAVE] Keep exported prop types non-public unless consumed outside `types.ts`.
+
+### Feedback
+
+- Modal smoke checks must assert state transitions and repeated open/close cycles, not only initial route load and HTTP status.
