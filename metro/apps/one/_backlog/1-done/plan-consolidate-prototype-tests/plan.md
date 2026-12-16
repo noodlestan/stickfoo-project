@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-prototype-tests`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -81,15 +81,15 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 ## Items
 
-| Iteration / Instructions           | Status    |
-| ---------------------------------- | --------- |
-| Iteration: Test prototype baseline | `WORKING` |
+| Iteration / Instructions           | Status |
+| ---------------------------------- | ------ |
+| Iteration: Test prototype baseline | `DONE` |
 
 ### Iteration: Test prototype baseline
 
 **Id:** `test-prototype-baseline`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Prove every Phase 1 shell and navigation capability through stable semantic UI tests and the repository’s standard verification gates.
 
@@ -172,9 +172,9 @@ Execute implementation and verification from `$METRO/`. The planning checkout co
 
 #### Commits
 
-| ID                            | Repository / Checkout / Branch            | Policy   | Hash  | Status     |
-| ----------------------------- | ----------------------------------------- | -------- | ----- | ---------- |
-| `consolidate-prototype-tests` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                            | Repository / Checkout / Branch            | Policy   | Hash      | Status      |
+| ----------------------------- | ----------------------------------------- | -------- | --------- | ----------- |
+| `consolidate-prototype-tests` | Stickfoo Metro / `$METRO` / worker branch | `NOPUSH` | `36cfc99` | `COMMITTED` |
 
 ##### Commit: `consolidate-prototype-tests`
 
@@ -198,7 +198,7 @@ test(metro-one): Consolidate prototype screen coverage.
 
 ### Next
 
-Delegate `test-prototype-baseline`.
+None. Downstream Phase 1 plans proceed in milestone order.
 
 ### Blockers
 
@@ -253,9 +253,14 @@ The worker report must include:
 - confirmation that no product source, dependency, lockfile, playback/audio coverage, or unrelated files changed;
 - blockers and follow-ups, using `NONE` when clear.
 
+### Follow Ups
+
+- [NICE_TO_HAVE] Assert the proof Button through an explicit accessible-name/role query rather than tag and text filtering.
+- [NICE_TO_HAVE] Split the render, Button, and Visualization assertions into separate cases for tighter failure localisation.
+
 ### Feedback
 
-None.
+- Generated coverage output must be excluded from package formatting before CI is claimed green.
 
 ## Operating Instructions
 
