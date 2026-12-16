@@ -2,7 +2,7 @@
 
 **ID:** `tonejs-audio-hello-world`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -84,15 +84,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions               | Status  |
-| -------------------------------------- | ------- |
-| Iteration: Prove Tone.js audio startup | `READY` |
+| Iteration / Instructions               | Status |
+| -------------------------------------- | ------ |
+| Iteration: Prove Tone.js audio startup | `DONE` |
 
 ### Iteration: Prove Tone.js audio startup
 
 **Id:** `prove-tonejs-audio-startup`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Establish evidence that the browser can unlock Tone.js from Metro One and start one oscillator event.
 
@@ -130,9 +130,9 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 #### Commits
 
-| ID                         | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| -------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `tonejs-audio-hello-world` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| -------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `tonejs-audio-hello-world` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | `c85ef83` | `COMMITTED` |
 
 ##### Commit: `tonejs-audio-hello-world`
 
@@ -196,10 +196,16 @@ None.
 
 - Capture manual listening evidence when the plan is reviewed by the delegator/user.
 - Remove or replace the proof when `establish-tone-service` lands.
+- `RECOMMENDED / SHOULD` — Rename the `onPress` handler in `AudioProof.tsx` to `handlePlayTestTonePress` to match the JSX Events naming convention.
+- `NICE_TO_HAVE` — Import `AudioProof` through the audio barrel in its focused test instead of the module path.
+- `NICE_TO_HAVE` — Assert `oscillatorConstructorMock` is called once so the focused test pins a single oscillator.
+- `NICE_TO_HAVE` — Record the exact browser smoke-check command/script and console output alongside the observed result in future reports.
 
 ### Feedback
 
-None.
+- When a plan adds a UI control to a screen whose tests assert an exact control list, authorise the corresponding minimal assertion update in the instruction instead of requiring every existing test to remain untouched.
+- When a dependency breaks Vitest module resolution through a static top-level import, name the sanctioned externalised mock or lazy-import approach in the instructions so workers do not stop at the first CI failure.
+- State explicitly whether a reference repository's dependency pin is normative when the plan permits a newer version.
 
 ## Operating Instructions
 
