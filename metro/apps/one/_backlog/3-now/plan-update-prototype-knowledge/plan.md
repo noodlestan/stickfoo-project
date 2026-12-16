@@ -2,7 +2,7 @@
 
 **ID:** `update-prototype-knowledge`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -74,15 +74,15 @@ Execute from `$WORKSPACE/`; knowledge changes are limited to `$PROJECT/knowledge
 
 ## Items
 
-| Iteration / Instructions                | Status  |
-| --------------------------------------- | ------- |
-| Iteration: Document prototype structure | `READY` |
+| Iteration / Instructions                | Status    |
+| --------------------------------------- | --------- |
+| Iteration: Document prototype structure | `WORKING` |
 
 ### Iteration: Document prototype structure
 
 **Id:** `document-prototype-structure`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Make the prototype architecture and screen capabilities discoverable.
 
