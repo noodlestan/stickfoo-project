@@ -2,7 +2,7 @@
 
 **ID:** `milestone-one`
 
-**Status:** `PLANNING`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/milestones/templates/milestone.tart`
 
@@ -22,9 +22,9 @@
 
 ## Phases
 
-| Index | Name                        | Status     |
-| ----- | --------------------------- | ---------- |
-| #1    | Coordinate application work | `PLANNING` |
+| Index | Name                        | Status    |
+| ----- | --------------------------- | --------- |
+| #1    | Coordinate application work | `WORKING` |
 
 ### Phase: 1 — Coordinate application work
 
@@ -32,7 +32,7 @@
 
 **Description:** Reference active application milestones without duplicating their implementation planning.
 
-**Status:** `PLANNING`
+**Status:** `WORKING`
 
 **Dependencies:**
 
@@ -40,9 +40,9 @@
 
 ## Items:
 
-| Phase | Resource / Record                                                                                         | Status     |
-| ----- | --------------------------------------------------------------------------------------------------------- | ---------- |
-| 1     | Milestone: Metro One MVP — `../../../metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md` | `PLANNING` |
+| Phase | Resource / Record                                                                                         | Status    |
+| ----- | --------------------------------------------------------------------------------------------------------- | --------- |
+| 1     | Milestone: Metro One MVP — `../../../metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md` | `WORKING` |
 
 ---
 
@@ -50,4 +50,4 @@
 
 ### Next
 
-Advance the active application milestone and add future application milestones as they are created.
+Advance Phase 2 planning for Metro One MVP and add future application milestones as they are created.

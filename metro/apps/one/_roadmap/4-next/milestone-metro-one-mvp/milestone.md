@@ -2,7 +2,7 @@
 
 **ID:** `milestone-metro-one-mvp`
 
-**Status:** `PLANNING`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/milestones/templates/milestone.tart`
 
@@ -157,10 +157,10 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 | Index | Name                 | Status     |
 | ----- | -------------------- | ---------- |
-| #1    | Prototype baseline   | `PLANNING` |
+| #1    | Prototype baseline   | `DONE`     |
 | #2    | Metronome playback   | `PLANNING` |
-| #3    | Flash MVP experience | `PLANNING` |
-| #4    | MVP consolidation    | `PLANNING` |
+| #3    | Flash MVP experience | `DRAFT`    |
+| #4    | MVP consolidation    | `DRAFT`    |
 
 ### Phase: 1 — Prototype baseline
 
@@ -168,7 +168,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 **Description:** Build the smallest navigable SolidJS application from the root scaffold through a default Visualization screen, settings overlay, and About screen.
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Dependencies:**
 
@@ -192,7 +192,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 **Description:** Connect the playback services to the visualisation screen, settings overlay, and About screen.
 
-**Status:** `PLANNING`
+**Status:** `DRAFT`
 
 **Dependencies:**
 
@@ -204,7 +204,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 **Description:** Resolve remaining product details, refactor the prototype structure, consolidate coverage, clean up, and update the application knowledge.
 
-**Status:** `PLANNING`
+**Status:** `DRAFT`
 
 **Dependencies:**
 
