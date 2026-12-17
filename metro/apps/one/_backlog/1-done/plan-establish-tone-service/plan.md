@@ -2,7 +2,7 @@
 
 **ID:** `establish-tone-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -90,15 +90,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions       | Status  |
-| ------------------------------ | ------- |
-| Iteration: Create Tone service | `READY` |
+| Iteration / Instructions       | Status |
+| ------------------------------ | ------ |
+| Iteration: Create Tone service | `DONE` |
 
 ### Iteration: Create Tone service
 
 **Id:** `create-tone-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Centralize Tone.js startup and context ownership behind one app-local boundary.
 
@@ -179,9 +179,9 @@ Do not implement playback APIs or behavior beyond the existing proof: no tempo, 
 
 #### Commits
 
-| ID                       | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------------------ | ---------------------------------- | -------- | ----- | ---------- |
-| `establish-tone-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------------ | ---------------------------------- | -------- | --------- | ----------- |
+| `establish-tone-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | `e01e46d` | `COMMITTED` |
 
 ##### Commit: `establish-tone-service`
 
@@ -197,11 +197,21 @@ Do not implement playback APIs or behavior beyond the existing proof: no tempo, 
 
 ### Next
 
-Delegate the `READY` iteration `create-tone-service`.
+None. Downstream Phase 2 plans proceed in milestone order.
 
 ### Blockers
 
 None.
+
+## Coordination
+
+### Follow Ups
+
+- Remove or fold the Tone service into a broader audio service boundary when later Phase 2 services land.
+
+### Feedback
+
+- Commit blueprint bodies are part of the exact message; workers must include the bullet lines as authored.
 
 ## Operating Instructions
 
