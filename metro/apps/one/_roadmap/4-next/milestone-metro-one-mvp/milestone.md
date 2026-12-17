@@ -155,12 +155,12 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 ## Phases
 
-| Index | Name                 | Status     |
-| ----- | -------------------- | ---------- |
-| #1    | Prototype baseline   | `DONE`     |
-| #2    | Metronome playback   | `PLANNING` |
-| #3    | Flash MVP experience | `DRAFT`    |
-| #4    | MVP consolidation    | `DRAFT`    |
+| Index | Name                 | Status  |
+| ----- | -------------------- | ------- |
+| #1    | Prototype baseline   | `DONE`  |
+| #2    | Metronome playback   | `DONE`  |
+| #3    | Flash MVP experience | `DRAFT` |
+| #4    | MVP consolidation    | `DRAFT` |
 
 ### Phase: 1 — Prototype baseline
 
@@ -180,7 +180,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 **Description:** Adapt the proven Studio sandbox service boundaries for Metro One instead of designing a new timing system.
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Dependencies:**
 
