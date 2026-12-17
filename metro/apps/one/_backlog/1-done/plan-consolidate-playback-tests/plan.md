@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-playback-tests`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -115,15 +115,15 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 ## Items:
 
-| Resource / Instructions               | Status  |
-| ------------------------------------- | ------- |
-| Iteration: Consolidate Playback Tests | `READY` |
+| Resource / Instructions               | Status |
+| ------------------------------------- | ------ |
+| Iteration: Consolidate Playback Tests | `DONE` |
 
 ### Iteration: Consolidate Playback Tests
 
 **Id:** `consolidate-playback-tests`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Consolidate deterministic coverage for the existing Metro One playback service contracts.
 
@@ -251,13 +251,13 @@ Consolidate focused tests in `$APP` for the established playback service contrac
 
 **Dependencies:**
 
-- Plan: Implement Metronome Service – `$PROJECT/_backlog/3-now/plan-implement-metronome-service/plan.md` (`WORKING`).
+- Plan: Implement Metronome Service – `$PROJECT/_backlog/1-done/plan-implement-metronome-service/plan.md` (`DONE`).
 
 #### Commits:
 
-| ID                           | Repository / Checkout / Branch      | Policy   | Hash  | Status     |
-| ---------------------------- | ----------------------------------- | -------- | ----- | ---------- |
-| `consolidate-playback-tests` | Stickfoo Metro / `$METRO` / `(TBD)` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                           | Repository / Checkout / Branch      | Policy   | Hash      | Status      |
+| ---------------------------- | ----------------------------------- | -------- | --------- | ----------- |
+| `consolidate-playback-tests` | Stickfoo Metro / `$METRO` / `(TBD)` | `NOPUSH` | `93e4347` | `COMMITTED` |
 
 ##### Commit: consolidate-playback-tests
 
@@ -286,7 +286,7 @@ Consolidate focused tests in `$APP` for the established playback service contrac
 
 ### Next
 
-After Plan: Implement Metronome Service completes, delegate the READY `consolidate-playback-tests` iteration.
+No further iterations; deterministic playback-service tests are consolidated and verified.
 
 ## Operating Instructions
 
@@ -308,6 +308,7 @@ After Plan: Implement Metronome Service completes, delegate the READY `consolida
 
 - **Playback behaviour is covered** for readiness, tempo, signature, scheduling, metronome state/reset, and sample-trigger decisions.
 - **Tests avoid uncontrolled audio playback** and use controlled mocks for audio boundaries.
+- **Review evidence** — Intermediate beat assertions verify the sequence `1 → 2 → 1`; final review passed with no remaining findings.
 
 ### Findings
 
@@ -327,4 +328,4 @@ After Plan: Implement Metronome Service completes, delegate the READY `consolida
 
 ### Feedback
 
-- None.
+- Preserve existing controlled playback coverage and add focused assertions for missing intermediate state transitions rather than duplicating tests.

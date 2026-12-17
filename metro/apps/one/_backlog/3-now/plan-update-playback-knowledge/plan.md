@@ -59,7 +59,7 @@ None.
 ## Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: Consolidate Playback Tests — `$PROJECT/_backlog/3-now/plan-consolidate-playback-tests/plan.md`
+- Plan: Consolidate Playback Tests — `$PROJECT/_backlog/1-done/plan-consolidate-playback-tests/plan.md`
 
 ## Required Skills
 
@@ -135,13 +135,13 @@ When verification passes, create exactly one local commit in the Stickfoo Projec
 
 **Dependencies:**
 
-- Plan: Consolidate Playback Tests — `$PROJECT/_backlog/3-now/plan-consolidate-playback-tests/plan.md` must be `DONE` before execution.
+- Plan: Consolidate Playback Tests — `$PROJECT/_backlog/1-done/plan-consolidate-playback-tests/plan.md` must be `DONE` before execution.
 
 #### Commits
 
-| ID                          | Repository / Checkout / Branch                                      | Policy   | Hash  | Status        |
-| --------------------------- | ------------------------------------------------------------------- | -------- | ----- | ------------- |
-| `update-playback-knowledge` | Stickfoo Project / `$WORKSPACE/checkouts/stickfoo-project` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                          | Repository / Checkout / Branch                                      | Policy   | Hash  | Status     |
+| --------------------------- | ------------------------------------------------------------------- | -------- | ----- | ---------- |
+| `update-playback-knowledge` | Stickfoo Project / `$WORKSPACE/checkouts/stickfoo-project` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
 
 ##### Commit: `update-playback-knowledge`
 
@@ -153,7 +153,7 @@ When verification passes, create exactly one local commit in the Stickfoo Projec
 
 **Policy:** `NOPUSH`
 
-**Status:** `PLACEHOLDER`
+**Status:** `AUTHORED`
 
 **Hash:** `(TBD)`
 
@@ -179,11 +179,11 @@ docs(metro-one): Document playback architecture.
 
 ### Next
 
-When Plan: Consolidate Playback Tests is `DONE`, delegate `document-playback-architecture`.
+Delegate the `document-playback-architecture` iteration.
 
 ### Blockers
 
-- **Upstream dependency not satisfied** — `Plan: Consolidate Playback Tests` (`$PROJECT/_backlog/3-now/plan-consolidate-playback-tests/plan.md`) is `READY`, not `DONE`; delegation is blocked until its report confirms passing playback-test evidence.
+- None.
 
 ## Coordination
 
