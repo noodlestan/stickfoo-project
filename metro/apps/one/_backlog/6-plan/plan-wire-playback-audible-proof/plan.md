@@ -12,7 +12,7 @@
 
 **Purpose:** Connect the existing playback services to the Visualization screen so Start Metronome produces repeating audible beats and visible beat progress.
 
-**Description:** Deliver one Phase 3 vertical slice using the existing Tone, Tempo, Signature, Sampler, Transport, and Metronome services, with a minimal playback progress display and tests.
+**Description:** Deliver one Phase 3 vertical slice using the existing Tone, Tempo, Signature, Sampler, Transport, and Metronome services, guided by completed analyses of the two existing POCs, with a minimal playback progress display and tests.
 
 ## Mandatory Reading
 
@@ -73,6 +73,8 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 ## Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
+- Plan: Analyze Stackfoo Studio Audio POC — `$PROJECT/_backlog/6-plan/plan-analyze-stackfoo-studio-audio-poc/plan.md`
+- Plan: Analyze Studio Sandbox Playback and Visualization POC — `$PROJECT/_backlog/6-plan/plan-analyze-studio-sandbox-poc/plan.md`
 
 ## Required Skills
 
@@ -126,6 +128,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 **Dependencies:**
 
+- Both POC analysis plans must be `DONE`; apply their evidence and decisions before implementing the audible slice.
 - No prior implementation plan blocks service wiring: Phase 2 playback services and Phase 1 screen shell are already marked DONE in the milestone. Later Flash and Start/Stop plans should retain and build on this proof's metronome-service integration.
 - **Playable sample assets** — blocker/decision: asset availability and suitability are unverified. Locate and verify existing assets within the implementation package; if absent, obtain an explicit asset source/approval before claiming the audible outcome.
 
