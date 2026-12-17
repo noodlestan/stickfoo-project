@@ -2,7 +2,7 @@
 
 **ID:** `establish-sampler-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -91,15 +91,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions          | Status  |
-| --------------------------------- | ------- |
-| Iteration: Create sampler service | `READY` |
+| Iteration / Instructions          | Status |
+| --------------------------------- | ------ |
+| Iteration: Create sampler service | `DONE` |
 
 ### Iteration: Create sampler service
 
 **Id:** `create-sampler-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Give Metro One a reusable owner for loading and playing its ordinary and measure-start samples.
 
@@ -195,9 +195,9 @@ build(sampler-service): Establish sample loading and playback.
 
 #### Commits
 
-| ID                          | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| --------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `establish-sampler-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                          | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| --------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `establish-sampler-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | `d774882` | `COMMITTED` |
 
 ##### Commit: `establish-sampler-service`
 
@@ -212,11 +212,21 @@ build(sampler-service): Establish sample loading and playback.
 
 ### Next
 
-Delegate the READY `create-sampler-service` iteration.
+None. Downstream Phase 2 plans proceed in milestone order.
 
 ### Blockers
 
 None.
+
+## Coordination
+
+### Follow Ups
+
+None.
+
+### Feedback
+
+- Test helper types and setup/act/assert spacing are convention-sensitive; future plans should call them out explicitly.
 
 ## Operating Instructions
 
