@@ -1,6 +1,10 @@
 # Design: Metro One Application Structure
 
-**Purpose:** Describe the implemented Phase 1 application entry, provider and route boundaries, and verification surface.
+**Purpose:** Describe the implemented Phase 1 application structure and the playback service scheduling lifecycle.
+
+Metro source paths without a variable prefix are relative to `$METRO`; playback
+service paths prefixed with `$APP` are relative to the package root. Both roots
+are defined in the [Tone.js playback architecture ADR](../adr/tonejs.md).
 
 ## Application Entry
 
@@ -24,7 +28,15 @@ The router must remain outside `AppServicesProvider`: the service provider reads
 
 The Settings overlay is opened from Visualization and starts closed. `VisualizationScreen` owns its visibility with local SolidJS signal state; `SettingsTrigger` exposes the trigger and expanded state, while `SettingsDialog` owns the dialog content and close action. Opening and closing the overlay leaves the Visualization route in place.
 
-The prototype establishes screen composition and navigation only. Playback and audio behavior are outside this implemented structure.
+The Phase 1 route and provider structure is separate from the playback service layer. `AudioProof` is a separate control that starts Tone and a short oscillator; it does not invoke `metronomeService`. See the [Tone.js playback architecture ADR](../adr/tonejs.md) and [playback service inventory](components.md) for the implemented service boundaries.
+
+## Playback Services
+
+The playback services are under `$APP/src/app/audio/services/`. The `$APP` and `$METRO` roots are defined in the [Tone.js playback architecture ADR](../adr/tonejs.md).
+
+The module-level `metronomeService` is composed from the Tone, Signature, Sampler, and Transport services. Its start lifecycle awaits Tone context startup, registers a quarter-note repeat with the Transport service, then starts the transport. For each scheduled callback, the metronome passes the scheduled time and current beat to the Sampler service, advances the beat using the signature numerator, and wraps back to beat one. The Sampler selects the measure-start sample for beat one when ready and otherwise uses the ordinary sample.
+
+Stopping clears the scheduled transport event, stops the transport, and resets the current beat to one. The Tempo service's BPM value is currently independent of `Tone.Transport.bpm`; the Signature denominator is also not used to change the quarter-note transport schedule. The [Tone.js playback architecture ADR](../adr/tonejs.md) records the decision, boundaries, and test evidence.
 
 ## Phase 1 Verification
 
