@@ -2,7 +2,7 @@
 
 **ID:** `establish-transport-scheduling`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -86,15 +86,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions              | Status  |
-| ------------------------------------- | ------- |
-| Iteration: Create transport scheduler | `READY` |
+| Iteration / Instructions              | Status |
+| ------------------------------------- | ------ |
+| Iteration: Create transport scheduler | `DONE` |
 
 ### Iteration: Create transport scheduler
 
 **Id:** `create-transport-scheduler`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Give Metro One an owned Tone Transport lifecycle and a reusable beat-callback scheduling API.
 
@@ -209,9 +209,9 @@ Do not push.
 
 #### Commits
 
-| ID                               | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| -------------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `establish-transport-scheduling` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                               | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| -------------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `establish-transport-scheduling` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | `fcd85db` | `COMMITTED` |
 
 ##### Commit: `establish-transport-scheduling`
 
@@ -226,11 +226,21 @@ Do not push.
 
 ### Next
 
-Delegate the READY iteration `create-transport-scheduler`.
+None. Downstream Phase 2 plans proceed in milestone order.
 
 ### Blockers
 
 None.
+
+## Coordination
+
+### Follow Ups
+
+None.
+
+### Feedback
+
+- Worker reports must include every changed path, including module and test-helper barrels.
 
 ## Operating Instructions
 
