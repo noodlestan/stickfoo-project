@@ -2,7 +2,7 @@
 
 **ID:** `implement-metronome-service`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -87,15 +87,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items:
 
-| Resource / Instructions                | Status    |
-| -------------------------------------- | --------- |
-| Iteration: Implement metronome service | `WORKING` |
+| Resource / Instructions                | Status |
+| -------------------------------------- | ------ |
+| Iteration: Implement metronome service | `DONE` |
 
 ### Iteration: Implement metronome service
 
 **Id:** `implement-metronome-service`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Compose the established playback services into the Metro One metronome API, with deterministic start, beat, and stop behaviour.
 
@@ -215,9 +215,9 @@ Implement the metronome service and focused tests within `$APP`, adapting the ex
 
 #### Commits
 
-| ID                            | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ----------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `implement-metronome-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                            | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ----------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `implement-metronome-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | `d8ceb0d` | `COMMITTED` |
 
 ##### Commit: implement-metronome-service
 
@@ -231,7 +231,7 @@ Implement the metronome service and focused tests within `$APP`, adapting the ex
 
 ### Next
 
-Delegate the READY iteration to implement and verify the metronome playback service.
+No further iterations; the metronome playback service is implemented and verified.
 
 ### Blockers
 
@@ -253,8 +253,9 @@ None.
 
 ### Evidence
 
-- **Focused service tests** — Tests will cover start, playback state, beat-one sample selection, beat updates, stop, and reset-to-one behaviour.
-- **Package verification** — The worker will report the exact package test, build, and repository CI commands and their results.
+- **Focused service tests** — Cover start, playback state, beat-one sample selection, scheduled-time forwarding, stop during pending startup, and reset-to-one behaviour.
+- **Package verification** — Package tests, build, and repository CI pass.
+- **Review evidence** — The delayed-start regression test verifies stop invalidates pending startup; final review passed with no remaining findings.
 
 ### Findings
 
