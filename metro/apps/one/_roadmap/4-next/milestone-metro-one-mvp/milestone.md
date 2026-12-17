@@ -212,43 +212,43 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 ## Items:
 
-| Phase | Resource / Record                                                                                                              | Status  |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| 1     | Plan: Scaffold Metro One `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md`                                            | `DONE`  |
-| 1     | Plan: Install Metro One Conventions `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/plan.md`                      | `DONE`  |
-| 1     | Plan: SolidJS Hello World `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/plan.md`                                          | `DONE`  |
-| 1     | Plan: No Comply UI Hello World `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md`                                | `DONE`  |
-| 1     | Plan: Establish Screen Shell `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`                                    | `DONE`  |
-| 1     | Plan: Add Settings Overlay Shell `$PROJECT/_backlog/1-done/plan-add-settings-overlay-shell/plan.md`                            | `DONE`  |
-| 1     | Plan: Add About Screen `$PROJECT/_backlog/1-done/plan-add-about-screen/plan.md`                                                | `DONE`  |
-| 1     | Plan: Consolidate Prototype Tests `$PROJECT/_backlog/1-done/plan-consolidate-prototype-tests/plan.md`                          | `DONE`  |
-| 1     | Plan: Update Prototype Knowledge `$PROJECT/_backlog/1-done/plan-update-prototype-knowledge/plan.md`                            | `DONE`  |
-| 2     | Plan: Tone.js Audio Hello World `$PROJECT/_backlog/1-done/plan-tonejs-audio-hello-world/plan.md`                               | `DONE`  |
-| 2     | Plan: Establish Tone Service `$PROJECT/_backlog/1-done/plan-establish-tone-service/plan.md`                                    | `DONE`  |
-| 2     | Plan: Establish Tempo Service `$PROJECT/_backlog/1-done/plan-establish-tempo-service/plan.md`                                  | `DONE`  |
-| 2     | Plan: Establish Signature Service `$PROJECT/_backlog/1-done/plan-establish-signature-service/plan.md`                          | `DONE`  |
-| 2     | Plan: Establish Sampler Service `$PROJECT/_backlog/1-done/plan-establish-sampler-service/plan.md`                              | `DONE`  |
-| 2     | Plan: Establish Transport Scheduling `$PROJECT/_backlog/1-done/plan-establish-transport-scheduling/plan.md`                    | `DONE`  |
-| 2     | Plan: Implement Metronome Service `$PROJECT/_backlog/1-done/plan-implement-metronome-service/plan.md`                          | `DONE`  |
-| 2     | Plan: Consolidate Playback Tests `$PROJECT/_backlog/1-done/plan-consolidate-playback-tests/plan.md`                            | `DONE`  |
-| 2     | Plan: Update Playback Knowledge `$PROJECT/_backlog/1-done/plan-update-playback-knowledge/plan.md`                              | `DONE`  |
-| 3     | Plan: Analyze Stackfoo Studio Audio POC `$PROJECT/_backlog/6-plan/plan-analyze-stackfoo-studio-audio-poc/plan.md`              | `DRAFT` |
-| 3     | Plan: Analyze Studio Sandbox Playback and Visualization POC `$PROJECT/_backlog/6-plan/plan-analyze-studio-sandbox-poc/plan.md` | `DRAFT` |
-| 3     | Plan: Wire Playback Services for Audible Proof `$PROJECT/_backlog/6-plan/plan-wire-playback-audible-proof/plan.md`             | `DRAFT` |
-| 3     | Plan: Render Flash Screen                                                                                                      | `DRAFT` |
-| 3     | Plan: Render Beat State                                                                                                        | `DRAFT` |
-| 3     | Plan: Connect Flash to Playback                                                                                                | `DRAFT` |
-| 3     | Plan: Implement Metronome Settings Overlay                                                                                     | `DRAFT` |
-| 3     | Plan: Implement Start and Stop Controls                                                                                        | `DRAFT` |
-| 3     | Plan: Implement Visualization About Button                                                                                     | `DRAFT` |
-| 3     | Plan: Consolidate Flash Tests                                                                                                  | `DRAFT` |
-| 3     | Plan: Update Flash Knowledge                                                                                                   | `DRAFT` |
-| 4     | Plan: Record MVP Decisions                                                                                                     | `DRAFT` |
-| 4     | Plan: Consolidate Application Architecture                                                                                     | `DRAFT` |
-| 4     | Plan: Refactor MVP Structure                                                                                                   | `DRAFT` |
-| 4     | Plan: Consolidate MVP Test Coverage                                                                                            | `DRAFT` |
-| 4     | Plan: Complete MVP Cleanup                                                                                                     | `DRAFT` |
-| 4     | Plan: Update MVP Knowledge                                                                                                     | `DRAFT` |
+| Phase | Resource / Record                                                                                                             | Status  |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1     | Plan: Scaffold Metro One `$PROJECT/_backlog/1-done/plan-scaffold-metro-one/plan.md`                                           | `DONE`  |
+| 1     | Plan: Install Metro One Conventions `$PROJECT/_backlog/1-done/plan-install-metro-one-conventions/plan.md`                     | `DONE`  |
+| 1     | Plan: SolidJS Hello World `$PROJECT/_backlog/1-done/plan-solidjs-hello-world/plan.md`                                         | `DONE`  |
+| 1     | Plan: No Comply UI Hello World `$PROJECT/_backlog/1-done/plan-no-comply-ui-hello-world/plan.md`                               | `DONE`  |
+| 1     | Plan: Establish Screen Shell `$PROJECT/_backlog/1-done/plan-establish-screen-shell/plan.md`                                   | `DONE`  |
+| 1     | Plan: Add Settings Overlay Shell `$PROJECT/_backlog/1-done/plan-add-settings-overlay-shell/plan.md`                           | `DONE`  |
+| 1     | Plan: Add About Screen `$PROJECT/_backlog/1-done/plan-add-about-screen/plan.md`                                               | `DONE`  |
+| 1     | Plan: Consolidate Prototype Tests `$PROJECT/_backlog/1-done/plan-consolidate-prototype-tests/plan.md`                         | `DONE`  |
+| 1     | Plan: Update Prototype Knowledge `$PROJECT/_backlog/1-done/plan-update-prototype-knowledge/plan.md`                           | `DONE`  |
+| 2     | Plan: Tone.js Audio Hello World `$PROJECT/_backlog/1-done/plan-tonejs-audio-hello-world/plan.md`                              | `DONE`  |
+| 2     | Plan: Establish Tone Service `$PROJECT/_backlog/1-done/plan-establish-tone-service/plan.md`                                   | `DONE`  |
+| 2     | Plan: Establish Tempo Service `$PROJECT/_backlog/1-done/plan-establish-tempo-service/plan.md`                                 | `DONE`  |
+| 2     | Plan: Establish Signature Service `$PROJECT/_backlog/1-done/plan-establish-signature-service/plan.md`                         | `DONE`  |
+| 2     | Plan: Establish Sampler Service `$PROJECT/_backlog/1-done/plan-establish-sampler-service/plan.md`                             | `DONE`  |
+| 2     | Plan: Establish Transport Scheduling `$PROJECT/_backlog/1-done/plan-establish-transport-scheduling/plan.md`                   | `DONE`  |
+| 2     | Plan: Implement Metronome Service `$PROJECT/_backlog/1-done/plan-implement-metronome-service/plan.md`                         | `DONE`  |
+| 2     | Plan: Consolidate Playback Tests `$PROJECT/_backlog/1-done/plan-consolidate-playback-tests/plan.md`                           | `DONE`  |
+| 2     | Plan: Update Playback Knowledge `$PROJECT/_backlog/1-done/plan-update-playback-knowledge/plan.md`                             | `DONE`  |
+| 3     | Plan: Analyze Stackfoo Studio Audio POC `$PROJECT/_backlog/3-now/plan-analyze-stackfoo-studio-audio-poc/plan.md`              | `READY` |
+| 3     | Plan: Analyze Studio Sandbox Playback and Visualization POC `$PROJECT/_backlog/3-now/plan-analyze-studio-sandbox-poc/plan.md` | `READY` |
+| 3     | Plan: Wire Playback Services for Audible Proof `$PROJECT/_backlog/6-plan/plan-wire-playback-audible-proof/plan.md`            | `DRAFT` |
+| 3     | Plan: Render Flash Screen                                                                                                     | `DRAFT` |
+| 3     | Plan: Render Beat State                                                                                                       | `DRAFT` |
+| 3     | Plan: Connect Flash to Playback                                                                                               | `DRAFT` |
+| 3     | Plan: Implement Metronome Settings Overlay                                                                                    | `DRAFT` |
+| 3     | Plan: Implement Start and Stop Controls                                                                                       | `DRAFT` |
+| 3     | Plan: Implement Visualization About Button                                                                                    | `DRAFT` |
+| 3     | Plan: Consolidate Flash Tests                                                                                                 | `DRAFT` |
+| 3     | Plan: Update Flash Knowledge                                                                                                  | `DRAFT` |
+| 4     | Plan: Record MVP Decisions                                                                                                    | `DRAFT` |
+| 4     | Plan: Consolidate Application Architecture                                                                                    | `DRAFT` |
+| 4     | Plan: Refactor MVP Structure                                                                                                  | `DRAFT` |
+| 4     | Plan: Consolidate MVP Test Coverage                                                                                           | `DRAFT` |
+| 4     | Plan: Complete MVP Cleanup                                                                                                    | `DRAFT` |
+| 4     | Plan: Update MVP Knowledge                                                                                                    | `DRAFT` |
 
 The Phase 1 plan records are captured in `$PROJECT/_backlog/6-plan/`. Later phase items are not yet captured in work item documents.
 

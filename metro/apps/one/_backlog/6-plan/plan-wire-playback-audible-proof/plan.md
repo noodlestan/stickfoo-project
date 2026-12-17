@@ -73,8 +73,8 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 ## Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: Analyze Stackfoo Studio Audio POC — `$PROJECT/_backlog/6-plan/plan-analyze-stackfoo-studio-audio-poc/plan.md`
-- Plan: Analyze Studio Sandbox Playback and Visualization POC — `$PROJECT/_backlog/6-plan/plan-analyze-studio-sandbox-poc/plan.md`
+- Plan: Analyze Stackfoo Studio Audio POC — `$PROJECT/_backlog/3-now/plan-analyze-stackfoo-studio-audio-poc/plan.md`
+- Plan: Analyze Studio Sandbox Playback and Visualization POC — `$PROJECT/_backlog/3-now/plan-analyze-studio-sandbox-poc/plan.md`
 
 ## Required Skills
 
