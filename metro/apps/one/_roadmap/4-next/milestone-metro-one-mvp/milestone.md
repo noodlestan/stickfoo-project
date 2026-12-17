@@ -230,8 +230,8 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 2     | Plan: Establish Sampler Service `$PROJECT/_backlog/1-done/plan-establish-sampler-service/plan.md`           | `DONE`  |
 | 2     | Plan: Establish Transport Scheduling `$PROJECT/_backlog/1-done/plan-establish-transport-scheduling/plan.md` | `DONE`  |
 | 2     | Plan: Implement Metronome Service `$PROJECT/_backlog/3-now/plan-implement-metronome-service/plan.md`        | `READY` |
-| 2     | Plan: Consolidate Playback Tests `$PROJECT/_backlog/6-plan/plan-consolidate-playback-tests/plan.md`         | `DRAFT` |
-| 2     | Plan: Update Playback Knowledge `$PROJECT/_backlog/6-plan/plan-update-playback-knowledge/plan.md`           | `DRAFT` |
+| 2     | Plan: Consolidate Playback Tests `$PROJECT/_backlog/3-now/plan-consolidate-playback-tests/plan.md`          | `READY` |
+| 2     | Plan: Update Playback Knowledge `$PROJECT/_backlog/3-now/plan-update-playback-knowledge/plan.md`            | `READY` |
 | 3     | Plan: Render Flash Screen                                                                                   | `DRAFT` |
 | 3     | Plan: Render Beat State                                                                                     | `DRAFT` |
 | 3     | Plan: Connect Flash to Playback                                                                             | `DRAFT` |

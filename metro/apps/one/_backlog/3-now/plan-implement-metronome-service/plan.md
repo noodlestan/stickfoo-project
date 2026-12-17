@@ -2,7 +2,7 @@
 
 **ID:** `implement-metronome-service`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -45,6 +45,7 @@ Implement the configured metronome playback service behind a small, testable API
 **Changes:**
 
 - Compose the established audio services behind one API.
+- Extend `SamplerService.playSample` with an optional scheduled-time argument and forward it to the Tone sampler; preserve existing synchronous callers.
 - Implement start/stop, beat-one sample override, and stop reset to beat one.
 - Expose playback state and current beat for the application.
 - Add focused unit coverage for service state, sample selection, and transport calls using mocks.
@@ -86,15 +87,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items:
 
-| Resource / Instructions                | Status  |
-| -------------------------------------- | ------- |
-| Iteration: Implement metronome service | `READY` |
+| Resource / Instructions                | Status    |
+| -------------------------------------- | --------- |
+| Iteration: Implement metronome service | `WORKING` |
 
 ### Iteration: Implement metronome service
 
 **Id:** `implement-metronome-service`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Compose the established playback services into the Metro One metronome API, with deterministic start, beat, and stop behaviour.
 
@@ -185,13 +186,14 @@ Implement the metronome service and focused tests within `$APP`, adapting the ex
 ### Step 1 / 2 — Implement and test the metronome service
 
 1. Inspect the metronome composition in `$STUDIO` and the established tone, tempo, signature, sampler, and transport services in `$APP`. Reuse their public contracts and lifecycle; do not introduce a parallel timer or transport.
-2. Implement the metronome service in the existing service/module conventions under `$APP`. It must:
+2. Make the minimal sampler contract change needed for scheduled playback: add an optional scheduled-time parameter to `SamplerService.playSample` and pass it through to the Tone sampler's `triggerAttackRelease` call; keep existing callers working when the parameter is omitted.
+3. Implement the metronome service in the existing service/module conventions under `$APP`. It must:
    - expose whether playback is active and the current beat;
    - start playback through the established transport/scheduling service;
    - trigger the measure-start sample on beat one and the ordinary beat sample on later beats at the scheduled audio time;
    - stop playback and reset the current beat to one.
-3. Add focused unit tests with mocks. Cover start and playback state, beat-one versus subsequent-beat sample selection, beat updates, stop, and reset to beat one. Ensure tests assert the established service interactions rather than implementation details.
-4. Run the package test and build commands, then the repository CI command described by `$METRO/_guide.md`. Report exact commands and results; do not claim audible output was verified by headless tests.
+4. Add focused unit tests with mocks. Cover start and playback state, beat-one versus subsequent-beat sample selection, scheduled-time forwarding, beat updates, stop, and reset to beat one. Ensure tests assert the established service interactions rather than implementation details.
+5. Run the package test and build commands, then the repository CI command described by `$METRO/_guide.md`. Report exact commands and results; do not claim audible output was verified by headless tests.
 
 #### Commit: `implement-metronome-service`
 
@@ -247,7 +249,7 @@ None.
 ### Not In Scope
 
 - **Flash overlay / UI controls** — Out of scope for this service plan; handled by separate Metro One MVP work.
-- **Sampler/transport implementation changes** — Prerequisite plans already delivered; reuse their established contracts.
+- **Sampler/transport feature expansion** — Only the minimal sampler scheduled-time parameter is permitted; no new transport, sample loading, scheduling model, or UI work.
 
 ### Evidence
 
@@ -261,6 +263,7 @@ None.
 ### Decisions
 
 - **Compose existing services** — Reuse established tone, tempo, signature, sampler, and transport services; no parallel timer/transport.
+- **Scheduled sampler playback** — Extend the sampler contract minimally with optional scheduled time; beat callbacks retain `scheduledTime`.
 - **Beat one reset on stop** — Stop halts playback and resets exposed beat to one.
 
 ### Knowledge to Update
@@ -273,4 +276,4 @@ None.
 
 ### Feedback
 
-- None.
+- Confirm that composed service contracts support scheduled-time playback before delegating work that requires it.
