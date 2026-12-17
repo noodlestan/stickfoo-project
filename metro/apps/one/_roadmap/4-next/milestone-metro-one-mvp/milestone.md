@@ -224,7 +224,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 1     | Plan: Consolidate Prototype Tests `$PROJECT/_backlog/1-done/plan-consolidate-prototype-tests/plan.md`       | `DONE`     |
 | 1     | Plan: Update Prototype Knowledge `$PROJECT/_backlog/1-done/plan-update-prototype-knowledge/plan.md`         | `DONE`     |
 | 2     | Plan: Tone.js Audio Hello World `$PROJECT/_backlog/1-done/plan-tonejs-audio-hello-world/plan.md`            | `DONE`     |
-| 2     | Plan: Establish Tone Service `$PROJECT/_backlog/5-refine/plan-establish-tone-service/plan.md`               | `PLANNING` |
+| 2     | Plan: Establish Tone Service `$PROJECT/_backlog/3-now/plan-establish-tone-service/plan.md`                  | `READY`    |
 | 2     | Plan: Establish Tempo Service `$PROJECT/_backlog/5-refine/plan-establish-tempo-service/plan.md`             | `PLANNING` |
 | 2     | Plan: Establish Signature Service `$PROJECT/_backlog/5-refine/plan-establish-signature-service/plan.md`     | `PLANNING` |
 | 2     | Plan: Establish Sampler Service `$PROJECT/_backlog/6-plan/plan-establish-sampler-service/plan.md`           | `DRAFT`    |
