@@ -902,10 +902,18 @@ Draft the implementation plans.
 
 ### Follow Ups
 
+- **Test environment** — suppress No Comply CSS-module class warnings in Vitest with a global CSS-module mock or configured CSS-module processing; current warnings are test-environment noise, not runtime defects.
 - Create the separate prototype milestone.
 - Resolve the native wrapper framework.
 - Create the later roadmap milestones.
 - Hoist shared Stickfoo knowledge to the planning-repository root.
+- **Manual evidence** — capture listening evidence for the Tone.js audio proof; headless checks did not verify audible output.
+- **Upstream Standard UI** — remove or replace `deferDetachedDialogShow` when the fixed modal release is installed; cancel the detached-dialog `requestAnimationFrame` retry if the dialog is discarded before connection; keep exported prop types non-public unless consumed outside `types.ts`.
+- **Conventions** — install `@noodlestan/conventions-commits@0.2.0` separately when needed; align `$APP/.prettierignore` with root ignore patterns; complete the `$APP/_guide.md` package sections — Recommended Reading, Resource Layout, Workflow, Setup, and Verification; validate exact commit messages before the first push.
+- **Build and test polish** — extend the package TypeScript config from `@noodlestan/tsconfig/vite/tsconfig-solid.json`; revisit `src/` module entry/barrel shape; derive the SSR test plugin options from the package Vite config or document `configFile: false`; add explicit component typing around `ssrLoadModule`; assert heading count and text separately; assert the default `/` location separately from the Visualization label; use semantic role/name queries instead of raw `aria-label` or tag/text filtering; split combined render assertions into separate cases; assert `oscillatorConstructorMock` is called once; import `AudioProof` through the audio barrel in its focused test.
+- **Reporting polish** — report module-barrel files in complete changed-file lists; state smoke-check limitations explicitly when DOM tests prove browser-only behaviour; record exact smoke-check commands/scripts and console output; include explicit `NONE` lines in reports.
+- **Navigation polish** — move focus to the destination landmark after SPA route transitions and assert `document.activeElement`; assert the Visualization landmark is absent at `/about`.
+- **Service boundary** — rename `AudioProof.onPress` to `handlePlayTestTonePress`; remove or replace the audio proof when `establish-tone-service` lands.
 
 ### Feedback
 
