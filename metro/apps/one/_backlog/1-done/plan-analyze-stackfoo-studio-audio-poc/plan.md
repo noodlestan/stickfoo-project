@@ -2,7 +2,7 @@
 
 **ID:** `analyze-stackfoo-studio-audio-poc`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -71,9 +71,9 @@ Analyze the Stackfoo Studio audio POC and compare its behavior and design with M
 
 ## Items
 
-| Resource / Instructions                                       | Status  |
-| ------------------------------------------------------------- | ------- |
-| Iteration: Read-Only Audio POC Analysis (inline instructions) | `READY` |
+| Resource / Instructions                                       | Status |
+| ------------------------------------------------------------- | ------ |
+| Iteration: Read-Only Audio POC Analysis (inline instructions) | `DONE` |
 
 ## Iterations
 
@@ -81,7 +81,7 @@ Analyze the Stackfoo Studio audio POC and compare its behavior and design with M
 
 **Id:** `read-only-audio-poc-analysis`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Establish and document a source-cited understanding of Stackfoo Studio's audio POC and its relevance to Metro One without changing either source checkout.
 
@@ -125,17 +125,16 @@ Analyze the Stackfoo Studio audio POC and compare its behavior and design with M
 
 ### Commit blueprint
 
-The analysis sub-agent writes the research artifact and reports; it does not commit. After reviewing the evidence, the coordinating architect integrates the artifact into the knowledge index, records plan completion, and creates this single local planning-repository commit without pushing:
+The analysis sub-agent wrote the research artifact and reported; it did not commit. The coordinating architect owns index and lifecycle integration. Actual commit `525a45e` included both POC research artifacts and initial WORKING plan state, and was pushed despite this plan's NOPUSH policy. The index and completion-state integration is captured in the current uncommitted changes; do not misrepresent the earlier commit as satisfying that complete integration.
 
 - ID: `document-stackfoo-studio-audio-poc-analysis`
 - Repository/checkout: Stickfoo Project / `$PROJECT`
-- Message: `docs(research): Analyze Stackfoo Studio audio POC.`
+- Message: `plan(metro-one-mvp): Start parallel POC analysis plans.`
 - Body:
-  - Add the cited Stackfoo Studio audio POC research artifact.
-  - Link it from the Metro One knowledge index.
+  - The actual commit included both POC research artifacts and initial WORKING plan state.
 - Policy: `NOPUSH`
 
-The analysis sub-agent writes only the research artifact and reports; it does not commit. During integration, the coordinating architect adds the knowledge-index link, completes this plan, and creates the single NOPUSH commit containing the research artifact, index entry, and plan/milestone lifecycle update. Never stage unrelated changes.
+The analysis sub-agent writes only the research artifact and reports; it does not commit. Never stage unrelated changes.
 
 ### Final verification and report
 
@@ -149,9 +148,9 @@ The analysis sub-agent writes only the research artifact and reports; it does no
 
 #### Commits:
 
-| ID                                            | Repository / Checkout / Branch               | Policy   | Hash  | Status     |
-| --------------------------------------------- | -------------------------------------------- | -------- | ----- | ---------- |
-| `document-stackfoo-studio-audio-poc-analysis` | Stickfoo Project / `$PLANNING_REPO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                            | Repository / Checkout / Branch               | Policy   | Hash      | Status      |
+| --------------------------------------------- | -------------------------------------------- | -------- | --------- | ----------- |
+| `document-stackfoo-studio-audio-poc-analysis` | Stickfoo Project / `$PLANNING_REPO` / `main` | `NOPUSH` | `525a45e` | `COMMITTED` |
 
 ##### Commit: document-stackfoo-studio-audio-poc-analysis
 
@@ -159,15 +158,33 @@ The analysis sub-agent writes only the research artifact and reports; it does no
 
 **Message:**
 
-`docs(research): Analyze Stackfoo Studio audio POC.`
+```text
+plan(metro-one-mvp): Start parallel POC analysis plans.
+
+- The actual commit included both POC research artifacts and initial WORKING plan state.
+```
 
 ## Work
 
 ### Next
 
-Delegate the READY read-only research iteration to an `agent-architect` sub-agent using `opencode-go/gpt-6-luna#medium`.
+None. The read-only POC analysis is complete and its findings are integrated.
 
 ---
+
+## Coordination
+
+### Blockers
+
+None.
+
+### Follow Ups
+
+- Confirm source/creator and license for `click.wav`, `wood.mp3`, and `clave.wav` before selecting any for Metro One.
+
+### Feedback
+
+- **Commit-scope correction** — Commit `525a45e` included both research artifacts in a pushed roadmap commit despite their NOPUSH contract; verify staged paths and keep future NOPUSH integration commits local.
 
 ## Operating Instructions
 
