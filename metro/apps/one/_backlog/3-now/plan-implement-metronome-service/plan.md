@@ -199,7 +199,7 @@ Implement the metronome service and focused tests within `$APP`, adapting the ex
 
 **Message:**
 
-`feat(one): implement metronome playback service`
+`build(one): Implement metronome playback service.`
 
 ## Final Verification
 
@@ -223,7 +223,7 @@ Implement the metronome service and focused tests within `$APP`, adapting the ex
 
 **Message:**
 
-`feat(one): implement metronome playback service`
+`build(one): Implement metronome playback service.`
 
 ## Work
 
