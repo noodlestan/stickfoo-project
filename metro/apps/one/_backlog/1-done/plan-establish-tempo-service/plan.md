@@ -2,7 +2,7 @@
 
 **ID:** `establish-tempo-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -90,15 +90,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions        | Status  |
-| ------------------------------- | ------- |
-| Iteration: Create tempo service | `READY` |
+| Iteration / Instructions        | Status |
+| ------------------------------- | ------ |
+| Iteration: Create tempo service | `DONE` |
 
 ### Iteration: Create tempo service
 
 **Id:** `create-tempo-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Establish one testable owner for Metro One's valid BPM value and updates.
 
@@ -187,9 +187,9 @@ build(tempo-service): Establish validated BPM state.
 
 #### Commits
 
-| ID                        | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `establish-tempo-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `establish-tempo-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | `c4c66e2` | `COMMITTED` |
 
 ##### Commit: `establish-tempo-service`
 
@@ -204,9 +204,19 @@ build(tempo-service): Establish validated BPM state.
 
 ### Next
 
-Delegate the `READY` iteration to an `agent-worker`.
+None. Downstream Phase 2 plans proceed in milestone order.
 
 ### Blockers
+
+None.
+
+## Coordination
+
+### Follow Ups
+
+None.
+
+### Feedback
 
 None.
 
