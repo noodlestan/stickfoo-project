@@ -2,7 +2,7 @@
 
 **ID:** `analyze-stackfoo-studio-audio-poc`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -81,7 +81,7 @@ Analyze the Stackfoo Studio audio POC and compare its behavior and design with M
 
 **Id:** `read-only-audio-poc-analysis`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Establish and document a source-cited understanding of Stackfoo Studio's audio POC and its relevance to Metro One without changing either source checkout.
 
@@ -130,10 +130,12 @@ The analysis sub-agent writes the research artifact and reports; it does not com
 - ID: `document-stackfoo-studio-audio-poc-analysis`
 - Repository/checkout: Stickfoo Project / `$PROJECT`
 - Message: `docs(research): Analyze Stackfoo Studio audio POC.`
-- Body: Add the cited Stackfoo Studio audio POC research artifact.
+- Body:
+  - Add the cited Stackfoo Studio audio POC research artifact.
+  - Link it from the Metro One knowledge index.
 - Policy: `NOPUSH`
 
-The planner does not commit or push. The analysis executor must not commit unrelated files; if the expected repository state prevents a scoped commit or evidence indicates unrelated user changes would be included, stop and report a blocker instead of staging them.
+The analysis sub-agent writes only the research artifact and reports; it does not commit. During integration, the coordinating architect adds the knowledge-index link, completes this plan, and creates the single NOPUSH commit containing the research artifact, index entry, and plan/milestone lifecycle update. Never stage unrelated changes.
 
 ### Final verification and report
 
@@ -141,7 +143,7 @@ The planner does not commit or push. The analysis executor must not commit unrel
 2. Confirm the artifact contains no unsupported license/provenance claims and distinguishes static findings from runtime behavior not verified.
 3. Review the working-tree diff and confirm the only change prepared for the planned commit is `$PROJECT/knowledge/research/stackfoo-studio-audio-poc.md`; do not stage or include unrelated changes.
 4. Confirm no writes occurred under `$STACKFOO_STUDIO` or `$CODE`.
-5. Do not commit or push. Report the artifact path, verification evidence, limitations or missing evidence, and blockers (if any) to the coordinating architect.
+5. Do not commit or push. Report the artifact path, verification evidence, limitations or missing evidence, and blockers (if any) to the coordinating architect. The coordinator handles index linking and integration.
 
 **Dependencies:**
 

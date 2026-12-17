@@ -2,7 +2,7 @@
 
 **ID:** `analyze-studio-sandbox-poc`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -126,7 +126,7 @@ Planning and research output live in `$PROJECT`. Metro One comparison reads come
 
 **Id:** `read-only-sandbox-playback-visualization-analysis`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Establish an evidence-based understanding of Studio Sandbox playback and visualization architecture and assess its relevance to Metro One without changing either codebase.
 
@@ -180,9 +180,10 @@ docs(research): Document Studio Sandbox playback and visualization POC.
 
 - Add research comparing Studio Sandbox playback and visualization with Metro One.
 - Record evidence, reusable patterns, risks, recommendations, and open questions.
+- Link the research artifact from the Metro One knowledge index.
 ```
 
-**Files:** `$PROJECT/knowledge/research/studio-sandbox-playback-visualization-poc.md` only in the analysis commit. The coordinating architect handles knowledge-index and plan/milestone integration separately.
+**Files:** The analysis sub-agent writes only `$PROJECT/knowledge/research/studio-sandbox-playback-visualization-poc.md` and does not commit. During integration, the coordinating architect adds the knowledge-index link, completes this plan, and creates the single NOPUSH commit containing the research artifact, index entry, and plan/milestone lifecycle update. Never stage unrelated changes.
 
 ## Work
 
