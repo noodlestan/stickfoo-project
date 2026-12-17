@@ -2,7 +2,7 @@
 
 **ID:** `update-playback-knowledge`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -93,15 +93,15 @@ None.
 
 ## Items:
 
-| Iteration / Instructions                  | Status  |
-| ----------------------------------------- | ------- |
-| Iteration: Document playback architecture | `READY` |
+| Iteration / Instructions                  | Status |
+| ----------------------------------------- | ------ |
+| Iteration: Document playback architecture | `DONE` |
 
 ### Iteration: Document playback architecture
 
 **Id:** `document-playback-architecture`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the implemented Metro One playback architecture discoverable and traceable to passing tests.
 
@@ -139,9 +139,9 @@ When verification passes, create exactly one local commit in the Stickfoo Projec
 
 #### Commits
 
-| ID                          | Repository / Checkout / Branch                                      | Policy   | Hash  | Status     |
-| --------------------------- | ------------------------------------------------------------------- | -------- | ----- | ---------- |
-| `update-playback-knowledge` | Stickfoo Project / `$WORKSPACE/checkouts/stickfoo-project` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                          | Repository / Checkout / Branch                                      | Policy   | Hash      | Status      |
+| --------------------------- | ------------------------------------------------------------------- | -------- | --------- | ----------- |
+| `update-playback-knowledge` | Stickfoo Project / `$WORKSPACE/checkouts/stickfoo-project` / `main` | `NOPUSH` | `2e13773` | `COMMITTED` |
 
 ##### Commit: `update-playback-knowledge`
 
@@ -152,10 +152,6 @@ When verification passes, create exactly one local commit in the Stickfoo Projec
 **Branch:** `main`
 
 **Policy:** `NOPUSH`
-
-**Status:** `AUTHORED`
-
-**Hash:** `(TBD)`
 
 **Message:**
 
@@ -179,7 +175,7 @@ docs(metro-one): Document playback architecture.
 
 ### Next
 
-Delegate the `document-playback-architecture` iteration.
+No further iterations; the playback architecture is documented and verified.
 
 ### Blockers
 
@@ -196,6 +192,7 @@ Delegate the `document-playback-architecture` iteration.
 ### Evidence
 
 - The Tone.js ADR and design documents describe the implemented playback boundaries and scheduling model, distinguish Metro One from the Studio sandbox, and are linked from the knowledge index.
+- **Review evidence** — Source roots and cited paths are defined and resolve; final review passed with no remaining findings.
 
 ### Findings
 

@@ -231,7 +231,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 2     | Plan: Establish Transport Scheduling `$PROJECT/_backlog/1-done/plan-establish-transport-scheduling/plan.md` | `DONE`  |
 | 2     | Plan: Implement Metronome Service `$PROJECT/_backlog/1-done/plan-implement-metronome-service/plan.md`       | `DONE`  |
 | 2     | Plan: Consolidate Playback Tests `$PROJECT/_backlog/1-done/plan-consolidate-playback-tests/plan.md`         | `DONE`  |
-| 2     | Plan: Update Playback Knowledge `$PROJECT/_backlog/3-now/plan-update-playback-knowledge/plan.md`            | `READY` |
+| 2     | Plan: Update Playback Knowledge `$PROJECT/_backlog/1-done/plan-update-playback-knowledge/plan.md`           | `DONE`  |
 | 3     | Plan: Render Flash Screen                                                                                   | `DRAFT` |
 | 3     | Plan: Render Beat State                                                                                     | `DRAFT` |
 | 3     | Plan: Connect Flash to Playback                                                                             | `DRAFT` |
@@ -563,7 +563,7 @@ The Phase 1 plan records are captured in `$PROJECT/_backlog/6-plan/`. Later phas
 
 ### Plan: Update Playback Knowledge
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Purpose:** Capture the proven Metro One playback architecture.
 
