@@ -2,7 +2,7 @@
 
 **ID:** `establish-signature-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -90,15 +90,15 @@ Execute from `$METRO/`; application changes are under `$APP/`.
 
 ## Items
 
-| Iteration / Instructions            | Status  |
-| ----------------------------------- | ------- |
-| Iteration: Create signature service | `READY` |
+| Iteration / Instructions            | Status |
+| ----------------------------------- | ------ |
+| Iteration: Create signature service | `DONE` |
 
 ### Iteration: Create signature service
 
 **Id:** `create-signature-service`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Establish one testable owner for Metro One's supported time-signature value and updates.
 
@@ -191,9 +191,9 @@ build(signature-service): Establish validated time-signature state.
 
 #### Commits
 
-| ID                            | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ----------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `establish-signature-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                            | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ----------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `establish-signature-service` | Stickfoo Metro / `$METRO` / branch | `NOPUSH` | `d630046` | `COMMITTED` |
 
 ##### Commit: `establish-signature-service`
 
@@ -208,9 +208,19 @@ build(signature-service): Establish validated time-signature state.
 
 ### Next
 
-Delegate the `READY` iteration to an `agent-worker`; integrate the report after its single NOPUSH commit.
+None. Downstream Phase 2 plans proceed in milestone order.
 
 ### Blockers
+
+None.
+
+## Coordination
+
+### Follow Ups
+
+- [NICE_TO_HAVE] Use `%s` or named cases in the signature validation `it.each` descriptions so fractional cases are labelled unambiguously.
+
+### Feedback
 
 None.
 
