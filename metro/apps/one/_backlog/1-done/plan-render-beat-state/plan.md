@@ -2,7 +2,7 @@
 
 **ID:** `render-beat-state`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -220,7 +220,7 @@ build(beat-state): Style current, previous, and upcoming beats.
 
 ### Next
 
-Both iterations `DONE` and reviewed `PASS`; awaiting architect close-out, the `--beats` convention decision, human visual evidence, and the knowledge update.
+Capture human visual evidence for the Flash beat rendering; fix the `--beats` SCSS custom property; update `components.md`.
 
 ### Blockers
 
