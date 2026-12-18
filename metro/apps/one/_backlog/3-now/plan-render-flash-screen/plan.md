@@ -2,7 +2,7 @@
 
 **ID:** `render-flash-screen`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -105,15 +105,15 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                               | Status  |
-| ---------------------------------------------------------------------- | ------- |
-| Iteration: Flash Screen Layout `./instructions/flash-screen-layout.md` | `READY` |
+| Iteration / Instructions                                               | Status    |
+| ---------------------------------------------------------------------- | --------- |
+| Iteration: Flash Screen Layout `./instructions/flash-screen-layout.md` | `WORKING` |
 
 ### Iteration: Flash Screen Layout
 
 **Id:** `flash-screen-layout`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Establish the full-screen Flash layout with reserved beat-space and controls regions.
 
@@ -129,7 +129,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 - Add `$APP/src/app/flash/Flash.module.scss` with the full-screen grid layout: the stage fills the viewport height, the beat-space region takes the remaining space above the controls, and the controls region sizes to its content. Follow the installed SCSS conventions (`Flash` root class, `@layer` wrapping).
 - Add `$APP/src/app/flash/index.ts` re-exporting `Flash` and its props type.
 - Render `Flash` from `$APP/src/app/screens/VisualizationScreen.tsx`, passing the existing beat progress line as temporary beat-space content and moving the existing `Display`, playback status, Start/Stop, About, and Settings controls into the controls region. Keep the `SettingsDialog` mounted in the screen.
-- Replace the `data-visualization-content` placeholder with the beat-space region and update the existing `$APP/src/app.test.tsx` and `$APP/src/app/screens/VisualizationScreen.test.tsx` assertions that reference it.
+- Replace the `data-visualization-content` placeholder with the beat-space region, update the existing `$APP/src/app.test.tsx` assertion that references it, and add the region assertions to `$APP/src/app/screens/VisualizationScreen.test.tsx`.
 - Add focused assertions that the default route renders exactly one Visualization landmark with both regions and no visualisation-mode selector.
 - Do not render beat spaces, beat-state colours, or bind anything to playback; Render Beat State and Connect Flash to Playback own those changes.
 
