@@ -2,7 +2,7 @@
 
 **ID:** `render-beat-state`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -60,7 +60,7 @@ Render the Flash beat spaces from beat state: one space per beat in the measure,
 
 **Dependencies:**
 
-- Plan: Render Flash Screen. The reserved regions must exist before beat spaces can be rendered.
+- Plan: Render Flash Screen (DONE). The reserved regions exist, so beat spaces can be rendered.
 
 ## Execution Context
 
@@ -106,16 +106,16 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                           | Status     |
-| ------------------------------------------------------------------ | ---------- |
-| Iteration: Beat Spaces `./instructions/beat-spaces.md`             | `PLANNING` |
-| Iteration: Style Beat States `./instructions/style-beat-states.md` | `PLANNING` |
+| Iteration / Instructions                                           | Status  |
+| ------------------------------------------------------------------ | ------- |
+| Iteration: Beat Spaces `./instructions/beat-spaces.md`             | `READY` |
+| Iteration: Style Beat States `./instructions/style-beat-states.md` | `READY` |
 
 ### Iteration: Beat Spaces
 
 **Id:** `beat-spaces`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Render one beat space per beat in the measure, each showing its beat number.
 
@@ -135,7 +135,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 **Dependencies:**
 
-- Plan: Render Flash Screen `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md` (DONE) — dependency satisfied; re-validate for delegation before execution.
+- None.
 
 #### Commits:
 
@@ -167,7 +167,7 @@ build(beat-state): Render beat spaces from the time signature.
 
 **Id:** `style-beat-states`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Apply the current, previous, and upcoming states to the beat spaces.
 
@@ -186,7 +186,7 @@ build(beat-state): Render beat spaces from the time signature.
 
 **Dependencies:**
 
-- Plan: Render Flash Screen `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md` (DONE) — dependency satisfied; re-validate for delegation before execution.
+- None.
 
 #### Commits:
 
@@ -216,11 +216,11 @@ build(beat-state): Style current, previous, and upcoming beats.
 
 ### Next
 
-Wait for `render-flash-screen` to be `DONE`, then delegate iteration `beat-spaces`.
+Delegate iteration `beat-spaces`.
 
 ### Blockers
 
-- **Flash screen regions** blocked because `render-flash-screen` is not yet `DONE`.
+- None.
 
 ---
 
