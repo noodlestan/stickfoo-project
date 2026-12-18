@@ -235,7 +235,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Analyze Stackfoo Studio Audio POC `$PROJECT/_backlog/1-done/plan-analyze-stackfoo-studio-audio-poc/plan.md`              | `DONE`     |
 | 3     | Plan: Analyze Studio Sandbox Playback and Visualization POC `$PROJECT/_backlog/1-done/plan-analyze-studio-sandbox-poc/plan.md` | `DONE`     |
 | 3     | Plan: Wire Playback Services for Audible Proof `$PROJECT/_backlog/1-done/plan-wire-playback-audible-proof/plan.md`             | `DONE`     |
-| 3     | Plan: Render Flash Screen `$PROJECT/_backlog/3-now/plan-render-flash-screen/plan.md`                                           | `READY`    |
+| 3     | Plan: Render Flash Screen `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md`                                          | `DONE`     |
 | 3     | Plan: Render Beat State `$PROJECT/_backlog/4-next/plan-render-beat-state/plan.md`                                              | `PLANNING` |
 | 3     | Plan: Connect Flash to Playback `$PROJECT/_backlog/4-next/plan-connect-flash-to-playback/plan.md`                              | `PLANNING` |
 | 3     | Plan: Implement Metronome Settings Overlay `$PROJECT/_backlog/5-refine/plan-implement-metronome-settings-overlay/plan.md`      | `READY`    |
@@ -585,7 +585,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Plan: Render Flash Screen
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Implement the default and only Metro One visualisation screen.
 
@@ -853,7 +853,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Delegate `render-flash-screen` from `now`; then validate `implement-metronome-settings-overlay` for delegation.
+Validate `implement-metronome-settings-overlay` for delegation; `render-beat-state` is unblocked and needs a final validation pass.
 
 ---
 
