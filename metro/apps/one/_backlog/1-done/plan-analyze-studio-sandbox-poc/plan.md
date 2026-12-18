@@ -229,7 +229,7 @@ No workflow operating instructions apply to this read-only research iteration; n
 
 ### Follow Ups
 
-- **Wire playback audible proof** — Downstream plan `$PROJECT/_backlog/4-next/plan-wire-playback-audible-proof/plan.md` consumes this analysis.
+- **Wire playback audible proof** — Downstream plan `$PROJECT/_backlog/1-done/plan-wire-playback-audible-proof/plan.md` consumes this analysis.
 
 ### Feedback
 

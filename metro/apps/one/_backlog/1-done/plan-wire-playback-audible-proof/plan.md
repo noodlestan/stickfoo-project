@@ -2,7 +2,7 @@
 
 **ID:** `wire-playback-audible-proof`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -34,7 +34,7 @@
 
 ## Summary
 
-Wire the current Start Metronome control to the completed playback services and show the current beat while repeating audio plays. Work is limited to the Metro One application package, guided by the Metro One MVP milestone and UX, playback ADR, and architecture references, with Studio Sandbox as a non-authoritative comparison. The requester authorized reuse of Stackfoo Studio's `wood.mp3` and `click.wav` sample files. The upstream Phase 3 milestone includes this named plan as a PLANNING item.
+Wire the current Start Metronome control to the completed playback services and show the current beat while repeating audio plays. Work is limited to the Metro One application package, guided by the Metro One MVP milestone and UX, playback ADR, and architecture references, with Studio Sandbox as a non-authoritative comparison. The requester authorized reuse of Stackfoo Studio's `wood.mp3` and `click.wav` sample files. The upstream Phase 3 milestone includes this named plan as a READY item.
 
 ## Scope
 
@@ -115,15 +115,15 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                          | Status  |
-| ----------------------------------------------------------------- | ------- |
-| Iteration: Wire Playback for Audible Proof (inlined in iteration) | `READY` |
+| Iteration / Instructions                                          | Status |
+| ----------------------------------------------------------------- | ------ |
+| Iteration: Wire Playback for Audible Proof (inlined in iteration) | `DONE` |
 
 ### Iteration: Wire Playback for Audible Proof
 
 **Id:** `wire-playback-audible-proof`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Turn the currently inert Start Metronome control into a small, testable end-to-end playback slice.
 
@@ -167,9 +167,9 @@ After executing:
 
 #### Commits:
 
-| ID                            | Repository / Checkout / Branch               | Policy   | Commit message                                      | Hash  | Status     |
-| ----------------------------- | -------------------------------------------- | -------- | --------------------------------------------------- | ----- | ---------- |
-| `wire-playback-audible-proof` | Stickfoo Metro / `$METRO` / (current branch) | `MANUAL` | `build(playback): Wire the audible playback proof.` | (TBD) | `AUTHORED` |
+| ID                            | Repository / Checkout / Branch               | Policy   | Commit message                                      | Hash                                       | Status      |
+| ----------------------------- | -------------------------------------------- | -------- | --------------------------------------------------- | ------------------------------------------ | ----------- |
+| `wire-playback-audible-proof` | Stickfoo Metro / `$METRO` / (current branch) | `MANUAL` | `build(playback): Wire the audible playback proof.` | `0231915e2c86aa0286a86cecf194383534ccf874` | `COMMITTED` |
 
 `MANUAL` means the worker may create this implementation commit locally after the planned checks pass; it does not authorize pushing. Pushing requires requester instruction. The commit message follows the workspace format and allowed `build` / feature-scope pairing.
 
@@ -177,7 +177,7 @@ After executing:
 
 #### Next
 
-Delegate the READY iteration `wire-playback-audible-proof` through the owning workflow. The architect will serialize any move to `3-now` with the milestone/index update.
+Requester manually tested commit `0231915e2c86aa0286a86cecf194383534ccf874`: the metronome plays a 4-beat loop and Start/Stop work as expected. Human listening evidence accepted; continue with Phase 3 Flash planning.
 
 #### Blockers
 
@@ -205,9 +205,10 @@ Delegate the READY iteration `wire-playback-audible-proof` through the owning wo
 ### Evidence
 
 - **Visible progress** — pressing Start shows playback active and advances the displayed beat repeatedly; Stop ends playback and resets the display to beat 1.
-- **Audible repetition and asset publication** — build output contains both assets at the specified `dist/audio/metronome/` paths; a manual browser check confirms both URLs load and repeated `wood.mp3` ordinary beats and the `click.wav` measure-start sound on beat one.
-- **Automated coverage** — focused tests verify UI/service integration and scheduled beat progression; tests clearly distinguish mocked assertions from real-device listening evidence.
-- **Package checks** — lint, type-check, tests, and build pass for `$APP`.
+- **Audible repetition and asset publication** — build output contains both assets at the specified `dist/audio/metronome/` paths; a manual browser check confirms both URLs load and repeated `wood.mp3` ordinary beats and the `click.wav` measure-start sound on beat one. **Manual listening evidence is `PENDING HUMAN EVIDENCE`** — in a real browser with audio output, confirm `/audio/metronome/wood.mp3` and `/audio/metronome/click.wav` load, Start plays repeating ordinary beats at 100 BPM with `click.wav` on beat 1 and visible beat advancement through 4/4, and Stop halts audio and resets to Beat 1. Headless checks and mocks do not establish audible output.
+- **Automated coverage** — focused tests verify UI/service integration, scheduled beat progression, sample paths for beat one and ordinary beats, duplicate-start guard, Stop/reset, and rejected startup; tests clearly distinguish mocked assertions from real-device listening evidence.
+- **Package checks** — worker reported and reviewer reproduced `npm run lint`, `npm run type-check`, `npm run test` (8 files / 64 tests), and `npm run build` as PASS from `$APP`; `dist/audio/metronome/wood.mp3` and `dist/audio/metronome/click.wav` exist after build.
+- **Delegation review** — `review-work` verdict `PASS`, next move `integrate`; no `MUST` or `SHOULD` findings. Review verified the local commit, scope, tempo bridge, sample mapping, Start/Stop/reset behavior, duplicate-start guard, rejected-startup state, scope discipline, and reproduced checks.
 
 ### Findings
 
@@ -217,6 +218,7 @@ Delegate the READY iteration `wire-playback-audible-proof` through the owning wo
 - **Signature denominator is not applied** — the current metronome wraps beats using the signature numerator and Transport schedules `'4n'` regardless of denominator. This works for the default 4/4 proof; support for other denominators is not established by existing services and remains deferred.
 - **Sample sources** — Metro One contains no audio media files; the requester authorized `wood.mp3` for ordinary beats and `click.wav` for measure-start, copied from Stackfoo Studio. Their provenance/license remains unknown; `clave.wav` is excluded because no playback use was found.
 - **MVP stop behavior** — the UX MVP requires Stop to halt playback and reset visualization to beat 1.
+- **Deferred review NITPICKs** — optional chaining remains on required `tempoService`/`transportService` dependencies in `createMetronomeService.ts`, and unused oscillator mock exports remain in `toneMock.ts` after `AudioProof` removal. Both are non-blocking and no corrective work is scheduled.
 
 ### Decisions
 
@@ -236,4 +238,4 @@ Delegate the READY iteration `wire-playback-audible-proof` through the owning wo
 
 ### Feedback
 
-- None.
+- **Test command** — `$APP`'s `test` script already appends `--run`; use `npm run test`. The plan's `npm run test -- --run` form double-flags `vitest` and is not usable in this package. The reviewer reproduced the package-equivalent command successfully.
