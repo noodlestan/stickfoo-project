@@ -4,7 +4,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## Ongoing
 
-- **Metro One MVP** — Phases 1 and 2 complete; Phase 3 in progress (audible-proof plan DONE and listening accepted) [Milestone: Metro One MVP](../metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
+- **Metro One MVP** — Phases 1 and 2 complete; Phase 3 in progress (Flash screen DONE; audible proof accepted; beat-state unblocked) [Milestone: Metro One MVP](../metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
 
 ---
 
