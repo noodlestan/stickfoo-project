@@ -73,7 +73,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
 - Plan: Wire Playback Services for Audible Proof (DONE) — `$PROJECT/_backlog/1-done/plan-wire-playback-audible-proof/plan.md`
-- Plan: Render Flash Screen (READY) — `$PROJECT/_backlog/3-now/plan-render-flash-screen/plan.md`
+- Plan: Render Flash Screen (DONE) — `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md`
 - Plan: Render Beat State (DRAFT) — `$PROJECT/_backlog/4-next/plan-render-beat-state/plan.md`
 - Plan: Connect Flash to Playback (DRAFT) — `$PROJECT/_backlog/4-next/plan-connect-flash-to-playback/plan.md`
 - Plan: Implement Metronome Settings Overlay (DRAFT) — `$PROJECT/_backlog/5-refine/plan-implement-metronome-settings-overlay/plan.md`
