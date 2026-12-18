@@ -2,7 +2,7 @@
 
 **ID:** `render-beat-state`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -108,14 +108,14 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 | Iteration / Instructions                                           | Status  |
 | ------------------------------------------------------------------ | ------- |
-| Iteration: Beat Spaces `./instructions/beat-spaces.md`             | `READY` |
+| Iteration: Beat Spaces `./instructions/beat-spaces.md`             | `DONE`  |
 | Iteration: Style Beat States `./instructions/style-beat-states.md` | `READY` |
 
 ### Iteration: Beat Spaces
 
 **Id:** `beat-spaces`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Render one beat space per beat in the measure, each showing its beat number.
 
@@ -124,6 +124,8 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Instructions:** `./instructions/beat-spaces.md`
+
+**Report:** `./instructions/beat-spaces__report.md`
 
 **Changes:**
 
@@ -139,9 +141,9 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 #### Commits:
 
-| ID            | Repository / Checkout / Branch     | Policy   | Commit message                                                   | Hash  | Status     |
-| ------------- | ---------------------------------- | -------- | ---------------------------------------------------------------- | ----- | ---------- |
-| `beat-spaces` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(beat-state): Render beat spaces from the time signature.` | (TBD) | `AUTHORED` |
+| ID            | Repository / Checkout / Branch     | Policy   | Commit message                                                   | Hash      | Status      |
+| ------------- | ---------------------------------- | -------- | ---------------------------------------------------------------- | --------- | ----------- |
+| `beat-spaces` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(beat-state): Render beat spaces from the time signature.` | `234e7f5` | `COMMITTED` |
 
 ##### Commit: `beat-spaces`
 
@@ -216,7 +218,7 @@ build(beat-state): Style current, previous, and upcoming beats.
 
 ### Next
 
-Delegate iteration `beat-spaces`.
+Delegate iteration `style-beat-states`.
 
 ### Blockers
 
@@ -264,6 +266,7 @@ Delegate iteration `beat-spaces`.
 ### Follow Ups
 
 - **Connect Flash to Playback** binds these beat spaces to scheduled playback events.
+- (NITPICK, deferred) `BeatSpaces` tests query `document.body` for list items instead of scoping to the rendered list; correctness depends on per-case cleanup.
 
 ### Feedback
 
