@@ -2,7 +2,7 @@
 
 **ID:** `wire-playback-audible-proof`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -62,11 +62,11 @@ Implementation changes are limited to `$APP`: connect the existing Visualization
 **Operations:**
 
 - Install dependencies and run package checks according to `$METRO` guidance.
-- Manually verify audible playback in a browser with an audio-capable device after the approved sample files are copied into `$APP`.
+- Manually verify audible playback in a browser with an audio-capable device after the approved sample files are copied into `$APP`; confirm both published asset URLs load.
 
 **Dependencies:**
 
-- None. The requester approved reusing Stackfoo Studio's `wood.mp3` as the ordinary beat and `click.wav` as the measure-start sound. Copy these files into Metro One using its existing public-asset convention; do not modify the source POC. Exclude `clave.wav`, which has no discovered use in the inspected POC playback path. The files' provenance/licensing remains unknown; record that accurately and do not claim a license.
+- None. The requester approved reusing Stackfoo Studio's `wood.mp3` as the ordinary beat and `click.wav` as the measure-start sound. Copy only these files into Metro One's Vite-default public directory at `$APP/public/audio/metronome/wood.mp3` and `$APP/public/audio/metronome/click.wav`; load them from `/audio/metronome/wood.mp3` and `/audio/metronome/click.wav` respectively. No Metro-specific asset convention was found; this destination relies on Vite's default `publicDir`. Do not modify the source POC. Exclude `clave.wav`, which has no discovered use in the inspected POC playback path. The files' provenance/licensing remains unknown; record that accurately and do not claim a license.
 
 ## Execution Context
 
@@ -88,10 +88,21 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 - Plans — `$WORKSPACE/.agents/domains/plans/index.md`
 - Work — `$WORKSPACE/.agents/domains/work/index.md`
 
+## Resource Kinds in Scope
+
+- Application — `$DOMAINS/applications/index.md`
+
 ## Workflows
 
 - Planning Work — `$WORKSPACE/.agents/domains/work/workflows/planning-work/workflow.art`
+- Delegating Work — `$WORKSPACE/.agents/domains/work/workflows/delegating-work/workflow.art`
 - Executing Work — `$WORKSPACE/.agents/domains/work/workflows/executing-work/workflow.art`
+
+## Workflow Operations
+
+- Planning Work — Contextualizing Work Item, Drafting Work Item, Planning Work Item, Writing Commit Message, Validating Work Item.
+- Delegating Work — Validating Delegation, Delegating Instructions, Verifying Delegation Result, Integrating Delegation.
+- Executing Work — Preparing Execution, Setting Up, Executing Work Step, Verifying Step, Verifying Completion, Finalizing Execution, Reporting Execution.
 
 ## Knowledge
 
@@ -104,11 +115,15 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
+| Iteration / Instructions                                          | Status  |
+| ----------------------------------------------------------------- | ------- |
+| Iteration: Wire Playback for Audible Proof (inlined in iteration) | `READY` |
+
 ### Iteration: Wire Playback for Audible Proof
 
 **Id:** `wire-playback-audible-proof`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Turn the currently inert Start Metronome control into a small, testable end-to-end playback slice.
 
@@ -118,34 +133,51 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 **Changes:**
 
-- Inspect Metro One's existing public-asset convention before choosing destination paths. The Metro checkout contains no audio media files; the service-test strings are fixtures, not shipped assets.
-- Use the explicitly authorized Stackfoo Studio POC files: copy `$STACKFOO_STUDIO/src/samples/wood.mp3` into Metro One's `ordinary` slot and `$STACKFOO_STUDIO/src/samples/click.wav` into `measure-start`. Do not copy `clave.wav` (no use was found in the inspected POC playback path), and do not modify the source POC. Research found no provenance/license evidence; the requester's authorization is the project-use decision, not a basis for claiming the files have a particular license.
+- Metro One has no documented app-specific public-asset convention or existing `public/` directory; its Vite configuration does not override the default `publicDir`. Create `$APP/public/audio/metronome/` and copy only `$STACKFOO_STUDIO/src/samples/wood.mp3` to `$APP/public/audio/metronome/wood.mp3` and `$STACKFOO_STUDIO/src/samples/click.wav` to `$APP/public/audio/metronome/click.wav`. Vite publishes these at `/audio/metronome/wood.mp3` and `/audio/metronome/click.wav` respectively. The Metro checkout contains no audio media files; service-test strings are fixtures, not shipped assets.
+- Load `/audio/metronome/wood.mp3` into the ordinary slot and `/audio/metronome/click.wav` into the measure-start slot. Do not copy `clave.wav` (no use was found in the inspected POC playback path), and do not modify the source POC. Research found no provenance/license evidence; the requester's authorization is the project-use decision, not a basis for claiming the files have a particular license.
 - Wire screen startup through `metronomeService.start()` so Tone context startup remains initiated by the user gesture. The current `MetronomeService` does not depend on `TempoService`, and `TransportService` only starts/stops and schedules a fixed `'4n'` repeat. Add the narrowest service-level bridge: provide tempo to metronome orchestration and a transport operation that sets `Tone.Transport.bpm.value` from `tempoService.bpm()` after Tone is ready and before playback starts. Keep Tone.Transport access inside its service; do not imply the BPM is already connected.
 - Use the existing signature service and 4/4 defaults for the repeating beat cycle: the metronome's signature numerator drives the beat count, and a quarter-note repeat is the correct beat interval for the default denominator 4. Do not claim denominator-aware scheduling for other signatures; defer that broader behavior with settings decisions.
 - Load the copied `wood.mp3` and `click.wav` into the existing ordinary and measure-start sampler slots respectively. Confirm ordinary beats sound and beat one prefers the measure-start sound, with the sampler's documented ordinary-sample fallback when the measure-start slot is not ready.
-- Replace or repurpose the existing test-tone proof control as the metronome control; avoid leaving a competing oscillator proof control in the primary flow. This is the first audible-proof gate, but retain the `metronomeService` wiring as the durable playback path for the later Start/Stop controls; those controls should build on it, not duplicate service integration.
+- Wire the existing Start Metronome control to `metronomeService`. Remove the separate oscillator test-tone control from the primary Visualization flow; do not repurpose it as metronome playback.
 - Show a compact progress label such as `Beat {currentBeat} of {signatureService.num()}` plus playing/stopped state. Subscribe to the metronome's reactive accessors so the value advances on scheduled beats and returns to beat 1 after Stop. Do not implement Flash's full-screen beat layout, colour states, or typography.
 - Provide Stop behavior for this slice so the repeating schedule can be ended and reset; prevent duplicate starts while playback is active and surface a useful failure state if Tone startup rejects.
 - Add focused UI tests with existing Tone, Sampler, and Transport test doubles: verify Start invokes the service, scheduled callback updates visible beat, beat one and ordinary beats request the expected sample path, Stop resets to beat 1, and rejected startup does not leave the UI claiming playback is active.
-- Run the Metro One package test, type-check, lint, and build checks; separately record a manual browser listening check as required evidence because mocked tests cannot establish audible output. Treat human listening evidence as the gate before proceeding to the later Flash/beat-state/playback-connection and Start/Stop work; defer detailed sequencing and editable settings decisions until then.
+- Run the Metro One package test, type-check, lint, and build checks. Confirm the build output contains both files at `dist/audio/metronome/wood.mp3` and `dist/audio/metronome/click.wav`. Separately record a manual browser listening check that confirms both URLs load and the samples play, because mocked tests cannot establish audible output. This plan implements and verifies Start/Stop/reset and requires listening to that behavior; human acceptance is the gate before later detailed Flash/settings planning, not a blocker for this slice.
+
+**Instructions:**
+
+Execute the Changes listed above in `$APP` (inside `$METRO`); treat `$STUDIO` and `$STACKFOO_STUDIO` as read-only references and do not move this plan or edit the milestone/index.
+
+Before starting:
+
+- Follow the Metro repository/package setup instructions in `$METRO/_guide.md` and `$APP/_guide.md` (run `npm ci` from `$METRO` if dependencies are not installed).
+- Confirm the only sample files copied are the two requester-authorized files named above; keep provenance/license status unknown.
+
+After executing:
+
+- Run the Metro One package checks from `$APP`: `npm run lint`, `npm run type-check`, `npm run test -- --run`, and `npm run build` (or the package-equivalent commands). Confirm `dist/audio/metronome/wood.mp3` and `dist/audio/metronome/click.wav` exist after build.
+- Record a manual browser listening check (separate from mocked tests) confirming both published URLs load and audible ordinary/measure-start playback works for Start/Stop/reset.
+- Commit `wire-playback-audible-proof` locally only if checks pass, using the commit blueprint message and `MANUAL` policy; do not push.
 
 **Dependencies:**
 
 - Both POC analysis plans are `DONE`; apply their evidence and decisions before implementing the audible slice.
-- No prior implementation plan blocks service wiring: Phase 2 playback services and Phase 1 screen shell are already marked DONE in the milestone. Later Flash and Start/Stop plans should retain and build on this proof's metronome-service integration.
+- No prior implementation plan blocks service wiring: Phase 2 playback services and Phase 1 screen shell are already marked DONE in the milestone. Later detailed Flash/settings plans should retain and build on this proof's metronome-service integration; this iteration itself implements Start/Stop/reset.
 - **User-approved sample files** — `wood.mp3` and `click.wav` are available in the read-only Stackfoo Studio source and authorized for this project; copy them into the app using its existing asset convention. Their source/license provenance remains unknown and must not be overstated.
 
 #### Commits:
 
-| ID                            | Repository / Checkout / Branch               | Policy   | Hash  | Status        |
-| ----------------------------- | -------------------------------------------- | -------- | ----- | ------------- |
-| `wire-playback-audible-proof` | Stickfoo Metro / `$METRO` / (current branch) | `MANUAL` | (TBD) | `PLACEHOLDER` |
+| ID                            | Repository / Checkout / Branch               | Policy   | Commit message                                      | Hash  | Status     |
+| ----------------------------- | -------------------------------------------- | -------- | --------------------------------------------------- | ----- | ---------- |
+| `wire-playback-audible-proof` | Stickfoo Metro / `$METRO` / (current branch) | `MANUAL` | `build(playback): Wire the audible playback proof.` | (TBD) | `AUTHORED` |
+
+`MANUAL` means the worker may create this implementation commit locally after the planned checks pass; it does not authorize pushing. Pushing requires requester instruction. The commit message follows the workspace format and allowed `build` / feature-scope pairing.
 
 ### Work
 
 #### Next
 
-Refine the asset-copy destination against Metro One's public-asset convention, then validate the completed instructions for delegation.
+Delegate the READY iteration `wire-playback-audible-proof` through the owning workflow. The architect will serialize any move to `3-now` with the milestone/index update.
 
 #### Blockers
 
@@ -157,7 +189,7 @@ Refine the asset-copy destination against Metro One's public-asset convention, t
 
 - **Setting Up:** Follow the Metro repository and package setup instructions before running checks.
 - **Verifying Completion:** Run the Metro One package lint, type-check, unit tests, and build. A browser listening check is separately required to establish actual audible output.
-- **Writing Commit Message:** Follow `$WORKSPACE/_guide.md` commit-message conventions when the placeholder blueprint is authored during plan refinement.
+- **Writing Commit Message:** Use the commit blueprint above and follow `$WORKSPACE/knowledge/conventions/writing-commit-message.art`; local commit only, with no push absent requester instruction.
 
 ## Coordination
 
@@ -168,12 +200,12 @@ Refine the asset-copy destination against Metro One's public-asset convention, t
 - **Additional playback features** — no pause, seek, subdivisions, muting, patterns, loop editing, or elapsed/bar counters.
 - **Service rewrite** — reuse existing Tone, Tempo, Signature, Sampler, Transport, and Metronome services; limit service changes to necessary integration such as applying current BPM to transport timing.
 - **Reference-source changes or asset invention** — do not modify Studio Sandbox or Stackfoo Studio, and do not fabricate samples; copy only the two explicitly authorized files into `$APP`.
-- **Commit or push** — this document is a plan only; the `PLACEHOLDER` commit is not authorization to create a commit now.
+- **Commit or push during planning** — this document is a plan only. The implementation commit is permitted locally under the `MANUAL` policy after checks; pushing requires requester instruction.
 
 ### Evidence
 
 - **Visible progress** — pressing Start shows playback active and advances the displayed beat repeatedly; Stop ends playback and resets the display to beat 1.
-- **Audible repetition** — a manual browser check confirms repeated `wood.mp3` ordinary beats and the `click.wav` measure-start sound on beat one.
+- **Audible repetition and asset publication** — build output contains both assets at the specified `dist/audio/metronome/` paths; a manual browser check confirms both URLs load and repeated `wood.mp3` ordinary beats and the `click.wav` measure-start sound on beat one.
 - **Automated coverage** — focused tests verify UI/service integration and scheduled beat progression; tests clearly distinguish mocked assertions from real-device listening evidence.
 - **Package checks** — lint, type-check, tests, and build pass for `$APP`.
 
@@ -191,10 +223,10 @@ Refine the asset-copy destination against Metro One's public-asset convention, t
 - **Defaults and wiring** — keep the current `100 BPM` and `4/4` service defaults. Explicitly apply the BPM accessor's value to Tone.Transport through the transport service before starting; use the existing quarter-note schedule for denominator 4 and do not imply general denominator handling.
 - **Minimal progress** — show current beat out of the configured numerator and a simple playing/stopped indication, rather than implement full Flash.
 - **Beat-one sample** — prefer the measure-start sample on beat one and ordinary sample on remaining beats, reusing existing sampler fallback semantics.
-- **Asset decision** — use the requester's explicitly authorized Stackfoo Studio samples (`wood.mp3` ordinary, `click.wav` measure-start), copy them into `$APP`, and preserve the research's unknown provenance/license status without claiming a particular license.
+- **Asset decision** — use the requester's explicitly authorized Stackfoo Studio samples (`wood.mp3` ordinary, `click.wav` measure-start), copy them to the specified Vite-default `$APP/public/audio/metronome/` paths, and preserve the research's unknown provenance/license status without claiming a particular license.
 - **Scheduling** — keep the existing quarter-note repeating schedule for the default 4/4 configuration; broader denominator-sensitive timing remains a separate decision.
-- **Durable control wiring** — treat this proof as the first use of the lasting `metronomeService` playback path; later Start/Stop controls should reuse it rather than add parallel orchestration.
-- **Sequence gate** — capture human listening evidence before advancing to detailed Flash integration and settings decisions.
+- **Durable control wiring** — this proof wires the existing Start Metronome control to the lasting `metronomeService` path and implements Stop/reset; do not add parallel orchestration.
+- **Sequence gate** — capture human listening evidence for this Start/Stop slice before advancing to later detailed Flash/settings planning.
 
 ### Follow Ups
 
