@@ -106,10 +106,10 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                           | Status  |
-| ------------------------------------------------------------------ | ------- |
-| Iteration: Beat Spaces `./instructions/beat-spaces.md`             | `DONE`  |
-| Iteration: Style Beat States `./instructions/style-beat-states.md` | `READY` |
+| Iteration / Instructions                                           | Status |
+| ------------------------------------------------------------------ | ------ |
+| Iteration: Beat Spaces `./instructions/beat-spaces.md`             | `DONE` |
+| Iteration: Style Beat States `./instructions/style-beat-states.md` | `DONE` |
 
 ### Iteration: Beat Spaces
 
@@ -169,7 +169,7 @@ build(beat-state): Render beat spaces from the time signature.
 
 **Id:** `style-beat-states`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Apply the current, previous, and upcoming states to the beat spaces.
 
@@ -178,6 +178,8 @@ build(beat-state): Render beat spaces from the time signature.
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Instructions:** `./instructions/style-beat-states.md`
+
+**Report:** `./instructions/style-beat-states__report.md`
 
 **Changes:**
 
@@ -192,9 +194,9 @@ build(beat-state): Render beat spaces from the time signature.
 
 #### Commits:
 
-| ID                  | Repository / Checkout / Branch     | Policy   | Commit message                                                    | Hash  | Status     |
-| ------------------- | ---------------------------------- | -------- | ----------------------------------------------------------------- | ----- | ---------- |
-| `style-beat-states` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(beat-state): Style current, previous, and upcoming beats.` | (TBD) | `AUTHORED` |
+| ID                  | Repository / Checkout / Branch     | Policy   | Commit message                                                    | Hash      | Status      |
+| ------------------- | ---------------------------------- | -------- | ----------------------------------------------------------------- | --------- | ----------- |
+| `style-beat-states` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(beat-state): Style current, previous, and upcoming beats.` | `7561efc` | `COMMITTED` |
 
 ##### Commit: `style-beat-states`
 
@@ -218,7 +220,7 @@ build(beat-state): Style current, previous, and upcoming beats.
 
 ### Next
 
-Delegate iteration `style-beat-states`.
+Both iterations `DONE` and reviewed `PASS`; awaiting architect close-out, the `--beats` convention decision, human visual evidence, and the knowledge update.
 
 ### Blockers
 
@@ -267,6 +269,9 @@ Delegate iteration `style-beat-states`.
 
 - **Connect Flash to Playback** binds these beat spaces to scheduled playback events.
 - (NITPICK, deferred) `BeatSpaces` tests query `document.body` for list items instead of scoping to the rendered list; correctness depends on per-case cleanup.
+- (SHOULD, deferred; instruction-owned) The internal SCSS custom property is `--beats`; `@noodlestan/conventions-scss` requires the `--__` internal prefix (`--__beats`). Originates in `style-beat-states.md`, which prescribed the name; architect owns the instruction decision.
+- (NITPICK, deferred; design) The optional `currentBeat` default is inlined (`props.currentBeat ?? 1`) instead of the SolidJS `defaultProps`/`PickRequired` pattern; no app precedent exists and `PickRequired` is not an app dependency.
+- (NITPICK, deferred; design) The red beat number on the gray previous-beat background has near-zero contrast; the UX MVP specifies both colours.
 
 ### Feedback
 
