@@ -237,7 +237,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Wire Playback Services for Audible Proof `$PROJECT/_backlog/1-done/plan-wire-playback-audible-proof/plan.md`             | `DONE`  |
 | 3     | Plan: Render Flash Screen `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md`                                          | `DONE`  |
 | 3     | Plan: Render Beat State `$PROJECT/_backlog/1-done/plan-render-beat-state/plan.md`                                              | `DONE`  |
-| 3     | Plan: Connect Flash to Playback `$PROJECT/_backlog/3-now/plan-connect-flash-to-playback/plan.md`                               | `READY` |
+| 3     | Plan: Connect Flash to Playback `$PROJECT/_backlog/1-done/plan-connect-flash-to-playback/plan.md`                              | `DONE`  |
 | 3     | Plan: Implement Metronome Settings Overlay `$PROJECT/_backlog/4-next/plan-implement-metronome-settings-overlay/plan.md`        | `READY` |
 | 3     | Plan: Implement Start and Stop Controls `$PROJECT/_backlog/6-plan/plan-implement-start-and-stop-controls/plan.md`              | `DONE`  |
 | 3     | Plan: Implement Visualization About Button `$PROJECT/_backlog/6-plan/plan-implement-visualization-about-button/plan.md`        | `DONE`  |
@@ -622,7 +622,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Plan: Connect Flash to Playback
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Synchronise the Flash visualisation with metronome playback.
 
@@ -853,7 +853,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Delegate `bind-flash-to-metronome` from `now`; the settings `ui-review` iteration waits for a scheduled pair session.
+Delegate `tempo-input` from `next`; schedule the settings `ui-review` pair session.
 
 ---
 
