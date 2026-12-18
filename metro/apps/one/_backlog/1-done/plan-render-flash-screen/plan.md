@@ -2,7 +2,7 @@
 
 **ID:** `render-flash-screen`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -105,15 +105,15 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                               | Status    |
-| ---------------------------------------------------------------------- | --------- |
-| Iteration: Flash Screen Layout `./instructions/flash-screen-layout.md` | `WORKING` |
+| Iteration / Instructions                                               | Status |
+| ---------------------------------------------------------------------- | ------ |
+| Iteration: Flash Screen Layout `./instructions/flash-screen-layout.md` | `DONE` |
 
 ### Iteration: Flash Screen Layout
 
 **Id:** `flash-screen-layout`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Establish the full-screen Flash layout with reserved beat-space and controls regions.
 
@@ -139,9 +139,9 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 #### Commits:
 
-| ID                    | Repository / Checkout / Branch     | Policy   | Commit message                                       | Hash  | Status     |
-| --------------------- | ---------------------------------- | -------- | ---------------------------------------------------- | ----- | ---------- |
-| `flash-screen-layout` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(flash): Render the full-screen Flash layout.` | (TBD) | `AUTHORED` |
+| ID                    | Repository / Checkout / Branch     | Policy   | Commit message                                       | Hash      | Status |
+| --------------------- | ---------------------------------- | -------- | ---------------------------------------------------- | --------- | ------ |
+| `flash-screen-layout` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(flash): Render the full-screen Flash layout.` | `f89123f` | `DONE` |
 
 ##### Commit: `flash-screen-layout`
 
@@ -167,7 +167,7 @@ build(flash): Render the full-screen Flash layout.
 
 ### Next
 
-Delegate iteration `flash-screen-layout`.
+Capture human visual evidence for the full-screen Flash layout; then continue with `render-beat-state`.
 
 ### Blockers
 
@@ -217,6 +217,7 @@ Delegate iteration `flash-screen-layout`.
 ### Follow Ups
 
 - **Render Beat State** and **Connect Flash to Playback** fill the reserved regions.
+- (NITPICK, deferred) Visualization "no mode selector" test only checks for `select`/`[data-visualization-mode]`; tighten if a non-select selector is ever introduced.
 
 ### Feedback
 
