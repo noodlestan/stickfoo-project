@@ -238,7 +238,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Render Flash Screen `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md`                                          | `DONE`     |
 | 3     | Plan: Render Beat State `$PROJECT/_backlog/3-now/plan-render-beat-state/plan.md`                                               | `READY`    |
 | 3     | Plan: Connect Flash to Playback `$PROJECT/_backlog/4-next/plan-connect-flash-to-playback/plan.md`                              | `PLANNING` |
-| 3     | Plan: Implement Metronome Settings Overlay `$PROJECT/_backlog/5-refine/plan-implement-metronome-settings-overlay/plan.md`      | `READY`    |
+| 3     | Plan: Implement Metronome Settings Overlay `$PROJECT/_backlog/4-next/plan-implement-metronome-settings-overlay/plan.md`        | `READY`    |
 | 3     | Plan: Implement Start and Stop Controls `$PROJECT/_backlog/6-plan/plan-implement-start-and-stop-controls/plan.md`              | `DONE`     |
 | 3     | Plan: Implement Visualization About Button `$PROJECT/_backlog/6-plan/plan-implement-visualization-about-button/plan.md`        | `DONE`     |
 | 3     | Plan: Consolidate Flash Tests `$PROJECT/_backlog/6-plan/plan-consolidate-flash-tests/plan.md`                                  | `DRAFT`    |
@@ -853,7 +853,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Delegate `beat-spaces` from `now`; then `connect-flash-to-playback` follows once delivered.
+Delegate `beat-spaces` from `now`; then `connect-flash-to-playback` follows once delivered. `implement-metronome-settings-overlay` is READY in `next`; its `ui-review` iteration needs a scheduled pair session.
 
 ---
 
