@@ -2,7 +2,7 @@
 
 **ID:** `connect-flash-to-playback`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -69,7 +69,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 ## Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: Render Beat State (READY) — `$PROJECT/_backlog/3-now/plan-render-beat-state/plan.md`
+- Plan: Render Beat State (DONE) — `$PROJECT/_backlog/1-done/plan-render-beat-state/plan.md`
 - Plan: Wire Playback Services for Audible Proof (DONE) — `$PROJECT/_backlog/1-done/plan-wire-playback-audible-proof/plan.md`
 
 ## Required Skills
@@ -106,15 +106,15 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                       | Status     |
-| -------------------------------------------------------------- | ---------- |
-| Iteration: Bind Flash to Metronome Beat (inlined in iteration) | `PLANNING` |
+| Iteration / Instructions                                       | Status  |
+| -------------------------------------------------------------- | ------- |
+| Iteration: Bind Flash to Metronome Beat (inlined in iteration) | `READY` |
 
 ### Iteration: Bind Flash to Metronome Beat
 
 **Id:** `bind-flash-to-metronome`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Drive the Flash beat spaces from the metronome's reactive beat.
 
@@ -153,7 +153,7 @@ After executing:
 
 **Dependencies:**
 
-- Plan: Render Beat State `$PROJECT/_backlog/3-now/plan-render-beat-state/plan.md` — `READY`, not yet `DONE`; the beat spaces and state mapping must exist before this iteration can be executed. Status remains `PLANNING` until then; the instructions are already written.
+- Plan: Render Beat State `$PROJECT/_backlog/1-done/plan-render-beat-state/plan.md` (DONE) — beat spaces and state mapping delivered.
 
 #### Commits:
 
@@ -183,11 +183,11 @@ build(flash): Bind beat spaces to metronome playback.
 
 ### Next
 
-Wait for `render-beat-state` to be `DONE`, then delegate `bind-flash-to-metronome`.
+Delegate `bind-flash-to-metronome`.
 
 ### Blockers
 
-- **Beat spaces and states** blocked because `render-beat-state` is not yet `DONE`.
+- None.
 
 ---
 
