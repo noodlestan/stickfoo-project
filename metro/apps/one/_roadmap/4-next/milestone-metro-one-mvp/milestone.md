@@ -238,7 +238,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Render Flash Screen `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md`                                          | `DONE`  |
 | 3     | Plan: Render Beat State `$PROJECT/_backlog/1-done/plan-render-beat-state/plan.md`                                              | `DONE`  |
 | 3     | Plan: Connect Flash to Playback `$PROJECT/_backlog/1-done/plan-connect-flash-to-playback/plan.md`                              | `DONE`  |
-| 3     | Plan: Implement Metronome Settings Overlay `$PROJECT/_backlog/4-next/plan-implement-metronome-settings-overlay/plan.md`        | `READY` |
+| 3     | Plan: Implement Metronome Settings Overlay `$PROJECT/_backlog/3-now/plan-implement-metronome-settings-overlay/plan.md`         | `READY` |
 | 3     | Plan: Implement Start and Stop Controls `$PROJECT/_backlog/6-plan/plan-implement-start-and-stop-controls/plan.md`              | `DONE`  |
 | 3     | Plan: Implement Visualization About Button `$PROJECT/_backlog/6-plan/plan-implement-visualization-about-button/plan.md`        | `DONE`  |
 | 3     | Plan: Consolidate Flash Tests `$PROJECT/_backlog/6-plan/plan-consolidate-flash-tests/plan.md`                                  | `DRAFT` |
