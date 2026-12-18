@@ -2,7 +2,7 @@
 
 **ID:** `implement-metronome-settings-overlay`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -115,15 +115,15 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 | Iteration / Instructions                                         | Status  |
 | ---------------------------------------------------------------- | ------- |
-| Iteration: Tempo Input `./instructions/tempo-input.md`           | `READY` |
-| Iteration: Signature Inputs `./instructions/signature-inputs.md` | `READY` |
+| Iteration: Tempo Input `./instructions/tempo-input.md`           | `DONE`  |
+| Iteration: Signature Inputs `./instructions/signature-inputs.md` | `DONE`  |
 | Iteration: UI Review (inlined instructions)                      | `READY` |
 
 ### Iteration: Tempo Input
 
 **Id:** `tempo-input`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make BPM editable from the Settings overlay.
 
@@ -148,9 +148,9 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 #### Commits:
 
-| ID            | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `tempo-input` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID            | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `tempo-input` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `1114392` | `COMMITTED` |
 
 ##### Commit: `tempo-input`
 
@@ -174,7 +174,7 @@ build(settings): Add the tempo input to the Settings overlay.
 
 **Id:** `signature-inputs`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the time signature editable from the Settings overlay.
 
@@ -197,9 +197,9 @@ build(settings): Add the tempo input to the Settings overlay.
 
 #### Commits:
 
-| ID                 | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------------ | ---------------------------------- | -------- | ----- | ---------- |
-| `signature-inputs` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                 | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------ | ---------------------------------- | -------- | --------- | ----------- |
+| `signature-inputs` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `1c7a54d` | `COMMITTED` |
 
 ##### Commit: `signature-inputs`
 
@@ -305,7 +305,7 @@ build(settings): Polish the Settings overlay inputs.
 
 ### Next
 
-Delegate iteration `tempo-input`.
+Run iteration `ui-review` in pair programming with the user (human gate); the plan stays in `now` until then.
 
 ### Blockers
 
@@ -365,7 +365,12 @@ Delegate iteration `tempo-input`.
 - **Consolidate Flash Tests** covers settings input and application behaviour.
 - **Update Flash Knowledge** records the integrated screen and interaction model.
 - Revisit any presentation findings the user defers during the UI review.
+- **Settings input clamping UX** (nitpick, deferred to `ui-review`): per-keystroke clamping fights multi-digit entry (from an empty field, typing `150` can land on `260`), and unsupported typed values stay visible until the next reactive update; consider applying the value on blur/commit or keeping raw input state while editing.
+- **Signature UI bounds** (nitpick): `min=1`/`max=12` literals in `SettingsForm` duplicate `SUPPORTED_SIG_NUMS`; derive the bounds from the exported list to avoid drift.
+- **Settings form test precision** (nitpick): the unsupported-numerator case starts from the default, so it cannot distinguish "ignored" from "reset to default"; change the service value before typing an invalid value.
+- **Settings form test typing** (nitpick): `findControl<T>` uses an unchecked cast; a wrong generic silently yields the wrong type.
+- **Settings form live update test** (nitpick): no test covers service→control updates after render; the current-signature test only sets values before rendering.
 
 ### Feedback
 
-- None.
+- Worker delegation report listed changed files as bullets instead of the table anchored on `## Goals` required by the instructions-report template.
