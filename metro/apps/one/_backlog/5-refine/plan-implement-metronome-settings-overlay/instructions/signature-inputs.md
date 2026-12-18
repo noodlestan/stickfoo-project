@@ -12,6 +12,8 @@ These are your instructions.
 
 RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounter a commit with `policy` set to `MANUAL` execute the instruction in the "## How to Report Back to the Delegator" section below and STOP processing any other instructions.
 
+DEPENDENCY GATE: iteration `tempo-input` must be `DONE` before you start; if it is not, REPORT A BLOCKER and stop.
+
 ## How to Report Back to the Delegator
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?

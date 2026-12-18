@@ -32,7 +32,7 @@
 
 ## Summary
 
-Make the existing Settings overlay editable by adding BPM and time-signature controls that update the reactive Tempo and Signature services. The overlay shell and the playback services already exist; this plan adds the MVP inputs, validates the allowed ranges, and applies changes through the existing service accessors without introducing a parallel state path.
+Make the existing Settings overlay editable by adding BPM and time-signature controls that update the reactive Tempo and Signature services. The overlay shell and the playback services already exist; this plan adds the MVP inputs, validates the allowed ranges, and applies changes through the existing service accessors without introducing a parallel state path. A final pairing iteration reviews the presented controls with the user and records the presentation decisions.
 
 ## Scope
 
@@ -117,6 +117,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 | ---------------------------------------------------------------- | ------- |
 | Iteration: Tempo Input `./instructions/tempo-input.md`           | `READY` |
 | Iteration: Signature Inputs `./instructions/signature-inputs.md` | `READY` |
+| Iteration: UI Review (inlined instructions)                      | `READY` |
 
 ### Iteration: Tempo Input
 
@@ -147,9 +148,9 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 #### Commits:
 
-| ID            | Repository / Checkout / Branch     | Policy   | Commit message                                                  | Hash  | Status     |
-| ------------- | ---------------------------------- | -------- | --------------------------------------------------------------- | ----- | ---------- |
-| `tempo-input` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(settings): Add the tempo input to the Settings overlay.` | (TBD) | `AUTHORED` |
+| ID            | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
+| ------------- | ---------------------------------- | -------- | ----- | ---------- |
+| `tempo-input` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
 
 ##### Commit: `tempo-input`
 
@@ -192,13 +193,13 @@ build(settings): Add the tempo input to the Settings overlay.
 
 **Dependencies:**
 
-- None.
+- Iteration: Tempo Input `tempo-input` (extends the same `SettingsForm` and test files).
 
 #### Commits:
 
-| ID                 | Repository / Checkout / Branch     | Policy   | Commit message                                                        | Hash  | Status     |
-| ------------------ | ---------------------------------- | -------- | --------------------------------------------------------------------- | ----- | ---------- |
-| `signature-inputs` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(settings): Add time-signature inputs to the Settings overlay.` | (TBD) | `AUTHORED` |
+| ID                 | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
+| ------------------ | ---------------------------------- | -------- | ----- | ---------- |
+| `signature-inputs` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
 
 ##### Commit: `signature-inputs`
 
@@ -217,6 +218,88 @@ build(settings): Add time-signature inputs to the Settings overlay.
 - Valid changes update the Signature service; unsupported values are ignored.
 - The Tempo input delivered by `tempo-input` remains green.
 - The worker creates exactly this one commit in `$METRO`, does not push, and reports the hash and evidence.
+
+### Iteration: UI Review
+
+**Id:** `ui-review`
+
+**Status:** `READY`
+
+**Purpose:** Review the Settings overlay inputs with the user in a pair-programming session and capture the presentation decisions before the plan closes.
+
+**Description:** Runs the app, reviews the BPM and time-signature controls one at a time, applies only the presentation adjustments agreed with the user, records the decisions in this plan, and commits any agreed changes locally.
+
+**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+
+**Changes:**
+
+- Run the Metro One app and open the Settings overlay with the user.
+- Review the Tempo (BPM), Beats per measure, and Beat unit controls, switching between `agent-pair-navigator` and `agent-pair-driver` according to who drives.
+- Apply only the presentation adjustments agreed with the user.
+- Capture the accepted changes, rejected ideas, and follow ups in this plan.
+- Commit any agreed changes as `ui-review`; do not push.
+
+**Instructions:**
+
+This iteration is executed in pair programming with the user. Do not delegate it to a worker.
+
+Before starting:
+
+- Read `$WORKSPACE/.agents/skills/pair-programmer/SKILL.md` and the skill for the role in play: `agent-pair-navigator` when the user drives the edits, `agent-pair-driver` when you drive.
+- Read `$PROJECT/knowledge/design/ux-mvp.md` and `$PROJECT/knowledge/design/components.md` for the expected settings UX and the component inventory.
+- Ask the user which role they want; default to navigator while they edit.
+- Confirm iterations `tempo-input` and `signature-inputs` are `DONE`; if either is not, stop and report a blocker.
+- From `$METRO`, start the app with `npm run dev --workspace @stickfoo/metro-one` (or `npm run dev` from `$APP`) and open the printed URL; reuse an already running dev server when one exists.
+
+Review loop:
+
+1. Open Settings from the Visualization screen.
+2. Review one control at a time, in this order: Tempo (BPM), Beats per measure, Beat unit.
+3. For each control, check the label text, control type, current value, min/max/step, keyboard interaction, empty and invalid input behaviour, layout at the default and a narrow viewport, and that an applied value is reflected by the owning service and by playback.
+4. State the finding and the proposed adjustment, then STOP and request the user's decision. Never apply a change or move to the next control before the user replies.
+5. Apply only the agreed adjustments, in small batches. Before editing, state the next step and the files you intend to touch.
+6. After each batch, run `npm run test` and `npm run type-check` from `$APP`, report the result, and stop for feedback again.
+
+Capture decisions:
+
+- Keep a running list of accepted changes, rejected ideas, and follow ups.
+- At the end of the session, integrate the durable items into this plan: append agreed decisions to `### Decisions` under `## Coordination`, append deferred items to `### Follow Ups` under `## Coordination`, and synchronize the `## Items:` table and this iteration's status. Do not commit the planning repository.
+- When the user accepts the current UI as is, record that no-change decision explicitly.
+
+Finishing:
+
+- Run `npm run ci` from `$APP` when any file changed.
+- If changes were agreed, present the diff and the commit message `build(settings): Polish the Settings overlay inputs.` and wait for the user's approval before executing commit `ui-review`. Do not push.
+- If nothing changed, do not commit; record the no-change decision and mark the commit blueprint `BLOCKED` with that reason.
+
+**Dependencies:**
+
+- Iteration: Tempo Input `tempo-input` (the BPM control must exist before review).
+- Iteration: Signature Inputs `signature-inputs` (the time-signature controls must exist before review).
+- User availability: the review is a pair-programming session and cannot run without the user.
+
+#### Commits:
+
+| ID          | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
+| ----------- | ---------------------------------- | -------- | ----- | ---------- |
+| `ui-review` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+
+##### Commit: `ui-review`
+
+**Repository:** Stickfoo Metro — `$METRO`
+
+**Message:**
+
+```text
+build(settings): Polish the Settings overlay inputs.
+```
+
+**Green-state commit blueprint:**
+
+- `$APP` lint, type-check, unit tests, and build pass after the agreed adjustments.
+- The user approved the reviewed presentation of the Tempo, Beats per measure, and Beat unit controls.
+- Service behaviour is unchanged unless the user explicitly agrees to a behaviour change; presentation changes stay within the Settings overlay.
+- The pairing agent creates at most this one commit in `$METRO` after the user approves the diff and message, does not push, and reports the hash and evidence.
 
 ## Work
 
@@ -251,6 +334,7 @@ Delegate iteration `tempo-input`.
 - BPM accepts the MVP range and invalid values are rejected or constrained according to service rules.
 - Time-signature top number accepts integers `1–12`; bottom number accepts `2`, `4`, `8`, or `16`.
 - Applied changes update the reactive Tempo and Signature services used by playback.
+- The user reviewed the Settings overlay in a pairing session and accepted or adjusted each control; the decisions are recorded in this plan.
 - Package lint, type-check, tests, and build pass for `$APP`.
 
 ### Findings
@@ -261,22 +345,26 @@ Delegate iteration `tempo-input`.
 - The audible proof applies `tempoService.bpm()` to Tone.Transport before playback starts and uses `signatureService.num()` for beat wrapping; denominator-sensitive scheduling is not established beyond the default quarter-note schedule.
 - The Standard UI input set includes `NumberInput`, `Select`, and the `Field` wrapper, so the MVP controls need no new dependency.
 - The Flash screen plan also edits `VisualizationScreen.tsx`; execute the plans sequentially to avoid overlapping edits.
+- `signature-inputs` extends the same `SettingsForm` and test files as `tempo-input`; execute the two iterations sequentially.
 
 ### Decisions
 
 - **Single source of truth** — use the existing Tempo and Signature service accessors/setters; do not add a parallel settings state.
 - **MVP validation** — enforce the UX MVP ranges at the input boundary and rely on service validation for defensive consistency.
 - **Live application** — apply valid input changes immediately to the reactive services; no separate Apply step.
+- **Sequential inputs** — execute `signature-inputs` after `tempo-input` because both edit `SettingsForm` and its tests.
+- **UI review gate** — review the Settings overlay presentation with the user in a pair-programming session before the plan closes; user availability gates the session, and no presentation decisions are assumed in advance.
 - **Minimal scope** — limit this plan to editable metronome settings; defer any broader transport-timing or persistence work.
 
 ### Knowledge to Update
 
-- Update `$PROJECT/knowledge/design/components.md` with the settings input components and their service connections once implemented.
+- `$PROJECT/knowledge/design/components.md` gains the settings input components and their service connections; the **Update Flash Knowledge** follow-up owns the final write once the UI review is integrated.
 
 ### Follow Ups
 
 - **Consolidate Flash Tests** covers settings input and application behaviour.
 - **Update Flash Knowledge** records the integrated screen and interaction model.
+- Revisit any presentation findings the user defers during the UI review.
 
 ### Feedback
 
