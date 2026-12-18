@@ -69,7 +69,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 ## Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: Render Beat State (PLANNING) — `$PROJECT/_backlog/4-next/plan-render-beat-state/plan.md`
+- Plan: Render Beat State (READY) — `$PROJECT/_backlog/3-now/plan-render-beat-state/plan.md`
 - Plan: Wire Playback Services for Audible Proof (DONE) — `$PROJECT/_backlog/1-done/plan-wire-playback-audible-proof/plan.md`
 
 ## Required Skills
@@ -153,7 +153,7 @@ After executing:
 
 **Dependencies:**
 
-- Plan: Render Beat State `$PROJECT/_backlog/4-next/plan-render-beat-state/plan.md` — not yet `DONE`; the beat spaces and state mapping must exist before this iteration can be executed. Status remains `PLANNING` until then; the instructions are already written.
+- Plan: Render Beat State `$PROJECT/_backlog/3-now/plan-render-beat-state/plan.md` — `READY`, not yet `DONE`; the beat spaces and state mapping must exist before this iteration can be executed. Status remains `PLANNING` until then; the instructions are already written.
 
 #### Commits:
 
@@ -201,7 +201,7 @@ Wait for `render-beat-state` to be `DONE`, then delegate `bind-flash-to-metronom
 
 ### Not In Scope
 
-- **Start/Stop controls** — already delivered by the audible proof; do not rebuild them. The milestone outline **Implement Start and Stop Controls** is partially superseded and should be revised before planning.
+- **Start/Stop controls** — already delivered by the audible proof; do not rebuild them.
 - **Beat-space layout and styling** — owned by **Render Beat State**.
 - **Settings overlay**, **About navigation**, and **mode switching** — separate plans or excluded.
 
@@ -229,7 +229,7 @@ Wait for `render-beat-state` to be `DONE`, then delegate `bind-flash-to-metronom
 
 ### Follow Ups
 
-- Revise the superseded **Implement Start and Stop Controls** milestone outline.
+- None.
 
 ### Feedback
 
