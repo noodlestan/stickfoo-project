@@ -2,7 +2,7 @@
 
 **ID:** `connect-flash-to-playback`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -106,15 +106,15 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                       | Status  |
-| -------------------------------------------------------------- | ------- |
-| Iteration: Bind Flash to Metronome Beat (inlined in iteration) | `READY` |
+| Iteration / Instructions                                       | Status |
+| -------------------------------------------------------------- | ------ |
+| Iteration: Bind Flash to Metronome Beat (inlined in iteration) | `DONE` |
 
 ### Iteration: Bind Flash to Metronome Beat
 
 **Id:** `bind-flash-to-metronome`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Drive the Flash beat spaces from the metronome's reactive beat.
 
@@ -157,9 +157,9 @@ After executing:
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch     | Policy   | Commit message                                          | Hash  | Status     |
-| ------------------------- | ---------------------------------- | -------- | ------------------------------------------------------- | ----- | ---------- |
-| `bind-flash-to-metronome` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(flash): Bind beat spaces to metronome playback.` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch     | Policy   | Commit message                                          | Hash      | Status      |
+| ------------------------- | ---------------------------------- | -------- | ------------------------------------------------------- | --------- | ----------- |
+| `bind-flash-to-metronome` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(flash): Bind beat spaces to metronome playback.` | `10d6471` | `COMMITTED` |
 
 ##### Commit: `bind-flash-to-metronome`
 
@@ -183,7 +183,7 @@ build(flash): Bind beat spaces to metronome playback.
 
 ### Next
 
-Delegate `bind-flash-to-metronome`.
+None.
 
 ### Blockers
 
@@ -211,6 +211,7 @@ Delegate `bind-flash-to-metronome`.
 - Flash resets to beat 1 on Stop.
 - Visual state is preserved while playback is stopped.
 - Package lint, type-check, tests, and build pass for `$APP`.
+- Verified in `$APP`: `npm run ci` passes (lint, type-check, unit tests, build). Browser/visual and audible checks remain human gates.
 
 ### Findings
 
@@ -229,8 +230,9 @@ Delegate `bind-flash-to-metronome`.
 
 ### Follow Ups
 
-- None.
+- Update `$PROJECT/knowledge/design/components.md` with the Flash-to-playback binding (deferred from the `bind-flash-to-metronome` review).
+- Split the beat-integration test in `$APP/src/app/screens/VisualizationScreen.test.tsx` into per-behaviour tests for advancement, Stop reset, and restart (deferred from the `bind-flash-to-metronome` review).
 
 ### Feedback
 
-- None.
+- Knowledge-to-update items were not owned by any iteration; assign an owner when planning so the knowledge update ships with the work.
