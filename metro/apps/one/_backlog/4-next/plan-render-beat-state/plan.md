@@ -69,7 +69,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 ## Upstream Work
 
 - Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
-- Plan: Render Flash Screen (READY) — `$PROJECT/_backlog/5-refine/plan-render-flash-screen/plan.md`
+- Plan: Render Flash Screen (READY) — `$PROJECT/_backlog/3-now/plan-render-flash-screen/plan.md`
 - Plan: Implement Metronome Service (DONE) — `$PROJECT/_backlog/1-done/plan-implement-metronome-service/plan.md`
 
 ## Required Skills
@@ -135,7 +135,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 **Dependencies:**
 
-- Plan: Render Flash Screen `$PROJECT/_backlog/5-refine/plan-render-flash-screen/plan.md` — not yet `DONE`; the beat-space region must exist before this iteration can be executed. Status remains `PLANNING` until then; the instructions are already written.
+- Plan: Render Flash Screen `$PROJECT/_backlog/3-now/plan-render-flash-screen/plan.md` — not yet `DONE`; the beat-space region must exist before this iteration can be executed. Status remains `PLANNING` until then; the instructions are already written.
 
 #### Commits:
 
@@ -186,7 +186,7 @@ build(beat-state): Render beat spaces from the time signature.
 
 **Dependencies:**
 
-- Plan: Render Flash Screen `$PROJECT/_backlog/5-refine/plan-render-flash-screen/plan.md` — not yet `DONE`; the beat-space region must exist before this iteration can be executed. Status remains `PLANNING` until then; the instructions are already written.
+- Plan: Render Flash Screen `$PROJECT/_backlog/3-now/plan-render-flash-screen/plan.md` — not yet `DONE`; the beat-space region must exist before this iteration can be executed. Status remains `PLANNING` until then; the instructions are already written.
 
 #### Commits:
 

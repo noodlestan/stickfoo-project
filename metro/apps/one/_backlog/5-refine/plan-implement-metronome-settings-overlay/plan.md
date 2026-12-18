@@ -2,7 +2,7 @@
 
 **ID:** `implement-metronome-settings-overlay`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -113,13 +113,116 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-No iterations drafted yet.
+| Iteration / Instructions                                         | Status  |
+| ---------------------------------------------------------------- | ------- |
+| Iteration: Tempo Input `./instructions/tempo-input.md`           | `READY` |
+| Iteration: Signature Inputs `./instructions/signature-inputs.md` | `READY` |
+
+### Iteration: Tempo Input
+
+**Id:** `tempo-input`
+
+**Status:** `READY`
+
+**Purpose:** Make BPM editable from the Settings overlay.
+
+**Description:** Add a labelled BPM number input backed by the reactive Tempo service and render it inside the existing Settings dialog.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/tempo-input.md`
+
+**Changes:**
+
+- Add `$APP/src/app/settings/SettingsForm.tsx` with a `Field` labelled `Tempo (BPM)` wrapping a `NumberInput` bound to `tempoService.bpm()`, with `min={MIN_BPM}`, `max={MAX_BPM}`, and `step={1}`; on change, parse the value, ignore empty or non-finite input, and apply it with `tempoService.setBpm`.
+- Export `SettingsForm` from `$APP/src/app/settings/index.ts`.
+- Render `SettingsForm` inside `SettingsDialog`, replacing the placeholder paragraph and keeping the Close action.
+- Add `$APP/src/app/settings/SettingsForm.test.tsx` covering the rendered value, applying a valid BPM, and clamping below/above the MVP range.
+- Update the Settings assertions in `$APP/src/app.test.tsx` to expect the Tempo field instead of the placeholder text.
+- Do not add time-signature inputs; Signature Inputs owns them.
+
+**Dependencies:**
+
+- None.
+
+#### Commits:
+
+| ID            | Repository / Checkout / Branch     | Policy   | Commit message                                                  | Hash  | Status     |
+| ------------- | ---------------------------------- | -------- | --------------------------------------------------------------- | ----- | ---------- |
+| `tempo-input` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(settings): Add the tempo input to the Settings overlay.` | (TBD) | `AUTHORED` |
+
+##### Commit: `tempo-input`
+
+**Repository:** Stickfoo Metro — `$METRO`
+
+**Message:**
+
+```text
+build(settings): Add the tempo input to the Settings overlay.
+```
+
+**Green-state commit blueprint:**
+
+- `$APP` lint, type-check, unit tests, and build pass.
+- The Settings dialog renders a labelled Tempo (BPM) input reflecting `tempoService.bpm()`.
+- Entering a valid BPM updates the Tempo service; out-of-range values are clamped by the service.
+- No time-signature input is introduced.
+- The worker creates exactly this one commit in `$METRO`, does not push, and reports the hash and evidence.
+
+### Iteration: Signature Inputs
+
+**Id:** `signature-inputs`
+
+**Status:** `READY`
+
+**Purpose:** Make the time signature editable from the Settings overlay.
+
+**Description:** Add a beats-per-measure number input and a beat-unit select backed by the reactive Signature service.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/signature-inputs.md`
+
+**Changes:**
+
+- Extend `SettingsForm` with a `Field` labelled `Beats per measure` wrapping a `NumberInput` (min 1, max 12, step 1) and a `Field` labelled `Beat unit` wrapping a `Select` with options 2, 4, 8, and 16.
+- Apply valid values with `signatureService.setNum` and `signatureService.setDiv`, validating against the exported `SUPPORTED_SIG_NUMS` and `SUPPORTED_SIG_DIVS`; ignore invalid input.
+- Extend `$APP/src/app/settings/SettingsForm.test.tsx` covering valid and invalid numerator input, denominator selection, and resetting the service defaults between tests.
+- Extend the Settings assertions in `$APP/src/app.test.tsx` to expect all three fields.
+
+**Dependencies:**
+
+- None.
+
+#### Commits:
+
+| ID                 | Repository / Checkout / Branch     | Policy   | Commit message                                                        | Hash  | Status     |
+| ------------------ | ---------------------------------- | -------- | --------------------------------------------------------------------- | ----- | ---------- |
+| `signature-inputs` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `build(settings): Add time-signature inputs to the Settings overlay.` | (TBD) | `AUTHORED` |
+
+##### Commit: `signature-inputs`
+
+**Repository:** Stickfoo Metro — `$METRO`
+
+**Message:**
+
+```text
+build(settings): Add time-signature inputs to the Settings overlay.
+```
+
+**Green-state commit blueprint:**
+
+- `$APP` lint, type-check, unit tests, and build pass.
+- The Settings dialog renders Beats per measure and Beat unit controls reflecting `signatureService.num()` and `signatureService.div()`.
+- Valid changes update the Signature service; unsupported values are ignored.
+- The Tempo input delivered by `tempo-input` remains green.
+- The worker creates exactly this one commit in `$METRO`, does not push, and reports the hash and evidence.
 
 ## Work
 
 ### Next
 
-Draft iterations for the BPM and time-signature inputs, then validate the plan for delegation.
+Delegate iteration `tempo-input`.
 
 ### Blockers
 
@@ -139,7 +242,7 @@ Draft iterations for the BPM and time-signature inputs, then validate the plan f
 
 - **Settings overlay shell** — the modal, trigger, and close behaviour are delivered by **Add Settings Overlay Shell**.
 - **Playback engine or sample changes** — reuse the existing Tempo, Signature, Transport, Sampler, Tone, and Metronome services.
-- **Flash visualisation and Start/Stop control rebuild** — owned by the Flash plans and the delivered audible proof.
+- **Flash visualisation and Start/Stop control rebuild** — owned by the Flash plans and the delivered audible proof; the Start/Stop and About-button outlines are superseded.
 - **Persisted settings** — no storage beyond the current reactive service state.
 
 ### Evidence
@@ -156,11 +259,14 @@ Draft iterations for the BPM and time-signature inputs, then validate the plan f
 - `TempoService` defaults to 100 BPM and clamps updates to 30–260 BPM rounded to two decimal places.
 - `SignatureService` defaults to 4/4, supports numerators 1–12 and denominators 2, 4, 8, or 16, and rejects unsupported updates.
 - The audible proof applies `tempoService.bpm()` to Tone.Transport before playback starts and uses `signatureService.num()` for beat wrapping; denominator-sensitive scheduling is not established beyond the default quarter-note schedule.
+- The Standard UI input set includes `NumberInput`, `Select`, and the `Field` wrapper, so the MVP controls need no new dependency.
+- The Flash screen plan also edits `VisualizationScreen.tsx`; execute the plans sequentially to avoid overlapping edits.
 
 ### Decisions
 
 - **Single source of truth** — use the existing Tempo and Signature service accessors/setters; do not add a parallel settings state.
 - **MVP validation** — enforce the UX MVP ranges at the input boundary and rely on service validation for defensive consistency.
+- **Live application** — apply valid input changes immediately to the reactive services; no separate Apply step.
 - **Minimal scope** — limit this plan to editable metronome settings; defer any broader transport-timing or persistence work.
 
 ### Knowledge to Update
