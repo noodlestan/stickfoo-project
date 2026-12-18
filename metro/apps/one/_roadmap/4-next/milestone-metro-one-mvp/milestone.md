@@ -661,11 +661,11 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Plan: Implement Start and Stop Controls
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Purpose:** Expose playback control in the Visualization screen.
 
-**Description:** Add Start and Stop controls and connect them to the metronome service.
+**Description:** Add Start and Stop controls and connect them to the metronome service. Superseded: delivered by `wire-playback-audible-proof`.
 
 **Changes:**
 
@@ -679,11 +679,11 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Plan: Implement Visualization About Button
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Purpose:** Complete the Visualization screen navigation surface.
 
-**Description:** Add the About button to the default Visualization screen and connect it to the About screen.
+**Description:** Add the About button to the default Visualization screen and connect it to the About screen. Superseded: delivered in Phase 1.
 
 **Changes:**
 
