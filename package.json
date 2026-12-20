@@ -1,7 +1,7 @@
 {
   "name": "noodlestan/stickfoo-project",
   "version": "0.0.1",
-  "description": "Planning repository for Stickfoo music applications and implementation packages.",
+  "description": "Planning repository for the Stickfoo project roadmap and the planning artefacts for its implementation repositories.",
   "keywords": [
     "stickfoo",
     "music",
@@ -31,6 +31,9 @@
     }
   },
   "packageManager": "npm@11.12.1",
+  "workspaces": [
+    "metro/apps/*"
+  ],
   "type": "module",
   "sideEffects": false,
   "prettier": "@noodlestan/prettier-config",

@@ -1,0 +1,31 @@
+# Module
+
+## Project: Metro One
+
+**Purpose:** Plan and coordinate the Metro One application.
+
+**Description:** Planning artefacts for the Metro One metronome application, implemented as @stickfoo/metro-one in stickfoo-metro at apps/one.
+
+**Owner:** Project: Stickfoo Project
+
+**Repository:** Repository: Stickfoo Project
+
+**Planning:** Repository: Stickfoo Project
+
+**Code:** https://github.com/noodlestan/stickfoo-metro
+
+**Resources:**
+
+- Package: Metro One
+
+**Keywords:**
+
+- metronome
+- music
+- solidjs
+
+**Private:** `true`
+
+**Management:** Planning is maintained in this package at metro/apps/one/, using Workflow: Planning Work with a package-local backlog and Workflow: Roadmapping from the Stickfoo Project roadmap.
+
+**License:** License: Noodlestan 2026 MIT
