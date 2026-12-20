@@ -1,5 +1,6 @@
 {
   "name": "stickfoo-project-metro-apps-one",
+  "description": "Planning artefacts for the Metro One metronome application.",
   "private": true,
   "artDependencies": [
     {

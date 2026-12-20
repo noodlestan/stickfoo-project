@@ -8,19 +8,17 @@ Planning repository containing the Stickfoo project roadmap and the planning art
 
 Agents SHOULD scan these files for relevant clarifications when faced with ambiguity or omissions that may result from missing definitions.
 
-- `_guide.md` — this file: system overview, layout, setup, verification.
+- `_guide.md` — this file.
 - `_records/project.art` — the project record.
 - `_records/repository.art` — the repository record.
-- `_records/namespace.art` — the namespace record.
 
 ## Repository Layout
 
 ```
-_guide.md           — this file
-_backlog/           — project-level plans, instructions, and reports
-_records/           — project, repository, namespace, and license records
-_roadmap/           — project roadmap and architect briefing
-metro/apps/one/     — Metro One planning artefacts
+_backlog/       — project-level plans, instructions, and reports.
+_records/       — project, repository, namespace, and license records.
+_roadmap/       — project roadmap and architect briefing.
+metro/apps/one/ — Metro One planning artefacts.
 ```
 
 ## Records Management

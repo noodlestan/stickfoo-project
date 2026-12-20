@@ -4,7 +4,7 @@
 
 **Purpose:** Plan and coordinate the Metro One application.
 
-**Description:** Planning artefacts for the Metro One metronome application, implemented as @stickfoo/metro-one in stickfoo-metro at apps/one.
+**Description:** Planning artefacts for the Metro One metronome application.
 
 **Owner:** Project: Stickfoo Project
 
@@ -23,8 +23,6 @@
 - metronome
 - music
 - solidjs
-
-**Private:** `true`
 
 **Management:** Planning is maintained in this package at metro/apps/one/, using Workflow: Planning Work with a package-local backlog and Workflow: Roadmapping from the Stickfoo Project roadmap.
 

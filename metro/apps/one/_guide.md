@@ -2,13 +2,21 @@
 
 > Host and manage the Metro One planning artefacts.
 
-## Repository Layout
+## Recommended Reading
+
+Agents SHOULD scan these files for relevant clarifications when faced with ambiguity or omissions that may result from missing definitions.
+
+- `_guide.md` — this file.
+- `_records/project.art` — the project record.
+- `knowledge/index.md` — planning knowledge reference.
+
+## Package Layout
 
 ```
-_guide.md  — this file
-_backlog/  — Metro One plans and work items
-_roadmap/  — Metro One milestones
-knowledge/ — Metro One design, research, planning, and decisions
+_records/  — Project records.
+_backlog/  — Metro One plans and work items.
+_roadmap/  — Metro One milestones.
+knowledge/ — Metro One research and planning.
 ```
 
 ## Roadmapping
