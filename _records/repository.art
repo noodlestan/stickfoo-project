@@ -16,7 +16,7 @@
 
 **Consumers:** Stickfoo implementation repositories
 
-**Private:** `true`
+**Private:** `false`
 
 **Workspaces:** `metro/apps/*`
 

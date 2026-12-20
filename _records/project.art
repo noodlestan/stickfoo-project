@@ -6,11 +6,7 @@
 
 **Description:** Project-level roadmap and application-specific planning artefacts for the Stickfoo family of music applications.
 
-**Owner:** Project: Stickfoo Project
-
 **Repository:** Repository: Stickfoo Project
-
-**Planning:** Repository: Stickfoo Project
 
 **Resources:**
 
@@ -23,7 +19,7 @@
 - music
 - planning
 
-**Private:** `true`
+**Private:** `false`
 
 **Management:** Uses Workflow: Planning Work with planning artefacts organised by implementation package, coordinating with Workflow: Roadmapping from one project-wide roadmap.
 

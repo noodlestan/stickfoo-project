@@ -10,8 +10,6 @@
 
 **Repository:** Repository: Stickfoo Project
 
-**Planning:** Repository: Stickfoo Project
-
 **Code:** https://github.com/noodlestan/stickfoo-metro
 
 **Resources:**
@@ -23,6 +21,8 @@
 - metronome
 - music
 - solidjs
+
+**Private:** `false`
 
 **Management:** Planning is maintained in this package at metro/apps/one/, using Workflow: Planning Work with a package-local backlog and Workflow: Roadmapping from the Stickfoo Project roadmap.
 
