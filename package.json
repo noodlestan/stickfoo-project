@@ -44,6 +44,8 @@
     "ci": "npm run lint"
   },
   "devDependencies": {
+    "@noodlestan/conventions-project-package": "0.2.0",
+    "@noodlestan/conventions-project-repository": "0.2.0",
     "@noodlestan/prettier-config": "0.1.1",
     "lefthook": "2.2.2",
     "prettier": "3.9.10",

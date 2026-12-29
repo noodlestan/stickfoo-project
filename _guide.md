@@ -48,6 +48,23 @@ This repository maintains a project-wide roadmap and a roadmap for each implemen
 - The roadmap lives at `_roadmap/` with subdirectories such as `/3-now` and `/4-next/`.
 - The short-term roadmapping focus is captured in `_roadmap/_parking-lot.md`.
 
+## Conventions
+
+This repository follows strict conventions.
+
+Read the installed convention indexes listed below and follow them when planning and executing work.
+
+The following conventions apply to all packages in this repository:
+
+- `./node_modules/@noodlestan/conventions-project-package/art/index.md` — Project Package conventions.
+- `./node_modules/@noodlestan/conventions-project-repository/art/index.md` — Project Repository conventions.
+- `./node_modules/@noodlestan/conventions-repository/art/index.md` — Repository conventions.
+- `./node_modules/@noodlestan/conventions-npm-manifest/art/index.md` — NPM Manifest conventions.
+- `./node_modules/@noodlestan/conventions-package/art/index.md` — Package conventions.
+- `./node_modules/@noodlestan/conventions-knowledge/art/index.md` — Knowledge conventions.
+
+In case of ambiguity or conflict applying conventions, follow links from the convention indexes to extended convention files and read the examples there for what to follow and what to avoid.
+
 ## Operating Instructions
 
 ### Operating Instructions: Setting Up
