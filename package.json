@@ -32,7 +32,7 @@
     }
   },
   "workspaces": [
-    "metro/apps/*"
+    "plan/metro/apps/*"
   ],
   "type": "module",
   "sideEffects": false,

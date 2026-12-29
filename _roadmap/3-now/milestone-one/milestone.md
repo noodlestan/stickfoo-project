@@ -18,6 +18,13 @@
 
 ::READ `$DOMAINS/milestones/structures/milestone.art` (Structure) — Defines the milestone structure and nested types.
 
+## Path Variables
+
+| Variable     | Resolved Path                           | Purpose                                    |
+| ------------ | --------------------------------------- | ------------------------------------------ |
+| `$WORKSPACE` | Workspace root                          | Shared workspace and verification context. |
+| `$PLANNING`  | `$WORKSPACE/checkouts/stickfoo-project` | Research-document repository.              |
+
 ---
 
 ## Phases
@@ -40,9 +47,9 @@
 
 ## Items:
 
-| Phase | Resource / Record                                                                                         | Status    |
-| ----- | --------------------------------------------------------------------------------------------------------- | --------- |
-| 1     | Milestone: Metro One MVP — `../../../metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md` | `WORKING` |
+| Phase | Resource / Record                                                                                              | Status    |
+| ----- | -------------------------------------------------------------------------------------------------------------- | --------- |
+| 1     | Milestone: Metro One MVP — `$PLANNING/plan/metro/apps/one_roadmap/4-next/milestone-metro-one-mvp/milestone.md` | `WORKING` |
 
 ---
 

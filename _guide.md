@@ -15,10 +15,10 @@ Agents SHOULD scan these files for relevant clarifications when faced with ambig
 ## Repository Layout
 
 ```
-_backlog/       — project-level plans, instructions, and reports.
-_records/       — project, repository, namespace, and license records.
-_roadmap/       — project roadmap and architect briefing.
-metro/apps/one/ — Metro One planning artefacts.
+_backlog/  — project-level plans, instructions, and reports.
+_records/  — project, repository, namespace, and license records.
+_roadmap/  — project roadmap and architect briefing.
+plan/      — Planning artefacts.
 ```
 
 ## Records Management

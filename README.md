@@ -6,12 +6,6 @@ Project-level roadmap and application-specific planning artefacts for the Stickf
 
 **Keywords:** stickfoo, music, planning.
 
-## Packages
-
-| namespace   | dir              | package               | description                  |
-| ----------- | ---------------- | --------------------- | ---------------------------- |
-| `@stickfoo` | `metro/apps/one` | `@stickfoo/metro-one` | Metro One planning artefacts |
-
 ## Development
 
 ### Scripts
