@@ -13,6 +13,7 @@ Project-level roadmap and application-specific planning artefacts for the Stickf
 - **$** `npm run lint` — Check planning artefacts with Prettier.
 - **$** `npm run lint:fix` — Format planning artefacts with Prettier.
 - **$** `npm run ci` — Run repository verification.
+- **$** `npm run peer:check` — Enforce Noodlestan Commons conventions.
 
 ## License
 

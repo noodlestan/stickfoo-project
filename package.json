@@ -41,9 +41,11 @@
     "turbo": "turbo",
     "lint": "prettier . -c",
     "lint:fix": "prettier . -c --write",
-    "ci": "npm run lint"
+    "ci": "npm run lint",
+    "peer:check": "commons-peer-cli check"
   },
   "devDependencies": {
+    "@noodle-commons/peer": "0.1.0",
     "@noodlestan/conventions-project-package": "0.2.0",
     "@noodlestan/conventions-project-repository": "0.2.0",
     "@noodlestan/prettier-config": "0.1.1",

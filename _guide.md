@@ -85,4 +85,5 @@ Runs automatically on pre-commit hook (from the repository root):
 
 ```bash
 npm run ci # lint planning artefacts
+npm run peer:check # enforces Noodlestan commons conventions
 ```
