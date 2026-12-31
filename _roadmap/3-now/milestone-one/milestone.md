@@ -47,9 +47,9 @@
 
 ## Items:
 
-| Phase | Resource / Record                                                                                              | Status    |
-| ----- | -------------------------------------------------------------------------------------------------------------- | --------- |
-| 1     | Milestone: Metro One MVP — `$PLANNING/plan/metro/apps/one_roadmap/4-next/milestone-metro-one-mvp/milestone.md` | `WORKING` |
+| Phase | Resource / Record                                                                                               | Status    |
+| ----- | --------------------------------------------------------------------------------------------------------------- | --------- |
+| 1     | Milestone: Metro One MVP — `$PLANNING/plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md` | `WORKING` |
 
 ---
 
@@ -57,4 +57,4 @@
 
 ### Next
 
-Advance Phase 2 planning for Metro One MVP and add future application milestones as they are created.
+Advance Phase 3 (Flash MVP experience) planning for Metro One MVP — settings overlay `ui-review` pair session, then delegate `consolidate-flash-tests` — and add future application milestones as they are created.

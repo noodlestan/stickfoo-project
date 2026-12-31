@@ -155,12 +155,12 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 ## Phases
 
-| Index | Name                 | Status  |
-| ----- | -------------------- | ------- |
-| #1    | Prototype baseline   | `DONE`  |
-| #2    | Metronome playback   | `DONE`  |
-| #3    | Flash MVP experience | `DRAFT` |
-| #4    | MVP consolidation    | `DRAFT` |
+| Index | Name                 | Status    |
+| ----- | -------------------- | --------- |
+| #1    | Prototype baseline   | `DONE`    |
+| #2    | Metronome playback   | `DONE`    |
+| #3    | Flash MVP experience | `WORKING` |
+| #4    | MVP consolidation    | `DRAFT`   |
 
 ### Phase: 1 — Prototype baseline
 
@@ -192,7 +192,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 **Description:** Analyze the existing audio/UI proofs, deliver an audible and visible playback slice, then connect the playback services to the Flash visualisation, settings overlay, and About screen.
 
-**Status:** `DRAFT`
+**Status:** `WORKING`
 
 **Dependencies:**
 

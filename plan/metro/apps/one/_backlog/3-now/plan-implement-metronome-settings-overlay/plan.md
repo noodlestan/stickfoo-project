@@ -339,7 +339,7 @@ Run iteration `ui-review` in pair programming with the user (human gate); the pl
 
 ### Findings
 
-- The Settings overlay shell exists as a modal owned by `VisualizationScreen` (`SettingsTrigger` and `SettingsDialog`); it currently contains placeholder content.
+- The Settings overlay shell exists as a modal owned by `VisualizationScreen` (`SettingsTrigger` and `SettingsDialog`); at planning time it contained placeholder content, since replaced by `SettingsForm` (`tempo-input`).
 - `TempoService` defaults to 100 BPM and clamps updates to 30–260 BPM rounded to two decimal places.
 - `SignatureService` defaults to 4/4, supports numerators 1–12 and denominators 2, 4, 8, or 16, and rejects unsupported updates.
 - The audible proof applies `tempoService.bpm()` to Tone.Transport before playback starts and uses `signatureService.num()` for beat wrapping; denominator-sensitive scheduling is not established beyond the default quarter-note schedule.

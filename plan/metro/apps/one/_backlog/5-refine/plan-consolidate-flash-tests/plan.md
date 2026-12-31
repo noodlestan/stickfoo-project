@@ -32,7 +32,7 @@
 
 ## Summary
 
-Consolidate the automated coverage of the integrated Flash MVP interaction surface: beat-space rendering, playback synchronisation, settings editing, Start/Stop controls, and Visualization/About navigation. The Flash screen, beat state, and Flash-to-playback binding are delivered; the Settings overlay is `READY` in `3-now`; Start/Stop and About navigation already exist. This plan turns the scattered assertions into scoped, per-behaviour tests and folds in the deferred test findings from the Flash plans, without changing product behaviour.
+Consolidate the automated coverage of the integrated Flash MVP interaction surface: beat-space rendering, playback synchronisation, settings editing, Start/Stop controls, and Visualization/About navigation. The Flash screen, beat state, and Flash-to-playback binding are delivered; the Settings overlay is `WORKING` in `3-now` (`tempo-input` and `signature-inputs` DONE, `ui-review` READY); Start/Stop and About navigation already exist. This plan turns the scattered assertions into scoped, per-behaviour tests and folds in the deferred test findings from the Flash plans, without changing product behaviour.
 
 ## Scope
 
@@ -64,7 +64,7 @@ Consolidate the automated coverage of the integrated Flash MVP interaction surfa
 - Plan: Render Flash Screen (DONE). Flash regions and screen layout exist.
 - Plan: Render Beat State (DONE). Beat-space rendering and states exist.
 - Plan: Connect Flash to Playback (DONE). Playback-to-Flash synchronisation exists.
-- Plan: Implement Metronome Settings Overlay (READY, `3-now`). Editable BPM and signature inputs must be delivered before the settings iteration executes.
+- Plan: Implement Metronome Settings Overlay (WORKING, `3-now`). Editable BPM and signature inputs must be delivered before the settings iteration executes.
 
 ## Execution Context
 
@@ -77,7 +77,7 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 - Plan: Render Flash Screen (DONE) — `$PROJECT/_backlog/1-done/plan-render-flash-screen/plan.md`
 - Plan: Render Beat State (DONE) — `$PROJECT/_backlog/1-done/plan-render-beat-state/plan.md`
 - Plan: Connect Flash to Playback (DONE) — `$PROJECT/_backlog/1-done/plan-connect-flash-to-playback/plan.md`
-- Plan: Implement Metronome Settings Overlay (READY) — `$PROJECT/_backlog/3-now/plan-implement-metronome-settings-overlay/plan.md`
+- Plan: Implement Metronome Settings Overlay (WORKING) — `$PROJECT/_backlog/3-now/plan-implement-metronome-settings-overlay/plan.md`
 - Plan: Implement Start and Stop Controls (DONE, superseded by the audible proof) — `$PROJECT/_backlog/6-plan/plan-implement-start-and-stop-controls/plan.md`
 - Plan: Implement Visualization About Button (DONE, superseded by Phase 1) — `$PROJECT/_backlog/6-plan/plan-implement-visualization-about-button/plan.md`
 
@@ -420,7 +420,7 @@ Delegate `consolidate-beat-space-coverage` and `split-flash-playback-coverage`; 
 
 ### Blockers
 
-- **Settings overlay not delivered** — `implement-metronome-settings-overlay` is `READY` in `3-now`; the settings and application-surface iterations must wait for it.
+- **Settings overlay not yet DONE** — `implement-metronome-settings-overlay` is `WORKING` in `3-now` (inputs DONE, `ui-review` READY); the settings and application-surface iterations must wait for it.
 
 ---
 
@@ -449,7 +449,7 @@ Delegate `consolidate-beat-space-coverage` and `split-flash-playback-coverage`; 
 
 ### Findings
 
-- Flash screen, beat state, and Flash-to-playback are delivered; settings editing is the remaining MVP interaction deliverable and is `READY` in `3-now`.
+- Flash screen, beat state, and Flash-to-playback are delivered; settings editing is the remaining MVP interaction deliverable and is `WORKING` in `3-now` (inputs DONE, `ui-review` READY).
 - Start/Stop controls and Visualization/About navigation already exist in the current app (delivered by the audible proof and Phase 1 screen shell); consolidated tests should cover these existing behaviours in the final Flash context rather than depending on the superseded Start/Stop/About implementation outlines.
 - Deferred test findings from the Flash plans: `BeatSpaces` queries `document.body` instead of the rendered list; the beat-integration test combines advancement, Stop reset, and restart; the screen tests query the document instead of the beat-space region. These are folded into this plan.
 - The `--beats` SCSS custom property does not follow the `--__` internal-prefix convention, but fixing it changes production styles and the test assertion; it stays with the milestone follow-up.
