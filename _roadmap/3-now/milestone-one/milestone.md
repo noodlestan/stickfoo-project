@@ -57,4 +57,4 @@
 
 ### Next
 
-Advance Phase 3 (Flash MVP experience) planning for Metro One MVP — settings overlay `ui-review` pair session, then delegate `consolidate-flash-tests` — and add future application milestones as they are created.
+Advance Phase 3 (Flash MVP experience) planning for Metro One MVP — delegate `consolidate-flash-tests` now that the settings overlay plan is `DONE` — and add future application milestones as they are created.

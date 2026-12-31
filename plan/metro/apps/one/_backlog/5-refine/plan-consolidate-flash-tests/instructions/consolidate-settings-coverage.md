@@ -58,7 +58,7 @@ Consolidate the Settings overlay coverage so edited BPM and time-signature value
 - ADR: Metro One Tone.js Playback Services — `$PROJECT/knowledge/adr/tonejs.md`
 - Guide: Stickfoo Metro — `$METRO/_guide.md`
 - Guide: Metro One — `$APP/_guide.md`
-- Plan: Implement Metronome Settings Overlay — `$PROJECT/_backlog/3-now/plan-implement-metronome-settings-overlay/plan.md`
+- Plan: Implement Metronome Settings Overlay — `$PROJECT/_backlog/1-done/plan-implement-metronome-settings-overlay/plan.md`
 - Delivered settings source and tests under `$APP/src/app/settings/` and `$APP/src/app/screens/VisualizationScreen.test.tsx` — inspect these before choosing cases.
 
 - RULE: You MUST follow any links under `## Mandatory Reading` sections found in the listed files.

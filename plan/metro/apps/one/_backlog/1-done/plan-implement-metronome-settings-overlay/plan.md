@@ -2,7 +2,7 @@
 
 **ID:** `implement-metronome-settings-overlay`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -113,11 +113,11 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                         | Status  |
-| ---------------------------------------------------------------- | ------- |
-| Iteration: Tempo Input `./instructions/tempo-input.md`           | `DONE`  |
-| Iteration: Signature Inputs `./instructions/signature-inputs.md` | `DONE`  |
-| Iteration: UI Review (inlined instructions)                      | `READY` |
+| Iteration / Instructions                                         | Status |
+| ---------------------------------------------------------------- | ------ |
+| Iteration: Tempo Input `./instructions/tempo-input.md`           | `DONE` |
+| Iteration: Signature Inputs `./instructions/signature-inputs.md` | `DONE` |
+| Iteration: UI Review (inlined instructions)                      | `DONE` |
 
 ### Iteration: Tempo Input
 
@@ -223,7 +223,7 @@ build(settings): Add time-signature inputs to the Settings overlay.
 
 **Id:** `ui-review`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Review the Settings overlay inputs with the user in a pair-programming session and capture the presentation decisions before the plan closes.
 
@@ -280,9 +280,9 @@ Finishing:
 
 #### Commits:
 
-| ID          | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ----------- | ---------------------------------- | -------- | ----- | ---------- |
-| `ui-review` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID          | Repository / Checkout / Branch     | Policy   | Hash                            | Status      |
+| ----------- | ---------------------------------- | -------- | ------------------------------- | ----------- |
+| `ui-review` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `2ae5f31`, `b40bb35`, `c049e32` | `COMMITTED` |
 
 ##### Commit: `ui-review`
 
@@ -305,7 +305,7 @@ build(settings): Polish the Settings overlay inputs.
 
 ### Next
 
-Run iteration `ui-review` in pair programming with the user (human gate); the plan stays in `now` until then.
+The `ui-review` pair session is complete and the plan is `DONE`. Beat-unit behaviour discovered during the review is tracked by Plan: Port Studio Service Layer; next downstream work is Plan: Consolidate Flash Tests.
 
 ### Blockers
 
@@ -355,6 +355,10 @@ Run iteration `ui-review` in pair programming with the user (human gate); the pl
 - **Sequential inputs** — execute `signature-inputs` after `tempo-input` because both edit `SettingsForm` and its tests.
 - **UI review gate** — review the Settings overlay presentation with the user in a pair-programming session before the plan closes; user availability gates the session, and no presentation decisions are assumed in advance.
 - **Minimal scope** — limit this plan to editable metronome settings; defer any broader transport-timing or persistence work.
+- **Dialog layout (ui-review)** — dialog content is wrapped in `Flex` with `padding="m"`, `direction="column"`, `gap="l"`; fields stack with `gap="m"` and each field separates label/input with `gap="s"` (commit `2ae5f31`).
+- **Reopen after ESC/backdrop (ui-review)** — ESC and backdrop dismissal bypassed `onDiscard`, leaving the parent `show` state set so reopening was a no-op; the dialog now wires the native `onClose` callback to parent state. Upstream `@no-comply` `onDiscard` was found declared but never invoked in the installed packages (commit `b40bb35`).
+- **Live tempo (ui-review)** — BPM changes apply from the next beat during playback instead of requiring stop/start (commit `c049e32` interim per-beat sync; the port plan replaces it with Transport-owned sync).
+- **Beat unit (ui-review)** — changing the beat unit has no effect because playback schedules quarter notes only; the correct fix is the Studio service-layer port (Plan: Port Studio Service Layer), where `div` scales measure length in quarters (unit 8 clicks twice as fast at the same BPM) and signature changes apply at the next loop. Presentation of the three controls was otherwise accepted; no further polish was agreed in the session.
 
 ### Knowledge to Update
 
@@ -363,6 +367,8 @@ Run iteration `ui-review` in pair programming with the user (human gate); the pl
 ### Follow Ups
 
 - **Consolidate Flash Tests** covers settings input and application behaviour.
+- **Port Studio Service Layer** (`$PROJECT/_backlog/6-plan/plan-port-studio-service-layer/plan.md`) — resolves the beat-unit no-op and supersedes the interim live-tempo sync by porting the Studio Sandbox timeline/scheduler into Metro One.
+- **Upstream `onDiscard`** — remove reliance on `onDiscard` (and revisit `deferDetachedDialogShow`) when the fixed `@no-comply/standard-ui` release lands; `onClose` wiring remains the reliable dismissal sync.
 - **Update Flash Knowledge** records the integrated screen and interaction model.
 - Revisit any presentation findings the user defers during the UI review.
 - **Settings input clamping UX** (nitpick, deferred to `ui-review`): per-keystroke clamping fights multi-digit entry (from an empty field, typing `150` can land on `260`), and unsupported typed values stay visible until the next reactive update; consider applying the value on blur/commit or keeping raw input state while editing.
