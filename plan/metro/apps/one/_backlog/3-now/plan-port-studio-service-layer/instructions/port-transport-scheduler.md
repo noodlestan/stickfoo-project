@@ -4,7 +4,7 @@
 
 **Iteration Id:** `port-transport-scheduler`
 
-**Plan file:** `$PROJECT/_backlog/4-now/plan-port-studio-service-layer/plan.md`
+**Plan file:** `$PROJECT/_backlog/3-now/plan-port-studio-service-layer/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/4-now/plan-port-studio-service-layer/instructions/port-transport-scheduler__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-port-studio-service-layer/instructions/port-transport-scheduler__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `port-transport-scheduler`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -56,7 +56,7 @@ This is iteration 3 of the 5-iteration plan **Port Studio Service Layer**. It po
 
 Plan and process:
 
-- `$PROJECT/_backlog/4-now/plan-port-studio-service-layer/plan.md` — the plan being executed; read the Summary, iteration `port-transport-scheduler`, Findings, and Decisions.
+- `$PROJECT/_backlog/3-now/plan-port-studio-service-layer/plan.md` — the plan being executed; read the Summary, iteration `port-transport-scheduler`, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -544,5 +544,5 @@ Execute from `$METRO`:
 - Verify the Transport test doubles are under `$APP/src/test/helpers/transport/`, `scheduledRepeats.ts` replaces `scheduledBeats.ts` (deleted), `transportMock.ts` includes `position`, `loop`, `loopStart`, `loopEnd`, `timeSignature`, `start`/`pause`/`stop`, `on`/`off`, `scheduleRepeat`, `clear`, and `transportHandlers`.
 - Verify no deprecated `{ Transport } from 'tone'` import remains in Metro One source.
 - Verify focused tests and `$APP` `npm run ci` pass, with the exact commands and counts recorded in the report.
-- Verify the report was written to `$PROJECT/_backlog/4-now/plan-port-studio-service-layer/instructions/port-transport-scheduler__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/3-now/plan-port-studio-service-layer/instructions/port-transport-scheduler__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.
