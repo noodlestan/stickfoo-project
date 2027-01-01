@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Draft + refine Plan: Consolidate MVP Test Coverage (Phase 4, outline in milestone) — consolidate phase coverage into the standard commands, then delegate.
+- Delegate `consolidate-mvp-test-coverage` iterations (`READY` in `3-now`) — shared helpers, settings-playback seam pins, coverage/CI confirmation.
 
 ## PENDING
 

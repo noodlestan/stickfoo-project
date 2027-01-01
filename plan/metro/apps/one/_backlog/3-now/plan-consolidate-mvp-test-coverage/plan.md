@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-mvp-test-coverage`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -106,23 +106,25 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 ## Items:
 
-| Iteration                                 | Status     |
-| ----------------------------------------- | ---------- |
-| Iteration: Extract Shared Test Helpers    | `PLANNING` |
-| Iteration: Pin Settings Playback Seam     | `PLANNING` |
-| Iteration: Confirm Coverage and CI Wiring | `PLANNING` |
+| Iteration                                 | Status  |
+| ----------------------------------------- | ------- |
+| Iteration: Extract Shared Test Helpers    | `READY` |
+| Iteration: Pin Settings Playback Seam     | `READY` |
+| Iteration: Confirm Coverage and CI Wiring | `READY` |
 
 ### Iteration: Extract Shared Test Helpers
 
 **Id:** `extract-shared-test-helpers`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Replace the duplicated transport-driving, fixture, recording-sampler, and DOM setup copied across the service, screen, settings, and app suites with shared helpers under `$APP/src/test/helpers/`, without dropping any unique assertion.
 
 **Description:** The doubles themselves are already shared (`transportMock`, `scheduledRepeats`, `ToneSamplerDouble`, browser stubs), but every suite re-implements the driving layer around them: transport resets, repeat-callback lookup, tick/loop-start firing, timeline fixtures, recording samplers, render/flush harnesses, and labelled-control queries. This iteration extracts those drivers once, preserves each suite's local `vi.mock('tone')` wiring and semantic differences (first vs last repeat callback, the screen suite's no-BPM-reset rule), deletes the unused `getDrawMock` helper export, and removes the one test case proven to be a subset of another. No production file changes and no test titles or assertions change beyond that single removal (191 runtime tests become 190).
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/extract-shared-test-helpers.md`
 
 **Changes:**
 
@@ -170,13 +172,15 @@ refactor(metro-one): Extract shared transport and DOM test helpers.
 
 **Id:** `pin-settings-playback-seam`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Pin at the real Settings UI seam the behaviours currently covered only separately at service level or via manual service calls: a stopped UI signature edit surviving Start with the new loop window, a playing UI edit applying at the wrap, and a UI tempo edit reaching the transport.
 
 **Description:** The service layers already pin the underlying contracts (Transport start reapplying the loop window, div edits applying at the wrap) and the Settings form tests pin configured-versus-sounding stores, but no test drives the actual dialog through to playback: the screen suite's stopped case mirrors the Settings stopped branch by calling `songService`/`signatureService` directly (`VisualizationScreen.test.tsx:420-423`), its playing case edits via `songService` directly (`:470`), and its stopped dialog case asserts the tempo service only, never the transport BPM (`:532`). This iteration extends those three existing screen cases to open the real dialog, so `SettingsForm`'s `syncSoundingSignature` call (`SettingsForm.tsx:20-23`) and the Transport tempo effect (`createTransportService.ts:318-320`) are the code under test. No production changes; if an assertion fails, that is a production defect to report, not to fix here.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/pin-settings-playback-seam.md`
 
 **Changes:**
 
@@ -220,13 +224,15 @@ test(settings): Pin Settings edits through playback to Flash and loop window.
 
 **Id:** `confirm-coverage-and-ci-wiring`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Make coverage reporting honest about what it measures, verify that the repository CI command and pre-commit hook exercise the whole MVP surface, and align the testing knowledge with the consolidated suite.
 
 **Description:** The audit verified the wiring already works: `$APP` `ci` runs lint (Prettier, ESLint, `tsc --noEmit`), build, and `test:ci` (Vitest with v8 coverage); the `$METRO` root `ci` runs root lint plus `turbo run ci` over the sole workspace package; and lefthook pre-commit runs the root `ci`. The defects are presentational: type-only `types.ts` files are included in coverage and report `0%`, diluting the summary, while executable `index.ts` singleton composition (for example `CurrentMeasure/index.ts:8`) is legitimately uncovered and must stay visible. This iteration excludes only the type-only files, adds no thresholds and no reporter change, verifies root CI and the hook by running/reading them, and documents the consolidated helpers, seam cases, and coverage inclusions/exclusions in the testing knowledge. The partially covered `deferDetachedDialogShow.ts` workaround stays included and documented rather than excluded (Decisions).
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/confirm-coverage-and-ci-wiring.md`
 
 **Changes:**
 
@@ -284,7 +290,7 @@ docs(metro-one): Document consolidated test helpers and coverage surface.
 
 ### Next
 
-Write self-contained instructions for iteration `extract-shared-test-helpers`, then delegate it.
+Delegate iteration `extract-shared-test-helpers`, then `pin-settings-playback-seam`, then `confirm-coverage-and-ci-wiring`, in dependency order.
 
 ### Blockers
 
