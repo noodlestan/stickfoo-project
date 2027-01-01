@@ -2,7 +2,7 @@
 
 **ID:** `record-mvp-decisions`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -38,13 +38,13 @@ Record the accepted MVP decision that the measure-start sample replaces the ordi
 
 ### (Scope) Knowledge: Metro One MVP Decisions
 
-**Record:** `$PROJECT/knowledge/design/ux-mvp.md`
+**Record:** `$APP/knowledge/design/ux-mvp.md`
 
 **Role:** Owns the user-facing MVP behaviour decision record.
 
 **Partial:**
 
-- `path` — `$PROJECT/knowledge/`
+- `path` — `$APP/knowledge/`
 
 **Changes:**
 
@@ -81,7 +81,7 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 ## Resource Kinds in Scope
 
-- Knowledge — design and ADR records under `$PROJECT/knowledge/`
+- Knowledge — design and ADR records under `$APP/knowledge/`
 
 ## Workflows
 
@@ -97,19 +97,67 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 ## Knowledge
 
-- Design: UX MVP — `$PROJECT/knowledge/design/ux-mvp.md`
-- Design: Metro One Components — `$PROJECT/knowledge/design/components.md`
-- ADR: Metro One Tone.js Playback Services — `$PROJECT/knowledge/adr/tonejs.md`
+- Design: UX MVP — `$APP/knowledge/design/ux-mvp.md`
+- Design: Metro One Components — `$APP/knowledge/design/components.md`
+- ADR: Metro One Tone.js Playback Services — `$APP/knowledge/adr/tonejs.md`
 
 ## Items:
 
-No iterations drafted yet.
+| Iteration / Instructions                                                         | Status  |
+| -------------------------------------------------------------------------------- | ------- |
+| Iteration: Record Beat-One Decision `./instructions/record-beat-one-decision.md` | `READY` |
+
+### Iteration: Record Beat-One Decision
+
+**Id:** `record-beat-one-decision`
+
+**Status:** `READY`
+
+**Purpose:** Record the accepted beat-one measure-start sample decision in the UX design and application ADR.
+
+**Description:** Add the decision to `$APP/knowledge/design/ux-mvp.md` (what the user hears per beat) and expand the beat-one bullet in `$APP/knowledge/adr/application.md` from an index pointer into the recorded decision. Verify the exact implemented behaviour from the Metronome/sampler code first, including sample-readiness behaviour. Docs only.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/record-beat-one-decision.md`
+
+**Changes:**
+
+- `design/ux-mvp.md` — add a short Samples section: the measure-start sample (`click.wav`) plays on beat 1, the ordinary sample (`wood.mp3`) on every other beat, exactly as implemented; state readiness behaviour truthfully as implemented.
+- `adr/application.md` — expand the beat-one bullet from an ownership index into the recorded decision (behaviour + this plan as decision source), keeping the link format of the other bullets.
+
+**Dependencies:**
+
+- None.
+
+#### Commits:
+
+| ID                         | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
+| -------------------------- | ---------------------------------- | -------- | ----- | ---------- |
+| `record-beat-one-decision` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+
+##### Commit: `record-beat-one-decision`
+
+**Repository:** Stickfoo Metro — `$METRO`
+
+**Message:**
+
+```text
+docs(metro-one): Record beat-one sample decision for MVP.
+
+- Record measure-start sample on beat one in UX design.
+- Expand application ADR beat-one entry from index to decision.
+```
+
+**Green-state commit blueprint:**
+
+- Prettier check passes; decision text matches implemented Metronome/sampler behaviour; no code files changed.
 
 ## Work
 
 ### Next
 
-Draft a small knowledge-update iteration that records the accepted beat-one sample decision in the relevant UX/ADR knowledge once the Flash implementation is consolidated.
+Delegate `record-beat-one-decision`.
 
 ### Blockers
 
@@ -148,7 +196,7 @@ Draft a small knowledge-update iteration that records the accepted beat-one samp
 
 ### Knowledge to Update
 
-- Update `$PROJECT/knowledge/design/ux-mvp.md` and/or the relevant ADR knowledge with the accepted beat-one sample decision when consolidated.
+- Update `$APP/knowledge/design/ux-mvp.md` and/or the relevant ADR knowledge with the accepted beat-one sample decision when consolidated.
 
 ### Follow Ups
 

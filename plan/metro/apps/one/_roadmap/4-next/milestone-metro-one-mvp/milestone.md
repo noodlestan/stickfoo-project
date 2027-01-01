@@ -244,7 +244,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Consolidate Flash Tests `$PROJECT/_backlog/1-done/plan-consolidate-flash-tests/plan.md`                                  | `DONE`  |
 | 3     | Plan: Update Flash Knowledge `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md`                                    | `DONE`  |
 | 4     | Plan: Port Studio Service Layer `$PROJECT/_backlog/1-done/plan-port-studio-service-layer/plan.md`                              | `DONE`  |
-| 4     | Plan: Record MVP Decisions `$PROJECT/_backlog/6-plan/plan-record-mvp-decisions/plan.md`                                        | `DRAFT` |
+| 4     | Plan: Record MVP Decisions `$PROJECT/_backlog/3-now/plan-record-mvp-decisions/plan.md`                                         | `READY` |
 | 4     | Plan: Consolidate Application Architecture                                                                                     | `DRAFT` |
 | 4     | Plan: Refactor MVP Structure                                                                                                   | `DRAFT` |
 | 4     | Plan: Consolidate MVP Test Coverage                                                                                            | `DRAFT` |
@@ -854,7 +854,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `DONE` — Phase 3 is complete. Next: refine Plan: Record MVP Decisions (Phase 4).
+Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `DONE` — Phase 3 is complete. Plan: Record MVP Decisions is `READY` in `3-now`.
 
 ---
 

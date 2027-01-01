@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Refine Plan: Record MVP Decisions (`DRAFT` in `6-plan`) — record the beat-one sample decision, then delegate it.
+- Delegate `record-beat-one-decision` (`READY` in `3-now`) — record the beat-one sample decision in metro knowledge.
 
 ## PENDING
 
