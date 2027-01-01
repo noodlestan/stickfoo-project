@@ -248,7 +248,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 4     | Plan: Consolidate Application Architecture `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/plan.md`        | `DONE`  |
 | 4     | Plan: Refactor MVP Structure `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md`                                    | `DONE`  |
 | 4     | Plan: Consolidate MVP Test Coverage `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md`                      | `DONE`  |
-| 4     | Plan: Complete MVP Cleanup `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/plan.md`                                         | `READY` |
+| 4     | Plan: Complete MVP Cleanup `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/plan.md`                                        | `DONE`  |
 | 4     | Plan: Update MVP Knowledge                                                                                                     | `DRAFT` |
 
 Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are captured under `$PROJECT/_backlog/`. The remaining Phase 3 and Phase 4 items are milestone outlines; the audible-proof plan is drafted separately.
@@ -811,7 +811,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Plan: Complete MVP Cleanup
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Purpose:** Prepare the MVP repository for the next milestone.
 
@@ -854,7 +854,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `DONE` — Phase 3 is complete. Plan: Record MVP Decisions is `DONE`. Plan: Consolidate Application Architecture is `DONE`. Plan: Refactor MVP Structure is `DONE`. Plan: Consolidate MVP Test Coverage is `DONE`. Plan: Complete MVP Cleanup is `READY` in `3-now`.
+Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `DONE` — Phase 3 is complete. Plan: Record MVP Decisions is `DONE`. Plan: Consolidate Application Architecture is `DONE`. Plan: Refactor MVP Structure is `DONE`. Plan: Consolidate MVP Test Coverage is `DONE`. Plan: Complete MVP Cleanup is `DONE`. Next: draft Plan: Update MVP Knowledge (final Phase 4 plan).
 
 ---
 

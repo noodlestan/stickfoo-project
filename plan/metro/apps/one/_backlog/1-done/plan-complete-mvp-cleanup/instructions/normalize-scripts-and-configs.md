@@ -4,7 +4,7 @@
 
 **Iteration Id:** `normalize-scripts-and-configs`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/instructions/normalize-scripts-and-configs__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/instructions/normalize-scripts-and-configs__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `normalize-scripts-and-configs`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ This iteration depends on iteration `remove-unused-dependencies` being complete 
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/plan.md` — the plan being executed; read the Summary, iteration `normalize-scripts-and-configs`, its commit blueprint, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/plan.md` — the plan being executed; read the Summary, iteration `normalize-scripts-and-configs`, its commit blueprint, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -242,5 +242,5 @@ Execute from `$METRO`:
 - Verify that exactly one local commit was created on `$METRO` branch `main` with the exact commit message, and that nothing was pushed (`NOPUSH`).
 - Verify `$APP` `npm run ci`, `$METRO` `npm run ci`, `$METRO` `npm run peer:check`, `$METRO` `npm run lint`, and `$APP` `npm run build` pass, with the exact commands and outcomes recorded in the report.
 - Verify `start` is `npm run build && npm run preview`, app `engines.node` is `^24.0.0`, root `.prettierignore` is exactly `coverage/` then `dist/`, and no script was added, renamed, or removed (in particular, no `test:unit` alias).
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/instructions/normalize-scripts-and-configs__report.md` with changed files, lockfile outcome, test evidence, commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/instructions/normalize-scripts-and-configs__report.md` with changed files, lockfile outcome, test evidence, commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.

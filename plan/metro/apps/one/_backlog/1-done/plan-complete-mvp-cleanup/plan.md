@@ -2,7 +2,7 @@
 
 **ID:** `complete-mvp-cleanup`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -113,17 +113,17 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 ## Items:
 
-| Iteration                                            | Status  |
-| ---------------------------------------------------- | ------- |
-| Iteration: Remove Unused Dependencies                | `READY` |
-| Iteration: Normalize Scripts and Configs             | `READY` |
-| Iteration: Sweep Documentation Links and Assumptions | `READY` |
+| Iteration                                            | Status |
+| ---------------------------------------------------- | ------ |
+| Iteration: Remove Unused Dependencies                | `DONE` |
+| Iteration: Normalize Scripts and Configs             | `DONE` |
+| Iteration: Sweep Documentation Links and Assumptions | `DONE` |
 
 ### Iteration: Remove Unused Dependencies
 
 **Id:** `remove-unused-dependencies`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Remove every dependency with no import, config, script, or guide consumer, and stop shipping the dev-tools UI in the production root, without changing behaviour.
 
@@ -197,7 +197,7 @@ refactor(metro-one): Stop shipping dev-tools `DebugStyles` in the UI root.
 
 **Id:** `normalize-scripts-and-configs`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Give `start`/`preview` one composition path and align the app engine and Prettier-ignore config with the monorepo root, without renaming any turbo- or lefthook-referenced script.
 
@@ -248,7 +248,7 @@ configs(metro-one): Normalize app `start` script, engines, and Prettier ignores.
 
 **Id:** `sweep-documentation-links-and-assumptions`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make every guide path, README claim, and knowledge reference resolve to the current paths, scripts, and symbols, and record the sanctioned workarounds against the installed releases — documentation and comment only.
 
@@ -301,7 +301,7 @@ docs(metro-one): Fix stale guide paths, app README, and verification commands.
 
 ### Next
 
-Delegate the three `READY` iterations in dependency order: `remove-unused-dependencies`, then `normalize-scripts-and-configs`, then `sweep-documentation-links-and-assumptions`.
+Plan complete. Next: draft Plan: Update MVP Knowledge (Phase 4, final plan).
 
 ### Blockers
 

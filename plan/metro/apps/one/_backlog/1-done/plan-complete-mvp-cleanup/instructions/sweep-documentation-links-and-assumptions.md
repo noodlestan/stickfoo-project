@@ -4,7 +4,7 @@
 
 **Iteration Id:** `sweep-documentation-links-and-assumptions`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/instructions/sweep-documentation-links-and-assumptions__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/instructions/sweep-documentation-links-and-assumptions__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `sweep-documentation-links-and-assumptions`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ This iteration depends on iteration `normalize-scripts-and-configs` being comple
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/plan.md` — the plan being executed; read the Summary, iteration `sweep-documentation-links-and-assumptions`, its commit blueprint, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/plan.md` — the plan being executed; read the Summary, iteration `sweep-documentation-links-and-assumptions`, its commit blueprint, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -302,5 +302,5 @@ Execute from `$METRO`:
 - Verify the link check prints nothing: every relative markdown link in `$APP/knowledge/**` and both `_guide.md` files resolves, and backticked source paths in the edited files exist.
 - Verify the greps: no `conventions-npm-manifest`, `test:unit`, `AudioProof`, exact `--beats`, `standard-ui@0.0.11`, or `_roadmap/`/`_backlog/` paths in `$APP/README.md`; `--__beats` references unchanged; W8 references now read `@no-comply/standard-ui@0.0.13` in both locations.
 - Verify the `testing-and-mocking.md` count verdict is recorded: CI Test Files/Tests values vs. the claim, and either no edit (values matched) or only the bold numbers corrected.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-complete-mvp-cleanup/instructions/sweep-documentation-links-and-assumptions__report.md` with changed files, test evidence, link-check output, commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/instructions/sweep-documentation-links-and-assumptions__report.md` with changed files, test evidence, link-check output, commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.
