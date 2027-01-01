@@ -4,7 +4,7 @@
 
 **Iteration Id:** `record-application-decisions`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-update-flash-knowledge/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-update-flash-knowledge/instructions/record-application-decisions__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/instructions/record-application-decisions__report.md`.
 4. Generate the response and send it back to the delegator.
 5. Keep the response terse: done line, artefacts created/changed, commit hash. The full trail lives in the report file.
 
@@ -48,7 +48,7 @@ Create `$APP/knowledge/adr/application.md` recording stable application-level de
 
 ## Mandatory Reading
 
-- `$PROJECT/_backlog/3-now/plan-update-flash-knowledge/plan.md` — Summary, iteration `record-application-decisions`, Findings, Decisions.
+- `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md` — Summary, iteration `record-application-decisions`, Findings, Decisions.
 - `$APP/knowledge/adr/musical-service-layer.md` — ADR format and the audio-layer decisions to link (not duplicate).
 - `$APP/knowledge/adr/tonejs.md` and `$APP/knowledge/adr/dependencies.md` — existing ADR format and stack decisions to reference.
 - `$APP/knowledge/design/overview.md` and `$APP/knowledge/design/ux-mvp.md` — as updated by iteration 1; stay consistent with them.

@@ -4,7 +4,7 @@
 
 **Iteration Id:** `update-flash-design-docs`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-update-flash-knowledge/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-update-flash-knowledge/instructions/update-flash-design-docs__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/instructions/update-flash-design-docs__report.md`.
 4. Generate the response and send it back to the delegator.
 5. Keep the response terse: done line, artefacts created/changed, commit hash. The full trail lives in the report file.
 
@@ -48,7 +48,7 @@ Update `$APP/knowledge/design/overview.md`, `components.md`, and `ux-mvp.md` so 
 
 ## Mandatory Reading
 
-- `$PROJECT/_backlog/3-now/plan-update-flash-knowledge/plan.md` — Summary, iteration `update-flash-design-docs`, Findings, Decisions.
+- `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md` — Summary, iteration `update-flash-design-docs`, Findings, Decisions.
 - `$APP/knowledge/design/overview.md`, `$APP/knowledge/design/components.md`, `$APP/knowledge/design/ux-mvp.md` — the documents being updated.
 - `$APP/knowledge/design/musical-service-layer.md` and `$APP/knowledge/adr/musical-service-layer.md` — current audio-layer truth to link, not duplicate.
 - `$APP/src/app/screens/VisualizationScreen.tsx`, `$APP/src/app/flash/Flash.tsx`, `$APP/src/app/flash/BeatSpaces.tsx` (+ `.module.scss`), `$APP/src/app/settings/SettingsDialog.tsx`, `SettingsForm.tsx`, `SettingsTrigger.tsx` — screen/settings/Flash behaviour to record.

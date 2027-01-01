@@ -155,12 +155,12 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 ## Phases
 
-| Index | Name                 | Status    |
-| ----- | -------------------- | --------- |
-| #1    | Prototype baseline   | `DONE`    |
-| #2    | Metronome playback   | `DONE`    |
-| #3    | Flash MVP experience | `WORKING` |
-| #4    | MVP consolidation    | `DRAFT`   |
+| Index | Name                 | Status  |
+| ----- | -------------------- | ------- |
+| #1    | Prototype baseline   | `DONE`  |
+| #2    | Metronome playback   | `DONE`  |
+| #3    | Flash MVP experience | `DONE`  |
+| #4    | MVP consolidation    | `DRAFT` |
 
 ### Phase: 1 — Prototype baseline
 
@@ -192,7 +192,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 
 **Description:** Analyze the existing audio/UI proofs, deliver an audible and visible playback slice, then connect the playback services to the Flash visualisation, settings overlay, and About screen.
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Dependencies:**
 
@@ -242,7 +242,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Implement Start and Stop Controls `$PROJECT/_backlog/6-plan/plan-implement-start-and-stop-controls/plan.md`              | `DONE`  |
 | 3     | Plan: Implement Visualization About Button `$PROJECT/_backlog/6-plan/plan-implement-visualization-about-button/plan.md`        | `DONE`  |
 | 3     | Plan: Consolidate Flash Tests `$PROJECT/_backlog/1-done/plan-consolidate-flash-tests/plan.md`                                  | `DONE`  |
-| 3     | Plan: Update Flash Knowledge `$PROJECT/_backlog/3-now/plan-update-flash-knowledge/plan.md`                                     | `READY` |
+| 3     | Plan: Update Flash Knowledge `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md`                                    | `DONE`  |
 | 4     | Plan: Port Studio Service Layer `$PROJECT/_backlog/1-done/plan-port-studio-service-layer/plan.md`                              | `DONE`  |
 | 4     | Plan: Record MVP Decisions `$PROJECT/_backlog/6-plan/plan-record-mvp-decisions/plan.md`                                        | `DRAFT` |
 | 4     | Plan: Consolidate Application Architecture                                                                                     | `DRAFT` |
@@ -717,7 +717,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Plan: Update Flash Knowledge
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Purpose:** Capture the complete MVP screen and interaction model.
 
@@ -854,7 +854,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `READY` in `3-now` and approved for delegation.
+Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `DONE` — Phase 3 is complete. Next: refine Plan: Record MVP Decisions (Phase 4).
 
 ---
 

@@ -2,7 +2,7 @@
 
 **ID:** `update-flash-knowledge`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -109,16 +109,16 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 ## Items:
 
-| Iteration / Instructions                                                                 | Status  |
-| ---------------------------------------------------------------------------------------- | ------- |
-| Iteration: Update Flash Design Docs `./instructions/update-flash-design-docs.md`         | `READY` |
-| Iteration: Record Application Decisions `./instructions/record-application-decisions.md` | `READY` |
+| Iteration / Instructions                                                                 | Status |
+| ---------------------------------------------------------------------------------------- | ------ |
+| Iteration: Update Flash Design Docs `./instructions/update-flash-design-docs.md`         | `DONE` |
+| Iteration: Record Application Decisions `./instructions/record-application-decisions.md` | `DONE` |
 
 ### Iteration: Update Flash Design Docs
 
 **Id:** `update-flash-design-docs`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Align the three existing design documents with the delivered Flash/settings/service surface.
 
@@ -140,9 +140,9 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| -------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `update-flash-design-docs` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| -------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `update-flash-design-docs` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `0cb14a7` | `COMMITTED` |
 
 ##### Commit: `update-flash-design-docs`
 
@@ -166,7 +166,7 @@ docs(metro-one): Update Flash design knowledge for delivered MVP surface.
 
 **Id:** `record-application-decisions`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Create the application ADR capturing stable app-level decisions evidenced by the integrated implementation.
 
@@ -187,9 +187,9 @@ docs(metro-one): Update Flash design knowledge for delivered MVP surface.
 
 #### Commits:
 
-| ID                             | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------------------------ | ---------------------------------- | -------- | ----- | ---------- |
-| `record-application-decisions` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                             | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------------------ | ---------------------------------- | -------- | --------- | ----------- |
+| `record-application-decisions` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `322f269` | `COMMITTED` |
 
 ##### Commit: `record-application-decisions`
 
@@ -212,7 +212,7 @@ docs(metro-one): Record Metro One application decisions in ADR.
 
 ### Next
 
-Delegate `update-flash-design-docs`, then `record-application-decisions`.
+Plan complete. Next: refine Plan: Record MVP Decisions (Phase 4).
 
 ### Blockers
 
