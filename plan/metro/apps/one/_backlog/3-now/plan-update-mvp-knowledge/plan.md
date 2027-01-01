@@ -2,7 +2,7 @@
 
 **ID:** `update-mvp-knowledge`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -119,23 +119,25 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 ## Items:
 
-| Iteration                              | Status     |
-| -------------------------------------- | ---------- |
-| Iteration: Correct Design Knowledge    | `PLANNING` |
-| Iteration: Complete Decision Records   | `PLANNING` |
-| Iteration: Consolidate Knowledge Index | `PLANNING` |
+| Iteration / Instructions                                                               | Status  |
+| -------------------------------------------------------------------------------------- | ------- |
+| Iteration: Correct Design Knowledge `./instructions/correct-design-knowledge.md`       | `READY` |
+| Iteration: Complete Decision Records `./instructions/complete-decision-records.md`     | `READY` |
+| Iteration: Consolidate Knowledge Index `./instructions/consolidate-knowledge-index.md` | `READY` |
 
 ### Iteration: Correct Design Knowledge
 
 **Id:** `correct-design-knowledge`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Correct every design-document claim that drifted after the port and cleanup, without rewriting descriptions the audit verified as accurate.
 
 **Description:** The audit found the design set substantively accurate (UX ranges, samples, `--__beats`, service inventories, workarounds W1–W9 and debt D1–D6) but with localized stale claims: Phase 1 purposes in `design/overview.md` and `design/components.md`, a controls summary omitting the `Metro One` heading and start-failure alert, a coverage summary omitting the `src/**/types.ts` exclusion, a verification block omitting the normalized `preview`/`start` scripts and the lefthook/`peer:check` sequence, a non-existent `getDrawMock` helper name, removed skip listeners and slot-sampler compatibility in `design/musical-service-layer.md`, and a simplified lefthook claim plus a volatile exact test count in `design/testing-and-mocking.md`. Correct those sentences in place; `design/ux-mvp.md` and `design/workarounds-and-technical-debt.md` are verify-only in this iteration.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/correct-design-knowledge.md`
 
 **Changes:**
 
@@ -179,13 +181,15 @@ docs(metro-one): Correct design knowledge for the completed MVP.
 
 **Id:** `complete-decision-records`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Complete the thin stack and dependency ADRs from current manifest evidence, and stop the Tone.js ADR presenting superseded scheduling as current — without creating a new ADR.
 
 **Description:** `adr/stack.md` records only TypeScript and the undecided native wrapper, so the pointer from `adr/application.md` to it for stack detail dead-ends. `adr/dependencies.md` lists four still-adopted decisions but omits the router and solid-contexts runtime dependencies, the app/root tooling groups, the removed `vite-plugin-solid-svg` and `@no-comply/solid-dev-tools`, the D6 peer-mandated root dependencies, and the post-MVP tense of its extraction deferral. `adr/tonejs.md` already marks its scheduling paragraphs superseded in its status line, yet the body still asserts present-tense claims the port falsified (quarter-note repeat, readiness-gated sample fallback, tempo never written to Tone, timeline scheduling not Metro One behaviour). Complete `stack.md` and `dependencies.md` by package and role (exact versions stay in the manifests), annotate or replace those superseded sentences with pointers to the musical service layer ADR/design, define the opaque `signature-push inversion` phrase in `adr/musical-service-layer.md` using the D1 remedy language, and record the no-dev-tools shipment once in `adr/application.md`. No remaining stable decision lacks a home, so no new ADR file is created (see Decisions).
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/complete-decision-records.md`
 
 **Changes:**
 
@@ -228,13 +232,15 @@ adr(metro-one): Complete stack, dependency, and Tone.js decision records.
 
 **Id:** `consolidate-knowledge-index`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Make the knowledge landing pages a complete, accurate entry to the final MVP knowledge base, and close the inherited app-guide follow-up.
 
 **Description:** `knowledge/index.md` lists 11 of the 13 knowledge documents — `knowledge/overview.md` is unindexed — and repeats the Phase 1 purpose strings corrected in the first iteration. `knowledge/overview.md` itself omits the musical-service-layer and application ADRs from its ADR homes and gives the wrong planning path (`metro/apps/one/` instead of `plan/metro/apps/one/` in the stickfoo-project repository, per `artDependencies` in `$APP/package.json`). `$APP/_guide.md` (21 lines: layout, conventions, planning only) is missing the Recommended Reading, Workflow, Setup, and Verification sections that Plan: Complete MVP Cleanup explicitly deferred to this plan. Consolidate all three landing artefacts last, after the documents they describe are final, and run the closing link/path/Prettier/CI verification pass.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/consolidate-knowledge-index.md`
 
 **Changes:**
 
@@ -276,7 +282,7 @@ docs(metro-one): Consolidate knowledge index and app guide.
 
 ### Next
 
-Write self-contained instructions for Iteration: Correct Design Knowledge `correct-design-knowledge`, then delegate the `PLANNING` iterations in order.
+Delegate Iteration: Correct Design Knowledge `correct-design-knowledge`, then the remaining `READY` iterations in dependency order (`complete-decision-records`, then `consolidate-knowledge-index`).
 
 ### Blockers
 

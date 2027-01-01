@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Draft + refine Plan: Update MVP Knowledge (final Phase 4 plan, outline in milestone) — final consolidation pass over the knowledge base, then delegate and close the milestone.
+- Delegate `update-mvp-knowledge` iterations (`READY` in `3-now`, final plan) — correct design docs, complete ADRs, consolidate index/guide; completion closes the milestone.
 
 ## PENDING
 
