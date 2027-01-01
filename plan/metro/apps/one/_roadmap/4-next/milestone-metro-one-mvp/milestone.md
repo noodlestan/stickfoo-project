@@ -249,7 +249,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 4     | Plan: Refactor MVP Structure `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md`                                    | `DONE`  |
 | 4     | Plan: Consolidate MVP Test Coverage `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md`                      | `DONE`  |
 | 4     | Plan: Complete MVP Cleanup `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/plan.md`                                        | `DONE`  |
-| 4     | Plan: Update MVP Knowledge                                                                                                     | `DRAFT` |
+| 4     | Plan: Update MVP Knowledge `$PROJECT/_backlog/6-plan/plan-update-mvp-knowledge/plan.md`                                        | `DRAFT` |
 
 Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are captured under `$PROJECT/_backlog/`. The remaining Phase 3 and Phase 4 items are milestone outlines; the audible-proof plan is drafted separately.
 
