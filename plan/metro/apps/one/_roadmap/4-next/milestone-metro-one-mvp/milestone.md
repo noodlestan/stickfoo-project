@@ -245,7 +245,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Update Flash Knowledge `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md`                                    | `DONE`  |
 | 4     | Plan: Port Studio Service Layer `$PROJECT/_backlog/1-done/plan-port-studio-service-layer/plan.md`                              | `DONE`  |
 | 4     | Plan: Record MVP Decisions `$PROJECT/_backlog/1-done/plan-record-mvp-decisions/plan.md`                                        | `DONE`  |
-| 4     | Plan: Consolidate Application Architecture                                                                                     | `DRAFT` |
+| 4     | Plan: Consolidate Application Architecture `$PROJECT/_backlog/6-plan/plan-consolidate-application-architecture/plan.md`        | `DRAFT` |
 | 4     | Plan: Refactor MVP Structure                                                                                                   | `DRAFT` |
 | 4     | Plan: Consolidate MVP Test Coverage                                                                                            | `DRAFT` |
 | 4     | Plan: Complete MVP Cleanup                                                                                                     | `DRAFT` |
@@ -751,7 +751,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 - None.
 
-### Plan: Consolidate Application Architecture
+### Plan: Consolidate Application Architecture `$PROJECT/_backlog/6-plan/plan-consolidate-application-architecture/plan.md`
 
 **Status:** `DRAFT`
 
@@ -788,7 +788,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 **Dependencies:**
 
-- Plan: Consolidate Application Architecture.
+- Plan: Consolidate Application Architecture `$PROJECT/_backlog/6-plan/plan-consolidate-application-architecture/plan.md` .
 
 ### Plan: Consolidate MVP Test Coverage
 
@@ -854,7 +854,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `DONE` — Phase 3 is complete. Plan: Record MVP Decisions is `DONE`. Next: draft and refine Plan: Consolidate Application Architecture (Phase 4).
+Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Plan: Consolidate Flash Tests is `DONE`. Plan: Update Flash Knowledge is `DONE` — Phase 3 is complete. Plan: Record MVP Decisions is `DONE`. Next: draft and refine Plan: Consolidate Application Architecture `$PROJECT/_backlog/6-plan/plan-consolidate-application-architecture/plan.md` (Phase 4).
 
 ---
 
