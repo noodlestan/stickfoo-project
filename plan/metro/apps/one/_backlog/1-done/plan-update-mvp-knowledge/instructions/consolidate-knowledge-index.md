@@ -4,7 +4,7 @@
 
 **Iteration Id:** `consolidate-knowledge-index`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/plan.md`
 
 ## Before you Start
 
@@ -22,7 +22,7 @@ RULE: Docs only. Do not edit code, manifests, or configs in `$METRO`, and do not
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/instructions/consolidate-knowledge-index__report.md`. No separate delegation record is created. The report file lives in the planning repository and is NOT part of the `$METRO` commit.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/instructions/consolidate-knowledge-index__report.md`. No separate delegation record is created. The report file lives in the planning repository and is NOT part of the `$METRO` commit.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `consolidate-knowledge-index`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -53,7 +53,7 @@ Make the knowledge landing pages a complete, accurate entry to the final MVP kno
 
 ## Mandatory Reading
 
-- `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/plan.md` — Summary, iteration `consolidate-knowledge-index` (Changes and commit blueprint), Findings (audit bullets for the landing pages and `$APP/_guide.md`), Decisions (inherited `$APP/_guide.md` completion).
+- `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/plan.md` — Summary, iteration `consolidate-knowledge-index` (Changes and commit blueprint), Findings (audit bullets for the landing pages and `$APP/_guide.md`), Decisions (inherited `$APP/_guide.md` completion).
 - `$APP/knowledge/index.md` and `$APP/knowledge/overview.md` — the landing pages being consolidated.
 - `$APP/knowledge/design/overview.md` and `$APP/knowledge/design/components.md` — corrected purpose strings the index must repeat.
 - `$APP/_guide.md` — the package guide being completed (keep its **Conventions** and **Planning** sections and `../../` paths unchanged).

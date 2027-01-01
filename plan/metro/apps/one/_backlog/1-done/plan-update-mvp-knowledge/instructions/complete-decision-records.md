@@ -4,7 +4,7 @@
 
 **Iteration Id:** `complete-decision-records`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/plan.md`
 
 ## Before you Start
 
@@ -22,7 +22,7 @@ RULE: Docs only. Do not edit code, manifests, or configs in `$METRO`, and do not
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/instructions/complete-decision-records__report.md`. No separate delegation record is created. The report file lives in the planning repository and is NOT part of the `$METRO` commit.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/instructions/complete-decision-records__report.md`. No separate delegation record is created. The report file lives in the planning repository and is NOT part of the `$METRO` commit.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `complete-decision-records`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -53,7 +53,7 @@ Complete the thin stack and dependency ADRs from current manifest evidence, and 
 
 ## Mandatory Reading
 
-- `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/plan.md` — Summary, iteration `complete-decision-records` (Changes and commit blueprint), Findings (audit bullets for the five ADRs and the manifests), Decisions (no new ADR; package-and-role completion without version pins).
+- `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/plan.md` — Summary, iteration `complete-decision-records` (Changes and commit blueprint), Findings (audit bullets for the five ADRs and the manifests), Decisions (no new ADR; package-and-role completion without version pins).
 - `$APP/knowledge/adr/stack.md`, `$APP/knowledge/adr/dependencies.md`, `$APP/knowledge/adr/tonejs.md`, `$APP/knowledge/adr/musical-service-layer.md`, `$APP/knowledge/adr/application.md` — the decision records being completed.
 - `$APP/knowledge/design/musical-service-layer.md` and `$APP/knowledge/design/workarounds-and-technical-debt.md` — current scheduling authority; D1 remedy terms and D6 peer-mandated dependencies.
 - `$APP/package.json` — runtime and app dev dependency groups; Node engine alignment.

@@ -4,7 +4,7 @@
 
 **Iteration Id:** `correct-design-knowledge`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/plan.md`
 
 ## Before you Start
 
@@ -22,7 +22,7 @@ RULE: Docs only. Do not edit code, manifests, or configs in `$METRO`, and do not
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/instructions/correct-design-knowledge__report.md`. No separate delegation record is created. The report file lives in the planning repository and is NOT part of the `$METRO` commit.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/instructions/correct-design-knowledge__report.md`. No separate delegation record is created. The report file lives in the planning repository and is NOT part of the `$METRO` commit.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `correct-design-knowledge`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -53,7 +53,7 @@ Correct every design-document claim that drifted after the port and cleanup, wit
 
 ## Mandatory Reading
 
-- `$PROJECT/_backlog/3-now/plan-update-mvp-knowledge/plan.md` — Summary, iteration `correct-design-knowledge` (Changes and commit blueprint), Findings, Decisions.
+- `$PROJECT/_backlog/1-done/plan-update-mvp-knowledge/plan.md` — Summary, iteration `correct-design-knowledge` (Changes and commit blueprint), Findings, Decisions.
 - `$APP/knowledge/design/overview.md`, `$APP/knowledge/design/components.md`, `$APP/knowledge/design/musical-service-layer.md`, `$APP/knowledge/design/testing-and-mocking.md` — the documents being corrected.
 - `$APP/knowledge/design/ux-mvp.md` and `$APP/knowledge/design/workarounds-and-technical-debt.md` — verify-only in this iteration (Step 6); read them so you can re-grep their claims.
 - `$APP/src/providers/UIRoot/UIRootProvider.tsx` and `$APP/src/styles/layers.css` — provider composition evidence (no dev-tools UI ships).

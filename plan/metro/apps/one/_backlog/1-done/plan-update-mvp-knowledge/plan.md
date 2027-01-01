@@ -2,7 +2,7 @@
 
 **ID:** `update-mvp-knowledge`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -75,7 +75,7 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 ## Upstream Work
 
-- Milestone: Metro One MVP — `$PROJECT/_roadmap/4-next/milestone-metro-one-mvp/milestone.md`
+- Milestone: Metro One MVP — `$PROJECT/_roadmap/1-done/milestone-metro-one-mvp/milestone.md`
 - Plan: Complete MVP Cleanup (DONE) — `$PROJECT/_backlog/1-done/plan-complete-mvp-cleanup/plan.md`
 - Plan: Update Flash Knowledge (DONE) — `$PROJECT/_backlog/1-done/plan-update-flash-knowledge/plan.md`
 
@@ -119,17 +119,17 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 ## Items:
 
-| Iteration / Instructions                                                               | Status  |
-| -------------------------------------------------------------------------------------- | ------- |
-| Iteration: Correct Design Knowledge `./instructions/correct-design-knowledge.md`       | `READY` |
-| Iteration: Complete Decision Records `./instructions/complete-decision-records.md`     | `READY` |
-| Iteration: Consolidate Knowledge Index `./instructions/consolidate-knowledge-index.md` | `READY` |
+| Iteration / Instructions                                                               | Status |
+| -------------------------------------------------------------------------------------- | ------ |
+| Iteration: Correct Design Knowledge `./instructions/correct-design-knowledge.md`       | `DONE` |
+| Iteration: Complete Decision Records `./instructions/complete-decision-records.md`     | `DONE` |
+| Iteration: Consolidate Knowledge Index `./instructions/consolidate-knowledge-index.md` | `DONE` |
 
 ### Iteration: Correct Design Knowledge
 
 **Id:** `correct-design-knowledge`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Correct every design-document claim that drifted after the port and cleanup, without rewriting descriptions the audit verified as accurate.
 
@@ -181,7 +181,7 @@ docs(metro-one): Correct design knowledge for the completed MVP.
 
 **Id:** `complete-decision-records`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Complete the thin stack and dependency ADRs from current manifest evidence, and stop the Tone.js ADR presenting superseded scheduling as current — without creating a new ADR.
 
@@ -232,7 +232,7 @@ adr(metro-one): Complete stack, dependency, and Tone.js decision records.
 
 **Id:** `consolidate-knowledge-index`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the knowledge landing pages a complete, accurate entry to the final MVP knowledge base, and close the inherited app-guide follow-up.
 
@@ -282,7 +282,7 @@ docs(metro-one): Consolidate knowledge index and app guide.
 
 ### Next
 
-Delegate Iteration: Correct Design Knowledge `correct-design-knowledge`, then the remaining `READY` iterations in dependency order (`complete-decision-records`, then `consolidate-knowledge-index`).
+Plan complete. Milestone close-out follows in the owning milestone.
 
 ### Blockers
 

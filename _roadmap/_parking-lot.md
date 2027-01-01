@@ -4,13 +4,13 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## Ongoing
 
-- **Metro One MVP** — Phases 1–3 complete (Flash, settings overlay, service-layer port, test consolidation, Flash knowledge all `DONE`); Phase 4 in progress (MVP decisions recorded, architecture consolidated; next: MVP structure refactor) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
+- **Stickfoo Project roadmap** — coordinator milestone continues; Metro One MVP milestone is complete (`DONE` in `1-done`), next application milestone to be created (prototype) [Milestone: Stickfoo Project](3-now/milestone-one/milestone.md)
 
 ---
 
 ## ACTIONABLE
 
-- Delegate `update-mvp-knowledge` iterations (`READY` in `3-now`, final plan) — correct design docs, complete ADRs, consolidate index/guide; completion closes the milestone.
+- Create the separate prototype milestone (carried from the completed MVP milestone follow-ups) under the root roadmap.
 
 ## PENDING
 
