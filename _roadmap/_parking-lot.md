@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Draft + refine Plan: Refactor MVP Structure (Phase 4, outline in milestone) — remove prototype/dead structure without behaviour change, then delegate.
+- Delegate `refactor-mvp-structure` iterations (`READY` in `3-now`) — remove dead surface and rename the SCSS property without behaviour change.
 
 ## PENDING
 
