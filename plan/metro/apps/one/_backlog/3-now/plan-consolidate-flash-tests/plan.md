@@ -109,10 +109,10 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Knowledge
 
-- Design: UX MVP — `$PROJECT/knowledge/design/ux-mvp.md`
-- Design: Metro One Components — `$PROJECT/knowledge/design/components.md`
-- Design: Metro One Application Structure — `$PROJECT/knowledge/design/overview.md`
-- ADR: Metro One Tone.js Playback Services — `$PROJECT/knowledge/adr/tonejs.md`
+- Design: UX MVP — `$APP/knowledge/design/ux-mvp.md`
+- Design: Metro One Components — `$APP/knowledge/design/components.md`
+- Design: Metro One Application Structure — `$APP/knowledge/design/overview.md`
+- ADR: Metro One Tone.js Playback Services — `$APP/knowledge/adr/tonejs.md`
 - Guide: Stickfoo Metro — `$METRO/_guide.md`
 - Guide: Metro One — `$APP/_guide.md`
 - Conventions: TypeScript Testing — `$METRO/node_modules/@noodlestan/conventions-typescript-testing/art/index.md`
@@ -165,10 +165,10 @@ Before starting:
 
 Steps:
 
-1. Render each case into a container element created by the test and query within that container; remove `document.body`-wide queries and per-case `innerHTML` resets.
-2. Split the count/numbering coverage into one case per configured measure: 4/4, an odd numerator (3), and the 12-beat maximum. Each case asserts one list item per beat and the 1-based numbers.
-3. Split the state mapping into explicit first-beat, middle-beat, last-beat, and default-current-beat cases.
-4. Keep the custom-property case scoped to the rendered list and assert the list's accessible name.
+1. Render each case into a container element created by the test (appended to `document.body` as the mount point, removed on cleanup) and query within that container; remove `document.body`-wide queries and per-case `innerHTML` resets.
+2. Ensure the count/numbering coverage is one case per configured measure: 4/4, an odd numerator (3), and the 12-beat maximum. Each case asserts one list item per beat and the 1-based numbers. These cases already exist as separate cases; keep that split and re-scope their queries per step 1 instead of merging or duplicating them.
+3. Ensure the state mapping is covered by explicit first-beat, middle-beat, last-beat, and default-current-beat cases (also already separate; keep and re-scope them).
+4. Keep the custom-property case scoped to the rendered list and assert the list's accessible name (the rendered `ol` carries `aria-label="Beats"`, queried within the case container).
 5. From `$APP`, run `npm run test -- src/app/flash/BeatSpaces.test.tsx` and confirm every case passes.
 
 After executing:
@@ -222,7 +222,7 @@ test(flash): Consolidate beat-space rendering coverage.
 - Scope beat-state queries to the `[data-flash-beat-spaces]` region instead of `document.body`.
 - Split the combined integration test into separate advancement, Stop reset, and restart cases.
 - Fold the existing Stop case's assertions into the Stop-reset case and remove the duplicate test.
-- Preserve the Tone-startup failure case, the sample-trigger case, and the screen-structure case.
+- Preserve the Tone-startup failure case, the sample-trigger case, the screen-structure case, and the two existing signature-application cases (stopped: the sounding store updates immediately; playing: Flash keeps the old count until `loopStart` fires).
 - Do not change `$APP/src` production source.
 
 **Instructions:**
@@ -235,21 +235,22 @@ Execute the Changes above in `$APP` (inside `$METRO`); do not move this plan or 
 
 - Guide: Stickfoo Metro — `$METRO/_guide.md`
 - Guide: Metro One — `$APP/_guide.md`
-- Design: UX MVP — `$PROJECT/knowledge/design/ux-mvp.md`
+- Design: UX MVP — `$APP/knowledge/design/ux-mvp.md`
 
 Before starting:
 
 - Confirm `$APP/src/app/screens/VisualizationScreen.test.tsx` and its helpers are green before changing them.
+- Preserve the existing `vi.mock('tone', ...)` wiring when extracting any setup helper: `getDraw: () => drawMock` and `getTransport: () => transportMock` (from `$APP/src/test/helpers/transport/transportMock.ts`, with `scheduledRepeats` from `$APP/src/test/helpers/transport/scheduledRepeats.ts`). The ported Transport service calls `getDraw().schedule(...)` (`drawMock` executes the callback immediately) and `transport.getTicksAtTime(...)`.
 - From `$METRO`, run `npm ci` if dependencies are not installed.
 - Do not change production source, dependencies, or lockfiles.
 
 Steps:
 
-1. Extract a per-case setup helper that installs the browser stubs, sets the `/` location, renders `App`, flushes startup, starts the metronome, and returns the disposal and restore handles.
+1. Extract per-case setup helper(s) that install the browser stubs, set the `/` location, render `App`, flush startup, and return the disposal and restore handles; start the metronome only in cases that play (the Tone-startup-failure, screen-structure, and pre-Start signature cases must not be forced through a started variant). Preserve the existing per-case sampler handling (`findSamplerBySource(...).options.onload()` before/with the started cases that assert samples) and the `beforeEach`/`afterEach` transport-mock and service resets.
 2. Scope the beat-state query helper to `[data-flash-beat-spaces] li`.
-3. Split the combined test into three cases: scheduled callbacks advance the beat states; Stop resets to beat one and keeps the spaces rendered; restart schedules exactly one new beat and advances again.
+3. Split the combined test into three cases — advancement, Stop reset, and restart — driving ticks the current way: set `transportMock.position` (e.g. `'100:0:0'`, then `'101:0:0'`) and then invoke the latest `'4n'` callback collected in `scheduledRepeats` with a scheduled-seconds number (e.g. `1.25`, `1.5`). The mock's `getTicksAtTime` ignores its argument and derives ticks from `position` (or from `transportTicksMock.value` when set), so set position/ticks before invoking; do not pass a position/tick object as the callback argument. Restart reuses the single `'4n'` repeat (the `'4n'` repeat count stays `1`; no new repeat is scheduled) and advances again the same way.
 4. Fold the assertions of the existing Stop test into the Stop-reset case and delete the now-duplicated test.
-5. Keep the Tone-startup failure, sample-trigger, and screen-structure cases unchanged in intent.
+5. Keep the Tone-startup failure, sample-trigger, and screen-structure cases unchanged in intent, and keep the two signature-application cases unchanged in intent: the stopped case pushes the sounding signature immediately, and the playing case keeps the old beat count while driving `'32n'` refresh repeats until the `loopStart` handlers in `transportHandlers.loopStart` are invoked with Tone-style `(tickTime, transportSeconds)` arguments (e.g. `handler(1, 60)`) after setting `transportMock.position`.
 6. From `$APP`, run `npm run test -- src/app/screens/VisualizationScreen.test.tsx` and confirm every case passes.
 
 After executing:
@@ -301,7 +302,7 @@ test(flash): Split playback synchronisation coverage per behaviour.
 **Changes:**
 
 - Extend `$APP/src/app/settings/SettingsForm.test.tsx` for BPM and time-signature application, invalid values ignored, and service defaults reset between cases.
-- Extend `$APP/src/app/screens/VisualizationScreen.test.tsx` with an open → edit → apply → close case: applying a signature numerator re-renders the matching number of beat spaces, and applying a BPM reaches `tempoService.bpm()`.
+- Extend `$APP/src/app/screens/VisualizationScreen.test.tsx` with an open → edit → apply → close case while stopped: applying a signature numerator pushes the sounding signature immediately and re-renders the matching number of beat spaces (while playing it would only apply at the next `loopStart`, already covered by the existing signature cases in that file), and applying a BPM reaches `tempoService.bpm()`.
 - Keep the app-level Settings open/close case in `$APP/src/app.test.tsx` as the route-level smoke check; do not duplicate the form cases there.
 
 **Dependencies:**
@@ -329,7 +330,7 @@ test(settings): Consolidate settings overlay coverage.
 
 - `$APP` lint, type-check, unit tests, and build pass.
 - BPM and time-signature edits reach the owning services; invalid values are ignored.
-- Applying a signature numerator re-renders the matching beat-space count.
+- Applying a signature numerator while stopped re-renders the matching beat-space count (the sounding signature is pushed immediately; while playing it applies only at the next `loopStart`).
 - The route-level Settings open/close case still passes.
 - No production source changes; the worker creates exactly this one commit in `$METRO`, does not push, and reports the hash and evidence.
 
@@ -367,6 +368,7 @@ Execute the Changes above in `$APP` (inside `$METRO`); do not move this plan or 
 Before starting:
 
 - Confirm `$APP/src/app.test.tsx` is green before changing it.
+- Preserve the existing `vi.mock('tone', ...)` wiring (`getDraw: () => drawMock`, `getTransport: () => transportMock`, plus the Sampler/context doubles) when extracting any per-case setup; the ported services call `getDraw().schedule(...)`.
 - Confirm `implement-metronome-settings-overlay` is `DONE`; its iterations edit the Settings assertions in the same `$APP/src/app.test.tsx`. If it is not, REPORT A BLOCKER and stop.
 - From `$METRO`, run `npm ci` if dependencies are not installed.
 - Do not change production source, dependencies, or lockfiles.
@@ -464,7 +466,7 @@ Delegate `consolidate-beat-space-coverage` and `split-flash-playback-coverage`, 
 
 ### Knowledge to Update
 
-- Update `$PROJECT/knowledge/design/overview.md` or `$PROJECT/knowledge/design/components.md` only if test consolidation reveals a stable naming/ownership clarification worth recording.
+- Update `$APP/knowledge/design/overview.md` or `$APP/knowledge/design/components.md` only if test consolidation reveals a stable naming/ownership clarification worth recording.
 
 ### Follow Ups
 

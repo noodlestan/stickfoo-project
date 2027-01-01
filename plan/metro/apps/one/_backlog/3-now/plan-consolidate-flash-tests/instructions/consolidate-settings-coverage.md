@@ -52,10 +52,10 @@ Consolidate the Settings overlay coverage so edited BPM and time-signature value
 
 ::READ `$METRO/node_modules/@noodlestan/conventions-typescript-testing/art/index.md` (Conventions) — Test naming, structure, mocking, and style rules.
 
-- Design: UX MVP — `$PROJECT/knowledge/design/ux-mvp.md`
-- Design: Metro One Components — `$PROJECT/knowledge/design/components.md`
-- Design: Metro One Application Structure — `$PROJECT/knowledge/design/overview.md`
-- ADR: Metro One Tone.js Playback Services — `$PROJECT/knowledge/adr/tonejs.md`
+- Design: UX MVP — `$APP/knowledge/design/ux-mvp.md`
+- Design: Metro One Components — `$APP/knowledge/design/components.md`
+- Design: Metro One Application Structure — `$APP/knowledge/design/overview.md`
+- ADR: Metro One Tone.js Playback Services — `$APP/knowledge/adr/tonejs.md`
 - Guide: Stickfoo Metro — `$METRO/_guide.md`
 - Guide: Metro One — `$APP/_guide.md`
 - Plan: Implement Metronome Settings Overlay — `$PROJECT/_backlog/1-done/plan-implement-metronome-settings-overlay/plan.md`
@@ -87,33 +87,36 @@ Consolidate the Settings overlay coverage so edited BPM and time-signature value
 
 Inspect `$APP/src/app/settings/SettingsForm.tsx` and `$APP/src/app/settings/SettingsForm.test.tsx` as delivered. Keep the existing cases and add only the missing coverage:
 
-- Rendering reflects the current service values: `tempoService.bpm()`, `signatureService.num()`, and `signatureService.div()`.
+- Rendering reflects the current values: `tempoService.bpm()`, and the configured signature for `DEFAULT_PART_ID` (the `songPartsService` part signature, `num`/`div`) that `SettingsForm` displays. While stopped, the sounding `signatureService.num()`/`div()` match the configured signature.
 - Applying a valid BPM updates `tempoService.bpm()`; out-of-range BPM is clamped by the service; empty and non-finite input are ignored.
-- Applying a valid numerator updates `signatureService.num()`; unsupported numerators are rejected.
-- Selecting a supported beat unit updates `signatureService.div()`; unsupported values are ignored.
-- Reset the Tempo and Signature services to their defaults (`DEFAULT_BPM`, `DEFAULT_SIG_NUM`, `DEFAULT_SIG_DIV`) in an `afterEach` hook so cases stay independent.
+- Applying a valid numerator while stopped updates the configured signature and pushes the sounding signature immediately (`signatureService.num()` changes). While playing it updates only the configured signature; the sounding signature stays unchanged until the next `loopStart` (the existing playing case covers this — do not assert an immediate sounding change while playing). Unsupported numerators are rejected, leaving the configured signature unchanged.
+- Selecting a supported beat unit while stopped similarly updates the configured signature and `signatureService.div()` immediately; while playing it updates only the configured signature. Unsupported values are ignored.
+- Reset state in an `afterEach` hook so cases stay independent: `transportService.stop()` (if a case started it), `tempoService.setBpm(DEFAULT_BPM)`, `songService.updatePartSignature(DEFAULT_PART_ID, { num: DEFAULT_SIG_NUM, div: DEFAULT_SIG_DIV })`, and `signatureService.setSignature({ num: DEFAULT_SIG_NUM, div: DEFAULT_SIG_DIV })`.
 
 Rules:
 
 - Reuse the file's existing render and input helpers; extract a helper rather than duplicating event boilerplate.
-- Use the same input event the component listens to (`onValueChange` / `onChange` as delivered). Adjust only if the actual Standard UI events differ; keep equivalent coverage.
+- Drive the controls with the same native events the existing cases use: for the NumberInput fields (`Tempo (BPM)`, `Beats per measure`) set `input.value` and dispatch `new Event('input', { bubbles: true })` (the existing `setValue` helper; the component maps this to its `onValueChange` handlers); for the `Beat unit` Select set `select.value` and dispatch `new Event('change', { bubbles: true })`.
+- Preserve the file's existing `vi.mock('tone', ...)` wiring (`getDraw: () => drawMock`, `getTransport: () => mockedTransport` from `$APP/src/test/helpers/transport/transportMock.ts`); the ported services call `getDraw().schedule(...)`.
 - Do not change `SettingsForm.tsx` or any other production file.
 
 ### Step `2 / 4` — Cover Settings open → edit → apply → close from the Visualization screen
 
-Extend `$APP/src/app/screens/VisualizationScreen.test.tsx` with one focused case, following its existing render, stub, and cleanup pattern:
+Extend `$APP/src/app/screens/VisualizationScreen.test.tsx` with one focused case, following its existing render, stub, and cleanup pattern. The metronome stays stopped throughout this case (do not press Start before editing): while stopped, `SettingsForm` pushes the sounding signature immediately (`signatureService.setSignature(...)` when the transport is not playing), so the Flash beat spaces update without invoking any tick or `loopStart` callback.
 
 1. Render `App` at `/` and wait for startup to settle.
 2. Open Settings through the accessible Settings trigger and confirm the dialog with the three fields is shown.
-3. Change the beats-per-measure field to `3` and confirm the Flash beat-space region renders 3 list items.
-4. Change the BPM field to a valid value and confirm `tempoService.bpm()` reflects it.
+3. Change the beats-per-measure field (`Beats per measure`) to `3` using the same native `input` event dispatch as `SettingsForm.test.tsx` (`input.value = '3'`, then `new Event('input', { bubbles: true })`), flush, and confirm `signatureService.num()` is `3` and the Flash beat-space region renders 3 list items.
+4. Change the BPM field (`Tempo (BPM)`) to a valid value the same way and confirm `tempoService.bpm()` reflects it.
 5. Close the dialog and confirm it is removed while the Visualization landmark remains.
-6. Reset the Tempo and Signature services to their defaults in cleanup.
+6. Reset state in cleanup: `tempoService.setBpm(DEFAULT_BPM)`, `songService.updatePartSignature(DEFAULT_PART_ID, { num: DEFAULT_SIG_NUM, div: DEFAULT_SIG_DIV })`, and `signatureService.setSignature({ num: DEFAULT_SIG_NUM, div: DEFAULT_SIG_DIV })`.
 
 Rules:
 
 - Query the dialog, trigger, and fields through their labels or accessible names, not by tag/text filtering.
 - Do not duplicate the form-level cases here; assert only the screen-level wiring (dialog ↔ form ↔ services ↔ beat spaces).
+- Preserve the file's existing signature-application cases unchanged (they call the services directly: stopped-immediate, and playing-queued-until-`loopStart` driving `'32n'` refresh repeats from `scheduledRepeats` and invoking `transportHandlers.loopStart` handlers with `(tickTime, transportSeconds)` arguments after setting `transportMock.position`). This dialog case does not replace them and must not assert an immediate sounding change while playing.
+- Preserve the file's `vi.mock('tone', ...)` wiring (`getDraw: () => drawMock`, `getTransport: () => transportMock`); the ported Transport service calls `getDraw().schedule(...)` and `transport.getTicksAtTime(...)` (whose mock ignores its argument and derives ticks from `transportMock.position` or `transportTicksMock.value`, so set position/ticks before invoking any repeat callback with scheduled-seconds arguments).
 - Do not change `VisualizationScreen.tsx` or any other production file.
 
 ### Step `3 / 4` — Run the focused and full verification
@@ -158,7 +161,7 @@ Execute the commit in `$METRO` on the current branch after the checks in Final V
 
 - Verify that the commit was executed and not pushed, according to the `NOPUSH` policy.
 - Verify that BPM and time-signature edits reach the owning services and that invalid values are ignored.
-- Verify that applying a signature numerator re-renders the matching beat-space count.
+- Verify that applying a signature numerator while stopped re-renders the matching beat-space count (sounding signature pushed immediately; while playing it applies only at the next `loopStart`).
 - Verify that the route-level Settings open/close case in `$APP/src/app.test.tsx` still passes unchanged.
 - Verify that no production source, dependency, or lockfile changed.
 - From `$APP`, run `npm run ci` (lint, type-check, unit tests, build) and confirm it passes.

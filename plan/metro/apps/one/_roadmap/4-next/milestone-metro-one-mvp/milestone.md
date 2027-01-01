@@ -241,7 +241,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Implement Metronome Settings Overlay `$PROJECT/_backlog/1-done/plan-implement-metronome-settings-overlay/plan.md`        | `DONE`  |
 | 3     | Plan: Implement Start and Stop Controls `$PROJECT/_backlog/6-plan/plan-implement-start-and-stop-controls/plan.md`              | `DONE`  |
 | 3     | Plan: Implement Visualization About Button `$PROJECT/_backlog/6-plan/plan-implement-visualization-about-button/plan.md`        | `DONE`  |
-| 3     | Plan: Consolidate Flash Tests `$PROJECT/_backlog/5-refine/plan-consolidate-flash-tests/plan.md`                                | `READY` |
+| 3     | Plan: Consolidate Flash Tests `$PROJECT/_backlog/3-now/plan-consolidate-flash-tests/plan.md`                                   | `READY` |
 | 3     | Plan: Update Flash Knowledge `$PROJECT/_backlog/6-plan/plan-update-flash-knowledge/plan.md`                                    | `DRAFT` |
 | 4     | Plan: Port Studio Service Layer `$PROJECT/_backlog/1-done/plan-port-studio-service-layer/plan.md`                              | `DONE`  |
 | 4     | Plan: Record MVP Decisions `$PROJECT/_backlog/6-plan/plan-record-mvp-decisions/plan.md`                                        | `DRAFT` |
