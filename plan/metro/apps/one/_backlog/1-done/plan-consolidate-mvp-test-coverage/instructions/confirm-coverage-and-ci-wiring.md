@@ -4,7 +4,7 @@
 
 **Iteration Id:** `confirm-coverage-and-ci-wiring`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/instructions/confirm-coverage-and-ci-wiring__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/instructions/confirm-coverage-and-ci-wiring__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `confirm-coverage-and-ci-wiring`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -57,7 +57,7 @@ This is iteration 3 of 3 in **Consolidate MVP Test Coverage**; it depends on ite
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/plan.md` — read the Summary, iteration `confirm-coverage-and-ci-wiring`, both commit blueprints and their green-state conditions, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md` — read the Summary, iteration `confirm-coverage-and-ci-wiring`, both commit blueprints and their green-state conditions, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -293,5 +293,5 @@ From `$METRO`:
 - Verify `$APP` `npm run ci` passes after each commit (same 191-test count), the coverage report contains no `types.ts` rows while barrel `index.ts` (`CurrentMeasure/index.ts`) and `deferDetachedDialogShow.ts` rows remain, and no thresholds are configured.
 - Verify root `$METRO` `npm run ci` passes with Turbo reporting the single `@stickfoo/metro-one` package successful, and that `$METRO/package.json`, `$METRO/turbo.json`, and `$METRO/lefthook.yml` were verified but not edited.
 - Verify `$APP/knowledge/design/testing-and-mocking.md` no longer describes per-suite local drivers as the shape, its include/exclude and no-thresholds statements match `vite.config.ts` after commit 1, and its Contract Pins / Known Fidelity Limits sections are unchanged.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/instructions/confirm-coverage-and-ci-wiring__report.md` with both commits' evidence and hashes, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/instructions/confirm-coverage-and-ci-wiring__report.md` with both commits' evidence and hashes, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.

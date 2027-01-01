@@ -4,7 +4,7 @@
 
 **Iteration Id:** `extract-shared-test-helpers`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/instructions/extract-shared-test-helpers__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/instructions/extract-shared-test-helpers__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `extract-shared-test-helpers`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ The doubles themselves are already shared (`transportMock`, `scheduledRepeats`, 
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/plan.md` — read the Summary, iteration `extract-shared-test-helpers`, its commit blueprint and green-state conditions, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md` — read the Summary, iteration `extract-shared-test-helpers`, its commit blueprint and green-state conditions, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -581,5 +581,5 @@ Execute from `$METRO`:
 - Verify that exactly one local commit was created in `$METRO` on branch `main` with the exact blueprint message, and that nothing was pushed (`NOPUSH`).
 - Verify `$APP` `npm run ci` passes and the runtime total is 190 tests in 17 files (191 minus the single subset case); no other test title or assertion was removed or weakened, and the commit diff touches only test files and `$APP/src/test/helpers/`.
 - Verify the greps from Step 10: no `getDrawMock` hits; no local copies of the extracted helpers in the six migrated suites; the screen suite's `'last'` selections and non-clearing/non-BPM `beforeEach` reset intact; `utils.test.ts` unchanged.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/instructions/extract-shared-test-helpers__report.md` with changed files, baseline/final test evidence, the commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/instructions/extract-shared-test-helpers__report.md` with changed files, baseline/final test evidence, the commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.

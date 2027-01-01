@@ -4,7 +4,7 @@
 
 **Iteration Id:** `pin-settings-playback-seam`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/instructions/pin-settings-playback-seam__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/instructions/pin-settings-playback-seam__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `pin-settings-playback-seam`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -60,8 +60,8 @@ This is iteration 2 of 3 in **Consolidate MVP Test Coverage**; it depends on ite
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/plan.md` — read the Summary, iteration `pin-settings-playback-seam`, its commit blueprint and green-state conditions, Findings, and Decisions.
-- `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/instructions/extract-shared-test-helpers.md` — the shared-helper signatures this iteration imports (in particular `setSelectValue`, `tickAt`/`refreshAt` with `'last'`, and the non-clearing screen `beforeEach`).
+- `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/plan.md` — read the Summary, iteration `pin-settings-playback-seam`, its commit blueprint and green-state conditions, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/instructions/extract-shared-test-helpers.md` — the shared-helper signatures this iteration imports (in particular `setSelectValue`, `tickAt`/`refreshAt` with `'last'`, and the non-clearing screen `beforeEach`).
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -372,5 +372,5 @@ Execute from `$METRO`:
 - Verify that exactly one local commit was created in `$METRO` on branch `main` with the exact blueprint message, and that nothing was pushed (`NOPUSH`).
 - Verify `$APP` `npm run ci` passes, `npm run test -- src/app/screens/VisualizationScreen.test.tsx` passes standalone, and the runtime total is 191 tests in 17 files.
 - Verify the manual-mirror comment and the direct stopped-branch service calls are gone from the stopped case; both signature cases now edit through the rendered dialog; the commit diff touches only `VisualizationScreen.test.tsx`.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-consolidate-mvp-test-coverage/instructions/pin-settings-playback-seam__report.md` with changed files, test evidence and counts, the commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-consolidate-mvp-test-coverage/instructions/pin-settings-playback-seam__report.md` with changed files, test evidence and counts, the commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.

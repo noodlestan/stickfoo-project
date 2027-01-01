@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-mvp-test-coverage`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -106,17 +106,17 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 ## Items:
 
-| Iteration                                 | Status  |
-| ----------------------------------------- | ------- |
-| Iteration: Extract Shared Test Helpers    | `READY` |
-| Iteration: Pin Settings Playback Seam     | `READY` |
-| Iteration: Confirm Coverage and CI Wiring | `READY` |
+| Iteration                                 | Status |
+| ----------------------------------------- | ------ |
+| Iteration: Extract Shared Test Helpers    | `DONE` |
+| Iteration: Pin Settings Playback Seam     | `DONE` |
+| Iteration: Confirm Coverage and CI Wiring | `DONE` |
 
 ### Iteration: Extract Shared Test Helpers
 
 **Id:** `extract-shared-test-helpers`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Replace the duplicated transport-driving, fixture, recording-sampler, and DOM setup copied across the service, screen, settings, and app suites with shared helpers under `$APP/src/test/helpers/`, without dropping any unique assertion.
 
@@ -172,7 +172,7 @@ refactor(metro-one): Extract shared transport and DOM test helpers.
 
 **Id:** `pin-settings-playback-seam`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Pin at the real Settings UI seam the behaviours currently covered only separately at service level or via manual service calls: a stopped UI signature edit surviving Start with the new loop window, a playing UI edit applying at the wrap, and a UI tempo edit reaching the transport.
 
@@ -224,7 +224,7 @@ test(settings): Pin Settings edits through playback to Flash and loop window.
 
 **Id:** `confirm-coverage-and-ci-wiring`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make coverage reporting honest about what it measures, verify that the repository CI command and pre-commit hook exercise the whole MVP surface, and align the testing knowledge with the consolidated suite.
 

@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Delegate `consolidate-mvp-test-coverage` iterations (`READY` in `3-now`) — shared helpers, settings-playback seam pins, coverage/CI confirmation.
+- Draft + refine Plan: Complete MVP Cleanup (Phase 4, outline in milestone) — unused deps/files, script normalization, prototype-assumption sweep, then delegate.
 
 ## PENDING
 
