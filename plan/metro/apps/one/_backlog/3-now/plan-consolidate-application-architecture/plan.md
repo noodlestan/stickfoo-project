@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-application-architecture`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -112,24 +112,26 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 ## Items:
 
-| Iteration                                                  | Status     |
-| ---------------------------------------------------------- | ---------- |
-| Iteration: Unify Sounding-Signature Ownership in Transport | `PLANNING` |
-| Iteration: Move Pure Time Helpers to the Music-Time Core   | `PLANNING` |
-| Iteration: Remove False Metronome Dependencies             | `PLANNING` |
-| Iteration: Align Architecture Knowledge                    | `PLANNING` |
+| Iteration                                                  | Status  |
+| ---------------------------------------------------------- | ------- |
+| Iteration: Unify Sounding-Signature Ownership in Transport | `READY` |
+| Iteration: Move Pure Time Helpers to the Music-Time Core   | `READY` |
+| Iteration: Remove False Metronome Dependencies             | `READY` |
+| Iteration: Align Architecture Knowledge                    | `READY` |
 
 ### Iteration: Unify Sounding-Signature Ownership in Transport
 
 **Id:** `unify-sounding-signature-ownership`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Make `Transport` the only production writer of the sounding signature and the only timeline `CurrentMeasure` reads, resolving D1 and D6 without changing stopped/playing edit behaviour.
 
 **Description:** Add a guarded sounding-sync operation and a read-only sounding-timeline accessor to `Transport`; route stopped `SettingsForm` edits through that operation instead of writing `signatureService` directly; give `Song` a configured-signature read accessor so `SettingsForm` no longer reads `SongParts` directly; and switch `CurrentMeasure` from the live Timeline memo to the sounding snapshot. Sounding signature and snapshot then refresh only at `Transport` boundaries (stopped sync, `start()`, `jumpToTime`, measure entry, `loopStart`), never mid-measure during playback.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/unify-sounding-signature-ownership.md`
 
 **Changes:**
 
@@ -180,13 +182,15 @@ refactor(metro-one): Unify sounding-signature ownership in Transport.
 
 **Id:** `move-pure-time-helpers-to-time-core`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Break the `time/` ↔ `Timeline`/`Signature` folder cycle (D8) by moving every pure function over musical-time data into `$APP/src/app/audio/time/`, so `time/` imports only musical-time types and its own modules.
 
 **Description:** Relocate `findMeasure`, `findFirstMeasure`, `findMeasureByToneBeat`, `TimelineError` (keep the filename spelling; renaming is successor cleanup), `getLoopWindow` (with its `LoopWindow` type), and `getBeatsFromSignature` from the `Timeline` and `Signature` service folders into `audio/time/`, repoint all production and test importers, and remove the moved helpers from the `Timeline` and `Signature` barrel exports. `services/Timeline/` then contains only the reactive memo service and its private measure builders. Pure-helper relocation only: no formula, signature, or behaviour changes.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/move-pure-time-helpers-to-time-core.md`
 
 **Changes:**
 
@@ -241,13 +245,15 @@ refactor(metro-one): Move pure time helpers into the music-time core.
 
 **Id:** `remove-false-metronome-dependencies`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Remove two false dependency claims on the playback facade: `Metronome`'s declared-but-unused `tempoService` dependency, and `VisualizationScreen`'s duplicate current-beat derivation from `Transport.time()`.
 
 **Description:** Drop `tempoService` from the `Metronome` dependency type and singleton composition (`Transport` remains the sole tempo-to-Tone writer; `Metronome` never reads tempo). Align `metronomeService.currentBeat` with the screen's capped derivation (beat 1 in pre-roll, otherwise `beat + 1` capped at the sounding numerator) and have `VisualizationScreen` consume it, dropping its `transportService` import and local derivation. Beat count still derives from the sounding signature in the screen.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/remove-false-metronome-dependencies.md`
 
 **Changes:**
 
@@ -293,13 +299,15 @@ refactor(metro-one): Remove false Metronome dependencies and duplicate beat deri
 
 **Id:** `align-architecture-knowledge`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Make the design knowledge state the consolidated ownership model exactly — removed seams retired, sanctioned composition documented as-is — so the next structure plan and library extraction start from true boundaries.
 
 **Description:** Update the application structure, components inventory, musical service layer design, and application ADR to the final boundaries, and retire debt items D1, D6, and D8 in `workarounds-and-technical-debt.md` while amending D2 as sanctioned MVP composition with its remedy deferred to Plan: Refactor MVP Structure. Documentation only; no code or behaviour changes.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/align-architecture-knowledge.md`
 
 **Changes:**
 
@@ -342,7 +350,7 @@ docs(metro-one): Align architecture knowledge with consolidated boundaries.
 
 ### Next
 
-Write self-contained instructions for iteration `unify-sounding-signature-ownership`, then delegate it.
+Delegate iteration `unify-sounding-signature-ownership`, then `move-pure-time-helpers-to-time-core`, `remove-false-metronome-dependencies`, and `align-architecture-knowledge`, in that dependency order.
 
 ### Blockers
 
