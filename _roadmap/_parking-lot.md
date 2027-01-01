@@ -4,13 +4,13 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## Ongoing
 
-- **Metro One MVP** — Phases 1–3 complete (Flash, settings overlay, service-layer port, test consolidation, Flash knowledge all `DONE`); Phase 4 next (record MVP decisions, then architecture consolidation) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
+- **Metro One MVP** — Phases 1–3 complete (Flash, settings overlay, service-layer port, test consolidation, Flash knowledge all `DONE`); Phase 4 in progress (MVP decisions recorded, architecture consolidated; next: MVP structure refactor) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
 
 ---
 
 ## ACTIONABLE
 
-- Draft + refine Plan: Consolidate Application Architecture (Phase 4, outline in milestone) — audit boundaries/cross-layer deps, then delegate.
+- Draft + refine Plan: Refactor MVP Structure (Phase 4, outline in milestone) — remove prototype/dead structure without behaviour change, then delegate.
 
 ## PENDING
 

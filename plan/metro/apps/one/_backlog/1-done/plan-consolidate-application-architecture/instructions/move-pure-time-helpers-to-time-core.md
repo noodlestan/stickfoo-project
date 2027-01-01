@@ -4,7 +4,7 @@
 
 **Iteration Id:** `move-pure-time-helpers-to-time-core`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/instructions/move-pure-time-helpers-to-time-core__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/instructions/move-pure-time-helpers-to-time-core__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `move-pure-time-helpers-to-time-core`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ This is iteration 2 of the 4-iteration plan **Consolidate Application Architectu
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/plan.md` — the plan being executed; read the Summary, iteration `move-pure-time-helpers-to-time-core`, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/plan.md` — the plan being executed; read the Summary, iteration `move-pure-time-helpers-to-time-core`, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -284,5 +284,5 @@ Execute from `$METRO`:
 - Verify the production greps: no file under `$APP/src/app/audio/time/` imports from `services/`; no production file imports `getBeatsFromSignature` from `Signature`; neither `createTransportService.ts` nor `createMetronomeService.ts` imports a peer service barrel.
 - Verify all pre-existing time-conversion, timeline, transport, and navigation tests pass with unchanged expectations, and the moved files’ contents are unchanged except the `../types` import path.
 - Verify the moved helpers are no longer re-exported from the `Timeline` and `Signature` barrels, sanctioned leaf-constant imports are untouched, and `services/Timeline/` contains only the memo service, its private builders, constants, and types.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/instructions/move-pure-time-helpers-to-time-core__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/instructions/move-pure-time-helpers-to-time-core__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.

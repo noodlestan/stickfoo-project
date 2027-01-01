@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-application-architecture`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -112,18 +112,18 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 ## Items:
 
-| Iteration                                                  | Status  |
-| ---------------------------------------------------------- | ------- |
-| Iteration: Unify Sounding-Signature Ownership in Transport | `READY` |
-| Iteration: Move Pure Time Helpers to the Music-Time Core   | `READY` |
-| Iteration: Remove False Metronome Dependencies             | `READY` |
-| Iteration: Align Architecture Knowledge                    | `READY` |
+| Iteration                                                  | Status |
+| ---------------------------------------------------------- | ------ |
+| Iteration: Unify Sounding-Signature Ownership in Transport | `DONE` |
+| Iteration: Move Pure Time Helpers to the Music-Time Core   | `DONE` |
+| Iteration: Remove False Metronome Dependencies             | `DONE` |
+| Iteration: Align Architecture Knowledge                    | `DONE` |
 
 ### Iteration: Unify Sounding-Signature Ownership in Transport
 
 **Id:** `unify-sounding-signature-ownership`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make `Transport` the only production writer of the sounding signature and the only timeline `CurrentMeasure` reads, resolving D1 and D6 without changing stopped/playing edit behaviour.
 
@@ -154,9 +154,9 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 #### Commits:
 
-| ID                                   | Repository / Checkout / Branch     | Policy   | Hash  | Status        |
-| ------------------------------------ | ---------------------------------- | -------- | ----- | ------------- |
-| `unify-sounding-signature-ownership` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                                   | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------------------------ | ---------------------------------- | -------- | --------- | ----------- |
+| `unify-sounding-signature-ownership` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `8b16b9d` | `COMMITTED` |
 
 ##### Commit: `unify-sounding-signature-ownership`
 
@@ -182,7 +182,7 @@ refactor(metro-one): Unify sounding-signature ownership in Transport.
 
 **Id:** `move-pure-time-helpers-to-time-core`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Break the `time/` ↔ `Timeline`/`Signature` folder cycle (D8) by moving every pure function over musical-time data into `$APP/src/app/audio/time/`, so `time/` imports only musical-time types and its own modules.
 
@@ -217,9 +217,9 @@ refactor(metro-one): Unify sounding-signature ownership in Transport.
 
 #### Commits:
 
-| ID                                    | Repository / Checkout / Branch     | Policy   | Hash  | Status        |
-| ------------------------------------- | ---------------------------------- | -------- | ----- | ------------- |
-| `move-pure-time-helpers-to-time-core` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                                    | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `move-pure-time-helpers-to-time-core` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `060c153` | `COMMITTED` |
 
 ##### Commit: `move-pure-time-helpers-to-time-core`
 
@@ -245,7 +245,7 @@ refactor(metro-one): Move pure time helpers into the music-time core.
 
 **Id:** `remove-false-metronome-dependencies`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Remove two false dependency claims on the playback facade: `Metronome`'s declared-but-unused `tempoService` dependency, and `VisualizationScreen`'s duplicate current-beat derivation from `Transport.time()`.
 
@@ -271,9 +271,9 @@ refactor(metro-one): Move pure time helpers into the music-time core.
 
 #### Commits:
 
-| ID                                    | Repository / Checkout / Branch     | Policy   | Hash  | Status        |
-| ------------------------------------- | ---------------------------------- | -------- | ----- | ------------- |
-| `remove-false-metronome-dependencies` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                                    | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `remove-false-metronome-dependencies` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `80a7c96` | `COMMITTED` |
 
 ##### Commit: `remove-false-metronome-dependencies`
 
@@ -299,7 +299,7 @@ refactor(metro-one): Remove false Metronome dependencies and duplicate beat deri
 
 **Id:** `align-architecture-knowledge`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the design knowledge state the consolidated ownership model exactly — removed seams retired, sanctioned composition documented as-is — so the next structure plan and library extraction start from true boundaries.
 
@@ -323,9 +323,9 @@ refactor(metro-one): Remove false Metronome dependencies and duplicate beat deri
 
 #### Commits:
 
-| ID                             | Repository / Checkout / Branch     | Policy   | Hash  | Status        |
-| ------------------------------ | ---------------------------------- | -------- | ----- | ------------- |
-| `align-architecture-knowledge` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                             | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| ------------------------------ | ---------------------------------- | -------- | --------- | ----------- |
+| `align-architecture-knowledge` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `91e23da` | `COMMITTED` |
 
 ##### Commit: `align-architecture-knowledge`
 

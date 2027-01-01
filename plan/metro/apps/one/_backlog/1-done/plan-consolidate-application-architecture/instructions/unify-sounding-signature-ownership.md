@@ -4,7 +4,7 @@
 
 **Iteration Id:** `unify-sounding-signature-ownership`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/instructions/unify-sounding-signature-ownership__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/instructions/unify-sounding-signature-ownership__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `unify-sounding-signature-ownership`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ This is iteration 1 of the 4-iteration plan **Consolidate Application Architectu
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/plan.md` — the plan being executed; read the Summary, iteration `unify-sounding-signature-ownership`, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/plan.md` — the plan being executed; read the Summary, iteration `unify-sounding-signature-ownership`, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -338,5 +338,5 @@ Execute from `$METRO`:
 - Verify the production grep: `signatureService.setSignature` occurs only in `createTransportService.ts` (test files excluded); `SettingsForm.tsx` imports neither the sounding-store writer nor `songPartsService` and contains no `isPlaying()` read.
 - Verify stopped-edit and queued-edit-while-playing outcomes are unchanged (existing `SettingsForm`, `Transport`, and `VisualizationScreen` cases pass), and the new `syncSoundingSignature`, D6 sounding-snapshot, and `getPartSignature` cases pass.
 - Verify `syncSoundingSignature` is a no-op while playing and that it performs no Tone transport, loop-window, or scheduling change.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-consolidate-application-architecture/instructions/unify-sounding-signature-ownership__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/instructions/unify-sounding-signature-ownership__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.
