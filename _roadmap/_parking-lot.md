@@ -5,7 +5,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 ## Ongoing
 
 - **Metro One MVP** — Phases 1 and 2 complete; Phase 3 in progress (Flash DONE; settings overlay DONE including `ui-review`; `consolidate-flash-tests` READY and unblocked) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
-- **Port Studio Service Layer** — new `DRAFT` plan porting the Studio Sandbox timeline/scheduler (fixes beat-unit no-op); milestone Phase 4 row added.
+- **Port Studio Service Layer** — `READY` plan (instructions written) porting the Studio Sandbox timeline/scheduler (fixes beat-unit no-op); milestone Phase 4 row added.
 
 ---
 

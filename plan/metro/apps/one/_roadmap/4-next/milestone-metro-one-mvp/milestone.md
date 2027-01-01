@@ -243,7 +243,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 3     | Plan: Implement Visualization About Button `$PROJECT/_backlog/6-plan/plan-implement-visualization-about-button/plan.md`        | `DONE`  |
 | 3     | Plan: Consolidate Flash Tests `$PROJECT/_backlog/5-refine/plan-consolidate-flash-tests/plan.md`                                | `READY` |
 | 3     | Plan: Update Flash Knowledge `$PROJECT/_backlog/6-plan/plan-update-flash-knowledge/plan.md`                                    | `DRAFT` |
-| 4     | Plan: Port Studio Service Layer `$PROJECT/_backlog/6-plan/plan-port-studio-service-layer/plan.md`                              | `DRAFT` |
+| 4     | Plan: Port Studio Service Layer `$PROJECT/_backlog/4-now/plan-port-studio-service-layer/plan.md`                               | `READY` |
 | 4     | Plan: Record MVP Decisions `$PROJECT/_backlog/6-plan/plan-record-mvp-decisions/plan.md`                                        | `DRAFT` |
 | 4     | Plan: Consolidate Application Architecture                                                                                     | `DRAFT` |
 | 4     | Plan: Refactor MVP Structure                                                                                                   | `DRAFT` |

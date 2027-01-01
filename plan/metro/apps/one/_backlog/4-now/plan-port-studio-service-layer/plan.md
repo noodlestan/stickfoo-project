@@ -2,7 +2,7 @@
 
 **ID:** `port-studio-service-layer`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -39,7 +39,7 @@ This plan ports that layer in five iterations: musical-time foundation, Timeline
 
 Known PoC defects are fixed during the port rather than copied: the Tone-time conversions ignore `div` scaling on the beat term, the loop window is hardcoded, the `eigth` interval name is misspelled, every PoC file imports the deprecated `Transport` singleton, and `roundFrame` multiplies by `FRAME_SIZE_MINIMUM` instead of dividing (returning 0 for any frame in `[0, 1)`).
 
-Iterations are refined to `PLANNING` with one commit blueprint each. Every iteration needs file-by-file instructions (new service folders, rewritten test doubles, new API shapes), so each carries `INSTRUCTIONS_SELF_CONTAINED_FILE` mode; the instruction files themselves are generated in the next planning step and are not yet written.
+Iterations are `READY` with one commit blueprint each. Every iteration needs file-by-file instructions (new service folders, rewritten test doubles, new API shapes), so each carries `INSTRUCTIONS_SELF_CONTAINED_FILE` mode and a self-contained instruction file under `./instructions/`.
 
 ## Scope
 
@@ -135,37 +135,39 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 - PoC services index — `$POC/src/audio/services/README.md`
 - PoC types — `$POC/src/audio/types.ts` (`FooTime`, `FooSignature`, `FooMeasure`, `SongPart`, `Arrangement`, `FooSong`)
 - PoC time utilities — `$POC/src/audio/time/utils.ts`, `$POC/src/audio/time/constants.ts`
-- PoC Transport — `$POC/src/audio/services/Transport/Transport.ts`, `createTransportSchedule.ts`; conversions in `private/toToneTime.ts` and `fromToneTime.ts` (ported into the time utilities with the div fix)
+- PoC Transport — `$POC/src/audio/services/Transport/Transport.ts`, `$POC/src/audio/services/Transport/createTransportSchedule.ts`; conversions in `$POC/src/audio/services/Transport/private/toToneTime.ts` and `$POC/src/audio/services/Transport/fromToneTime.ts` (ported into the time utilities with the div fix and fractional-sixteenth preservation)
 - PoC Timeline — `$POC/src/audio/services/Timeline/Timeline.ts` and `private/make*Measures.ts`
 - PoC Song data services — `$POC/src/audio/services/Song/Song.ts`, `private/makeArrangementTrackEvent.ts`, `$POC/src/audio/services/SongParts/SongParts.ts`
 - PoC CurrentMeasure — `$POC/src/audio/services/CurrentMeasure/CurrentMeasure.ts`
 - PoC Metronome notes — `$POC/src/audio/services/Metronome/private/getMetronomeNotes.ts`
 - PoC Metro demo song — `$POC/src/data/songs/Metro/index.ts` (one measure, loop on; its part carries no signature and `loop.end` measure 4 is ignored by the PoC Transport)
 - Tone 14.9 API — `$METRO/node_modules/tone/build/esm/core/clock/Transport.d.ts`, `Clock.js`, `$METRO/node_modules/tone/build/esm/core/context/Context.d.ts` (`getTransport()`, `lookAhead` 0.1s, tick-based loop jump)
-- Design: UX MVP — `$PROJECT/knowledge/design/ux-mvp.md` (not yet created; delivered by Plan: Update Flash Knowledge)
+- Design: UX MVP — `$APP/knowledge/design/ux-mvp.md`
 - Roadmap — `$PROJECT/knowledge/planning/roadmap.md` (saved setups, bar counter, subdivisions, Pattern Mode, Song Mode)
 
 ## Items:
 
-| Iteration / Instructions                             | Status     |
-| ---------------------------------------------------- | ---------- |
-| Iteration: Port Music-Time Foundation                | `PLANNING` |
-| Iteration: Port Timeline and Song Services           | `PLANNING` |
-| Iteration: Port Transport Scheduler                  | `PLANNING` |
-| Iteration: Rewire Metronome Consumer                 | `PLANNING` |
-| Iteration: Wire Flash and Settings to Transport Time | `PLANNING` |
+| Iteration / Instructions                                                                          | Status  |
+| ------------------------------------------------------------------------------------------------- | ------- |
+| Iteration: Port Music-Time Foundation `./instructions/port-music-time-foundation.md`              | `READY` |
+| Iteration: Port Timeline and Song Services `./instructions/port-timeline-services.md`             | `READY` |
+| Iteration: Port Transport Scheduler `./instructions/port-transport-scheduler.md`                  | `READY` |
+| Iteration: Rewire Metronome Consumer `./instructions/rewire-metronome-consumer.md`                | `READY` |
+| Iteration: Wire Flash and Settings to Transport Time `./instructions/wire-flash-settings-loop.md` | `READY` |
 
 ### Iteration: Port Music-Time Foundation
 
 **Id:** `port-music-time-foundation`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Land the PoC musical-time vocabulary — types, frame constants, signature beat math, div-correct Tone conversions, and the pure Timeline lookups the utilities import — as tested pure modules with no playback behaviour change.
 
 **Description:** Port the subset of `$POC/src/audio/types.ts` Metro One needs, `$POC/src/audio/time` utilities, the pure `findMeasure*` helpers from the PoC Timeline folder, and `getBeatsFromSignature`, fixing the PoC conversion and `roundFrame` defects in the copy. Nothing consumes the new modules yet.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/port-music-time-foundation.md`
 
 **Changes:**
 
@@ -175,11 +177,11 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 - Add `$APP/src/app/audio/time/utils.ts` porting `nextMeasure`, `nextBeat`, `nextFrame`, `addBeats`, `addInterval`, and `nextDivision` (plus the internal `addMeasure`/`addFrame` map helpers), importing the lookups above exactly as the PoC does. Keep `TOLERANCE` 1/1000 and `isZero`; fix `roundFrame` to nearest-multiple rounding, `Math.round(frame / FRAME_SIZE_MINIMUM) * FRAME_SIZE_MINIMUM`, because the PoC expression `Math.round(frame * FRAME_SIZE_MINIMUM) / FRAME_SIZE_MINIMUM` returns 0 for every frame in `[0, 1)`. Drop `previousBeat`, `beatOrder`, and `beatDistance` (no metro consumer exists for them). Add no `console` logging.
 - Port the conversions into the same `time/utils.ts`, from PoC `Transport/private/toToneTime.ts` and `Transport/fromToneTime.ts`, with the beat term scaled by `4 / div` in both directions and no global Tone singleton read:
   - `toToneTime(timeline, time): string` — quarters = `measure.startBeat + (time.beat + time.frame) * (4 / measure.signature.div)`; return `` `${Math.floor(quarters)}:0:${(quarters % 1) * 4}` `` (fractional sixteenths allowed). Throw `TimelineError` when the measure is missing (PoC behaviour). Bpm-free by construction, so it takes no transport argument.
-  - `fromToneTime(transport, timeline): FooTime` — `transport` is structural `{ position: string }` (the value passed in production is the `getTransport()` instance; never the deprecated `Transport` singleton). Parse the position as cumulative quarters = first component + sixteenths/4 (middle component is 0 under `timeSignature = 1`, set in the Transport iteration; strip any fractional suffix after `.` as the PoC does). Foo offset = (quarters − `measure.startBeat`) × (`div / 4`); `beat` = floor, `frame` = remainder. Missing measure keeps the PoC fallback: last measure, beat 1, frame 0.
+  - `fromToneTime(transport, timeline): FooTime` — `transport` is structural `{ position: string }` (the value passed in production is the `getTransport()` instance; never the deprecated `Transport` singleton). Parse the position as cumulative quarters = first component + sixteenths/4 (middle component is 0 under `timeSignature = 1`, set in the Transport iteration; parse the sixteenths component numerically so fractional sixteenths such as `'100:0:0.5'` survive — do not truncate at `.` as the PoC does, because div 16 round-trips require fractional sixteenths). Foo offset = (quarters − `measure.startBeat`) × (`div / 4`); `beat` = floor, `frame` = remainder. Missing measure keeps the PoC fallback: last measure, beat 1, frame 0.
     Verify against the installed Tone 14.9 typings at `$METRO/node_modules/tone/build/esm/core/clock/Transport.d.ts` during implementation; do not add deep `tone/build/esm` imports.
 - Add `$APP/src/app/audio/services/Signature/getBeatsFromSignature.ts` with the verbatim PoC logic `num / (div / 4)`, and export it from `Signature/index.ts`. The existing validated `setNum`/`setDiv`/`setSignature` service is untouched this iteration.
 - Add unit tests following the colocated pattern:
-  - `Signature/getBeatsFromSignature.test.ts`: 4/4 → 4, 4/8 → 8, 3/8 → 6, 6/8 → 12, 4/2 → 2 quarters.
+  - `Signature/getBeatsFromSignature.test.ts` (formula `num / (div / 4)`): 4/4 → 4, 4/8 → 2, 3/8 → 1.5, 6/8 → 3, 4/2 → 8 quarters.
   - `time/utils.test.ts`, with hand-built `TimelineTrack` fixtures (odd signatures 3/8, 5/8, 12/8 with cumulative `startBeat`s): round-trips `FooTime → toToneTime → fromToneTime({ position })` for div 2, 4, 8, 16 including frame fractions (frame 0.5 at div 8 is one sixteenth); `nextBeat`/`nextFrame`/`addBeats`/`addInterval` across measure boundaries; `nextFrame` rounding to the nearest 0.125 frame (pins the `roundFrame` fix); `eighth` advancing half a beat.
 - No production consumers and no wiring changes this iteration: existing services and screens are untouched (other than the `Signature/index.ts` re-export), and no singleton is created for the new modules.
 
@@ -215,13 +217,15 @@ build(music-time): Port musical time types and utilities from Studio PoC.
 
 **Id:** `port-timeline-services`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Produce the PoC Timeline in Metro One: Song/SongParts data services, the signature track, and measure generation including pre-roll at the 100-quarter offset, plus the computed loop window — with no playback consumer yet.
 
 **Description:** Port `Song`, `SongParts`, the Signature track derivation, and the Timeline service (`makeMeasures`, arrangement/pre-roll/fallback/post-roll measures, `findMeasure`, `findMeasureByToneBeat`) with explicit factory dependencies instead of the PoC `inject()` service locator, and module-private stores created per factory instance instead of module-level singletons. Preserve the `TRANSPORT_BEAT_OFFSET` of 100 quarters: Tone ticks cannot go negative, and the headroom is what allows pre-roll measures with negative indexes.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/port-timeline-services.md`
 
 **Changes:**
 
@@ -236,7 +240,7 @@ build(music-time): Port musical time types and utilities from Studio PoC.
   - `SongParts/createSongPartsService.test.ts`: `getPart` hit and `MISSING_PART` fallback; per-instance isolation.
   - `Song/createSongService.test.ts`: `setData` arrangement events across parts (measure/beats accumulation, signature carry-forward when a part omits one, `repeat × measures`); `updatePartSignature` rebuilding the arrangement memo; seeded default singleton shape.
   - `Signature/createSignatureService.test.ts` (extend): track derivation with a song dependency (signature-less parts skipped), default-event fallback with empty arrangement and with no dependency; existing validation cases unchanged.
-  - `Timeline/createTimelineService.test.ts` (real Song/Signature factories): single-part cumulative `startBeat`s for 4/4 and 4/8; multi-part accumulation across different `div`s (4/4 then 4/8 counts 4 then 8 quarters); pre-roll indexes −4..−1 with `startBeat` below 100 and `offset` 4; empty arrangement fallback measure at index 0 / `startBeat` 100; post-roll end measure present; `getLoopWindow` for one 4/8 bar = `{ startBeat: 100, endBeat: 108 }` and excludes pre/post-roll.
+  - `Timeline/createTimelineService.test.ts` (real Song/Signature factories): single-part cumulative `startBeat`s for 4/4 and 4/8; multi-part accumulation across different `div`s (4/4 then 4/8 counts 4 then 2 quarters); pre-roll indexes −4..−1 with `startBeat` below 100 and `offset` 4; empty arrangement fallback measure at index 0 / `startBeat` 100; post-roll end measure present; `getLoopWindow` for one 4/8 bar = `{ startBeat: 100, endBeat: 102 }` and excludes pre/post-roll.
 
 **Dependencies:**
 
@@ -270,7 +274,7 @@ build(timeline): Port Timeline and Song services from Studio PoC.
 
 **Id:** `port-transport-scheduler`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Replace the thin Transport wrapper with the PoC scheduler — signal store, quarter-note event tick, 32nd-note UI time refresh, schedule registry, timeline-computed looping, live tempo sync — and adapt the Metronome minimally to the new `schedule()` API in the same iteration so playback keeps clicking signature beats.
 
@@ -278,15 +282,17 @@ build(timeline): Port Timeline and Song services from Studio PoC.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
+**Instructions:** `./instructions/port-transport-scheduler.md`
+
 **Changes:**
 
 - Rewrite `$APP/src/app/audio/services/Transport/types.ts`: `TransportFunction = (currentTime: number, time: FooTime) => void`, `TransportSchedule { id, fn, interval, next }`, and `TransportService { isPlaying, time, loopCount, isLooping, start, stop, rewind, goTo, setLoopOn, schedule, unschedule, onSkip }`. Delete `BeatCallback`, `scheduleBeat`, `unscheduleBeat`, and `setBpm`. (The PoC `toggle` maps onto metro's existing `start`/`stop` pair; no `toggle` is added.)
-- Rewrite `createTransportService.ts` as a factory with dependencies `{ timelineService, signatureService, tempoService }`, obtaining the Tone transport via `getTransport()` inside the factory (existing metro test-mocking pattern via `vi.mock('tone')`). Per-instance state replaces PoC module-level singletons: `isPlaying`, `time`, `loop` signals, `loopCount` signal, schedules array with local counter, and skip listeners as a plain `Set` (`onSkip` returns an unsubscribe function; do not add the `@solid-primitives/event-bus` dependency the PoC uses).
+- Rewrite `createTransportService.ts` as a factory with dependencies `{ timelineService, signatureService, tempoService }`, obtaining the Tone transport via `getTransport()` inside the factory (existing metro test-mocking pattern via `vi.mock('tone')`). Per-instance state replaces PoC module-level singletons: `isPlaying`, `time`, `loop` signals, `loopCount` signal, schedules array with local counter, and skip listeners as a plain `Set` (`onSkip` returns an unsubscribe function; do not add the `@solid-primitives/event-bus` dependency the PoC uses). Hold a per-instance sounding `TimelineTrack` snapshot refreshed in `jumpToTime`, in `start()` when not already playing, and in the `loopStart` handler; `processTimeline`, `tick`, `resetSchedules`, and `schedule` use the snapshot so a timeline rebuild cannot change beat mapping or signatures mid-loop.
 - Keep the two-repeat structure exactly, registered in factory-scope effects with cleanup (`Transport.clear(id)` on dispose; tests that assert cleanup wrap creation in `createRoot`):
   - `scheduleRepeat(tick, '4n', 0)` — musical events only: `processTimeline()`, push the barline signature, fire due schedules via `shouldTrigger`, advance each `next` with `addInterval`.
   - `scheduleRepeat(processTimeline, '32n', 0)` — refreshes the `time` signal and barline signature for the UI; never fires schedules. Do not move events to a `32n` tick.
   - Tempo effect: `transport.bpm.value = tempoService.bpm()` inside a tracked effect, so live tempo changes apply without restart and the initial bpm is applied on creation (pure Tempo store stays Tone-free).
-  - Loop effect: depends on `loop().on` and `loopCount()` (not on every timeline memo change, so a mid-cycle edit cannot move `loopEnd` mid-cycle — final-iteration semantics). When loop is on, set `transport.loop = true` and `loopStart`/`loopEnd` from `getLoopWindow(timeline)` as `` `${startBeat}:0:0` `` / `` `${endBeat}:0:0` `` (quarters, valid under `timeSignature = 1`); when off, `loopEnd = TRANSPORT_MAX_TONE_TIME`.
+  - Loop effect: depends on `loop().on` and `loopCount()` (not on every timeline memo change, so a mid-cycle edit cannot move `loopEnd` mid-cycle — final-iteration semantics). Read the latest timeline inside `untrack(() => timelineService.createTimelineTrack())`. When loop is on, set `transport.loop = true` and `loopStart`/`loopEnd` from `getLoopWindow(timeline)` as `` `${startBeat}:0:0` `` / `` `${endBeat}:0:0` `` (quarters, valid under `timeSignature = 1`); when off, `loopEnd = TRANSPORT_MAX_TONE_TIME`.
 - Implement lifecycle with explicit position semantics:
   - `start()`: Tone `start()` + `setIsPlaying(true)`; position preserved.
   - `stop()`: Tone `pause()` + `jumpToTime(TRANSPORT_START)` + `setIsPlaying(false)`. Never Tone `stop()`, which resets ticks to 0 — invalid at the 100-quarter offset. This preserves the UI reset-to-beat-1 behaviour.
@@ -297,12 +303,12 @@ build(timeline): Port Timeline and Song services from Studio PoC.
   - `processTimeline()`: read `fromToneTime`, `findMeasure`; when found, `setTime` and, only at `beat === 0 && frame === 0`, push `measure.signature` into the Signature store. Returns `{ timeline, time, measure }` for `tick`.
 - Port `private/shouldTrigger.ts` verbatim. Add `createTransportSchedule.ts`: `createTransportSchedule(transportService, fn, interval, shouldSchedule?)` — a Solid effect that schedules while `transportService.isPlaying()` and the predicate holds, unscheduling on cleanup (the PoC `inject(Transport)` becomes the explicit first parameter). `index.ts` exports the factory, types, constants, `createTransportSchedule`, and a `transportService` singleton built from the timeline/signature/tempo singletons, followed by `transportService.setLoopOn(songService.loop().on)` so the seeded default song loops.
 - Tone service: in `createToneService.ts` `start()`, after `context.resume()` succeeds, set `getTransport().timeSignature = 1` through the same dynamic `tone` import (PoC `Tone.ts` parity — this is what makes position's first component cumulative quarters). Update `createToneService.test.ts`'s `tone` mock to include `getTransport` returning the transport double (or a `{ timeSignature }` stub) and assert it becomes 1.
-- Minimal Metronome adapter (the consumer rewire is the next iteration): in `createMetronomeService.ts`, replace `scheduleBeat`/`handleBeat`/per-beat `setBpm` with registration inside `start()` — after `transportService.start()`, `scheduledId = transportService.schedule((currentTime, time) => { samplerService.playSample(time.beat + 1, currentTime); setCurrentBeat(time.beat + 1); }, 'beat')` — and `unschedule(scheduledId)` in `stop()`. Delete both `setBpm` call sites and stop destructuring `tempoService` (the dependency stays in the deps type and construction this iteration; the next iteration reads `bpm()` again for offset math). Keep `toneService.start()` await and the playback-generation guard, `isPlaying`/`currentBeat` signals, and `stop()` resetting the visible beat to 1. Sampler slot loading in `Metronome/index.ts` is unchanged this iteration.
+- Minimal Metronome adapter (the consumer rewire is the next iteration): in `createMetronomeService.ts`, replace `scheduleBeat`/`handleBeat`/per-beat `setBpm` with registration inside `start()` — after `transportService.start()`, `scheduledId = transportService.schedule((currentTime, time) => { samplerService.playSample(time.beat + 1, currentTime); setCurrentBeat(time.beat + 1); }, 'beat')` — and `unschedule(scheduledId)` in `stop()`. Delete both `setBpm` call sites and stop destructuring `tempoService` (the dependency stays in the deps type and construction this iteration; the next iteration reads `bpm()` again for offset math). Keep `toneService.start()` await and the playback-generation guard, `isPlaying`/`currentBeat` signals, and `stop()` resetting the visible beat to 1. `Metronome/index.ts` passes the exported `transportService` singleton (avoiding a second Transport instance and duplicate repeats) and keeps its two sampler slot loading lines unchanged this iteration.
 - Test doubles under `$APP/src/test/helpers/transport/` (note the `src/` prefix): extend `transportMock.ts` into a Tone Transport double — `bpm` (existing `transportBpmMock`), mutable `position` starting at `'100:0:0'`, `loop`, `loopStart`, `loopEnd`, `timeSignature`, `start`/`pause`/`stop` mocks, `on(event, callback)` capturing handlers into an exported `transportHandlers` record, `scheduleRepeat` capturing into a renamed `scheduledRepeats.ts` (`scheduledRepeats: { callback, interval }[]`, ids are index + 1), and `clear`. Delete `scheduledBeats.ts`/`ScheduledBeat` and update imports in the Transport, Metronome, and VisualizationScreen tests in this iteration. Keep the existing `as unknown as typeof Transport` cast pattern (adjust only if lint/type-check rejects it).
 - Tests:
-  - Rewrite `createTransportService.test.ts`: creation registers `4n` + `32n` repeats and rewinds position to `'100:0:0'`; tempo signal changes reach `transportBpmMock.value` with no restart; schedules fire at beat/eighth `FooTime` divisions (set mock `position`, invoke the `4n` callback); firing the captured `loopStart` handler resets schedules, pushes the first-measure signature, increments `loopCount`, and emits skip listeners; loop window strings come from the timeline; `stop()` pauses and rewinds to loop start; signature store changes only at barlines; `unschedule` stops firing; loop-off end measure pauses without firing. Use a stub `timelineService` returning a fixture `TimelineTrack` (structural cast, as with existing doubles) for scheduler units, and the real Timeline factory for the loop-window case. Wrap creation in `createRoot` where disposal is asserted.
-  - Update `createMetronomeService.test.ts`: drive beats by setting mock `position` and invoking the `4n` tick; assert slot samples advance by signature beat and wrap (e.g. div 8 position sixteenths walk beats 1–8) — this already proves div-aware clicking end-to-end. Remove the old `scheduleBeat` id/`clear` assertions.
-  - Update `VisualizationScreen.test.tsx` mechanically: import `scheduledRepeats`, select the `4n` callback, set mock `position` before invoking; beat-text, flash-state, and sampler-slot assertions keep their intent unchanged this iteration.
+  - Rewrite `createTransportService.test.ts`: creation registers `4n` + `32n` repeats and rewinds position to `'100:0:0'`; tempo signal changes reach `transportBpmMock.value` with no restart; schedules fire at beat/eighth `FooTime` divisions (set mock `position`, invoke the `4n` callback); firing the captured `loopStart` handler resets schedules, pushes the first-measure signature, increments `loopCount`, and emits skip listeners; loop window strings come from the timeline (one `4/8` bar is `'100:0:0'`–`'102:0:0'`); `stop()` pauses and rewinds to loop start; signature store changes only at barlines; `unschedule` stops firing; loop-off end measure pauses without firing. Use a stub `timelineService` returning a fixture `TimelineTrack` (structural cast, as with existing doubles) for scheduler units, and the real Timeline factory for the loop-window case. Wrap creation in `createRoot` where disposal is asserted.
+  - Update `createMetronomeService.test.ts`: drive beats by setting mock `position` and invoking the `4n` tick; assert slot samples advance by signature beat and wrap (e.g. 8/8 signature with div 8 walking eighth-note positions to beats 1–8 over a fixture whose measure `beats` spans those eight FooTime beats) — this already proves div-aware clicking end-to-end. Remove the old `scheduleBeat` id/`clear` assertions.
+  - Update `VisualizationScreen.test.tsx` mechanically: import `scheduledRepeats`, select the `4n` callback, set mock `position` before invoking; do not clear `scheduledRepeats` or `transportHandlers` in `beforeEach` because the app transport singleton registers them at module import; beat-text, flash-state, and sampler-slot assertions keep their intent unchanged this iteration.
 
 **Dependencies:**
 
@@ -336,13 +342,15 @@ build(transport): Port timeline scheduler and looping from Studio PoC.
 
 **Id:** `rewire-metronome-consumer`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Make the Metronome a timeline consumer: scheduled per beat through `createTransportSchedule`, generating accent-pattern notes with div-aware subdivisions, ending the counter-wrap implementation.
 
 **Description:** Port `getMetronomeNotes` (accent table, velocities) with metro frame semantics and arithmetic audio-time offsets, generalize the PoC subdivision rule (only `div` 8) to `div` 16, construct the Metronome's own `C1`/`C2` sampler via the PoC sampler factory, and retire the slot sampler API once its last production consumer (the Metronome) has moved.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/rewire-metronome-consumer.md`
 
 **Changes:**
 
@@ -394,7 +402,7 @@ build(metronome): Rewire Metronome as a transport-schedule consumer.
 
 **Id:** `wire-flash-settings-loop`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Point the UI at the new time source: Flash beats and bar position derive from `Transport.time` via the CurrentMeasure selector, and settings signature edits apply at the next loop while tempo stays live.
 
@@ -402,10 +410,12 @@ build(metronome): Rewire Metronome as a transport-schedule consumer.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
+**Instructions:** `./instructions/wire-flash-settings-loop.md`
+
 **Changes:**
 
 - Add `$APP/src/app/audio/services/CurrentMeasure/` ported from the PoC: `createCurrentMeasureService.ts` factory with dependencies `{ timelineService, transportService }` (no `inject()`), exposing `currentMeasure()`, `currentMeasureIndex()` (−1 when undefined), `isPreRoll()` (`time().measure < 0`), `preRollCount()` (timeline `offset`), `loopCount()` (delegates to `transportService.loopCount()`), and `isPostRoll()` implemented as `currentMeasure()?.end === true` — the PoC formula `time.measure >= measures.length + offset` double-counts the pre-roll offset, so it is corrected here and pinned by test. `index.ts` exports the factory and a `currentMeasureService` singleton.
-- Rewire `screens/VisualizationScreen.tsx` derivations (handlers, labels, disabled states unchanged): import `currentMeasureService`, `transportService`, and keep `signatureService` only as fallback. `beatsPerMeasure = () => currentMeasureService.currentMeasure()?.signature.num ?? signatureService.num()`; `currentBeat = () => { const t = transportService.time(); return t.measure < 0 ? 1 : Math.min(t.beat + 1, beatsPerMeasure()); }`. Feed both to `BeatSpaces` (the component itself is unchanged — props-only, its test untouched) and to the `Beat X of Y` text, replacing the `signatureService.num()` / `metronomeService.currentBeat()` derivations. Start/Stop still go through `metronomeService`.
+- Rewire `screens/VisualizationScreen.tsx` derivations (handlers, labels, disabled states unchanged): import `currentMeasureService`, `transportService`, and keep `signatureService` for the sounding signature and fallback. `beatsPerMeasure = () => transportService.isPlaying() ? signatureService.num() : (currentMeasureService.currentMeasure()?.signature.num ?? signatureService.num())` (the sounding signature while playing so a queued edit is not shown until `loopStart`; the configured current-measure signature while stopped or when no measure is found); `currentBeat = () => { const t = transportService.time(); return t.measure < 0 ? 1 : Math.min(t.beat + 1, beatsPerMeasure()); }`. Feed both to `BeatSpaces` (the component itself is unchanged — props-only, its test untouched) and to the `Beat X of Y` text, replacing the `signatureService.num()` / `metronomeService.currentBeat()` derivations. Start/Stop still go through `metronomeService`.
 - Make Settings signature edits write the configured signature (`settings/SettingsForm.tsx`): the form's displayed num/div come from the configured part — `songPartsService.parts().find(part => part.id === DEFAULT_PART_ID)?.signature ?? { num: DEFAULT_SIG_NUM, div: DEFAULT_SIG_DIV }` — and the num/div handlers merge the changed, validated field (existing `SUPPORTED_SIG_NUMS`/`SUPPORTED_SIG_DIVS` checks kept) and call `songService.updatePartSignature(DEFAULT_PART_ID, next)`. The sounding `signatureService` is no longer written by the UI at all (Transport pushes it at barlines/`loopStart`); the form may therefore legitimately show a queued signature that differs from Flash while playing. Tempo handlers/field are unchanged and stay live through the Transport tempo effect. When stopped, an edit applies on next start because `stop()` rewinds to the loop start and the first `processTimeline` pushes the rebuilt first measure's signature.
 - Transport loop-window timing guard: confirm (and, if the effect tracked the timeline memo directly, adjust) that the loop effect reapplies `loopStart`/`loopEnd` only when the loop toggles or at `loopStart` via `loopCount` — never on a bare timeline rebuild — so a mid-cycle signature edit cannot move `loopEnd` mid-cycle or jump the position. Schedules likewise re-arm from the rebuilt timeline only at `loopStart`/`jumpToTime` resets, per `resetSchedules`.
 - Verify Start/Stop UX against pause-plus-rewind semantics: Stop returns Flash to beat 1 of the (still sounding) signature; Start resumes from the loop start; existing labels, error alert, and disabled states are preserved. No count-in screen behaviour is added (pre-roll stays structural).
@@ -447,7 +457,7 @@ build(flash): Drive Flash from transport time and next-loop signatures.
 
 ### Next
 
-Write the self-contained instruction files for the five `PLANNING` iterations (starting with `port-music-time-foundation`), then delegate the iterations in dependency order.
+Delegate the `READY` iterations in dependency order: `port-music-time-foundation` → `port-timeline-services` → `port-transport-scheduler` → `rewire-metronome-consumer` → `wire-flash-settings-loop`.
 
 ---
 
