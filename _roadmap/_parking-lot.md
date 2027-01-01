@@ -4,8 +4,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## Ongoing
 
-- **Metro One MVP** — Phases 1 and 2 complete; Phase 3 in progress (Flash DONE; settings overlay DONE including `ui-review`; `consolidate-flash-tests` READY and unblocked) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
-- **Port Studio Service Layer** — `DONE` plan in `1-done` porting the Studio Sandbox timeline/scheduler (fixes beat-unit no-op).
+- **Metro One MVP** — Phases 1 and 2 complete; Phase 3 in progress (Flash DONE; settings overlay DONE including `ui-review`; Studio service-layer port DONE, fixed, and documented in stickfoo-metro knowledge; `consolidate-flash-tests` READY and unblocked — next) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
 
 ---
 
@@ -15,7 +14,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## PENDING
 
-- Which first: delegate `consolidate-flash-tests` or the `port-studio-service-layer` implementation?
+None.
 
 ## BLOCKER
 
@@ -27,3 +26,4 @@ None.
 
 - **Native wrapper selection** — remains TBD (tracked in the milestone).
 - **Upstream `onDiscard`** — revisit `deferDetachedDialogShow` when the fixed `@no-comply/standard-ui` release lands.
+- **Pre-extraction seams** — signature-push inversion, transport injection, folder-cycle break; recorded in stickfoo-metro `knowledge/design/workarounds-and-technical-debt.md`.

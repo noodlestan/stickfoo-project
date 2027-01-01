@@ -854,7 +854,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 ### Next
 
-Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Delegate `consolidate-flash-tests` (all iterations now unblocked). Plan: Port Studio Service Layer is `DONE`.
+Settings `ui-review` is complete and Plan: Implement Metronome Settings Overlay is `DONE`. Plan: Port Studio Service Layer is `DONE`, implemented, bug-fixed after listening tests, and documented in the stickfoo-metro knowledge base (design documents and ADR). Next: delegate `consolidate-flash-tests` (all iterations unblocked, now against the ported layer).
 
 ---
 
