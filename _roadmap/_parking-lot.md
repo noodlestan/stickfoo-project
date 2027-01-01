@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Refine Plan: Update Flash Knowledge (`DRAFT` in `6-plan`) — capture the final settings/screen model, then delegate it.
+- Delegate `update-flash-knowledge` iterations (`READY` in `3-now`) — capture the final settings/screen model in metro knowledge, then close Phase 3.
 
 ## PENDING
 
