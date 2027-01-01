@@ -2,7 +2,7 @@
 
 **ID:** `consolidate-flash-tests`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -119,18 +119,18 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                                                   | Status  |
-| ------------------------------------------------------------------------------------------ | ------- |
-| Iteration: Consolidate Beat-Space Coverage (inlined in iteration)                          | `READY` |
-| Iteration: Split Flash Playback Coverage (inlined in iteration)                            | `READY` |
-| Iteration: Consolidate Settings Coverage `./instructions/consolidate-settings-coverage.md` | `READY` |
-| Iteration: Consolidate Application Surface Coverage (inlined in iteration)                 | `READY` |
+| Iteration / Instructions                                                                   | Status |
+| ------------------------------------------------------------------------------------------ | ------ |
+| Iteration: Consolidate Beat-Space Coverage (inlined in iteration)                          | `DONE` |
+| Iteration: Split Flash Playback Coverage (inlined in iteration)                            | `DONE` |
+| Iteration: Consolidate Settings Coverage `./instructions/consolidate-settings-coverage.md` | `DONE` |
+| Iteration: Consolidate Application Surface Coverage (inlined in iteration)                 | `DONE` |
 
 ### Iteration: Consolidate Beat-Space Coverage
 
 **Id:** `consolidate-beat-space-coverage`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the `BeatSpaces` tests isolated and behaviour-specific so rendering and state regressions fail locally.
 
@@ -182,9 +182,9 @@ After executing:
 
 #### Commits:
 
-| ID                                | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| --------------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `consolidate-beat-space-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| --------------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `consolidate-beat-space-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `5d98219f41a55d76d75fa6bb817451fe73c48986` | `COMMITTED` |
 
 ##### Commit: `consolidate-beat-space-coverage`
 
@@ -208,7 +208,7 @@ test(flash): Consolidate beat-space rendering coverage.
 
 **Id:** `split-flash-playback-coverage`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Localise playback-synchronisation failures by splitting the combined beat-integration test into per-behaviour cases.
 
@@ -264,9 +264,9 @@ After executing:
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `split-flash-playback-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                              | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| ------------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `split-flash-playback-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `f1c4416ceb6ddea05feb6301736c146551289675` | `COMMITTED` |
 
 ##### Commit: `split-flash-playback-coverage`
 
@@ -289,7 +289,7 @@ test(flash): Split playback synchronisation coverage per behaviour.
 
 **Id:** `consolidate-settings-coverage`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Cover the editable Settings overlay end to end: open, edit BPM and time signature, apply to the reactive services, and close.
 
@@ -312,9 +312,9 @@ test(flash): Split playback synchronisation coverage per behaviour.
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `consolidate-settings-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                              | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| ------------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `consolidate-settings-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `4aa5dc133c9c25a8c307b30b5175c0261400ce20` | `COMMITTED` |
 
 ##### Commit: `consolidate-settings-coverage`
 
@@ -338,7 +338,7 @@ test(settings): Consolidate settings overlay coverage.
 
 **Id:** `consolidate-app-surface-coverage`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the application-shell tests focused per behaviour, with route, controls, and About navigation asserted separately.
 
@@ -392,9 +392,9 @@ After executing:
 
 #### Commits:
 
-| ID                                 | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ---------------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `consolidate-app-surface-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                 | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| ---------------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `consolidate-app-surface-coverage` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `880bf5fdc8f12823a8aae1f7b8e17898c6cfeb3d` | `COMMITTED` |
 
 ##### Commit: `consolidate-app-surface-coverage`
 
@@ -418,7 +418,7 @@ test(one): Consolidate application surface coverage.
 
 ### Next
 
-Delegate `consolidate-beat-space-coverage` and `split-flash-playback-coverage`, then `consolidate-settings-coverage` (needs `split-flash-playback-coverage`) and `consolidate-app-surface-coverage`. `implement-metronome-settings-overlay` is `DONE`, so no iteration is gated on it any longer.
+All four iterations are `DONE`: `consolidate-beat-space-coverage` → `split-flash-playback-coverage` → `consolidate-settings-coverage` → `consolidate-app-surface-coverage`.
 
 ### Blockers
 

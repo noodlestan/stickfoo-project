@@ -4,13 +4,13 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## Ongoing
 
-- **Metro One MVP** — Phases 1 and 2 complete; Phase 3 in progress (Flash DONE; settings overlay DONE including `ui-review`; Studio service-layer port DONE, fixed, and documented in stickfoo-metro knowledge; `consolidate-flash-tests` READY and unblocked — next) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
+- **Metro One MVP** — Phases 1 and 2 complete; Phase 3 in progress (Flash DONE; settings overlay DONE including `ui-review`; Studio service-layer port DONE, fixed, and documented in stickfoo-metro knowledge; Phase 3 tests consolidated (`consolidate-flash-tests` DONE); next is Plan: Update Flash Knowledge refinement) [Milestone: Metro One MVP](../plan/metro/apps/one/_roadmap/4-next/milestone-metro-one-mvp/milestone.md)
 
 ---
 
 ## ACTIONABLE
 
-- Delegate `consolidate-flash-tests` iterations in order (`consolidate-beat-space-coverage` then `split-flash-playback-coverage`, `consolidate-settings-coverage`, `consolidate-app-surface-coverage`) in delegator mode.
+- Refine Plan: Update Flash Knowledge (`DRAFT` in `6-plan`) — capture the final settings/screen model, then delegate it.
 
 ## PENDING
 
