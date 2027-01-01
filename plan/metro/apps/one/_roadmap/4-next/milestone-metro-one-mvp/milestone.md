@@ -247,7 +247,7 @@ Execution occurs from `$WORKSPACE/`; planning work is maintained in `$PROJECT/`,
 | 4     | Plan: Record MVP Decisions `$PROJECT/_backlog/1-done/plan-record-mvp-decisions/plan.md`                                        | `DONE`  |
 | 4     | Plan: Consolidate Application Architecture `$PROJECT/_backlog/1-done/plan-consolidate-application-architecture/plan.md`        | `DONE`  |
 | 4     | Plan: Refactor MVP Structure `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md`                                    | `DONE`  |
-| 4     | Plan: Consolidate MVP Test Coverage                                                                                            | `DRAFT` |
+| 4     | Plan: Consolidate MVP Test Coverage `$PROJECT/_backlog/6-plan/plan-consolidate-mvp-test-coverage/plan.md`                      | `DRAFT` |
 | 4     | Plan: Complete MVP Cleanup                                                                                                     | `DRAFT` |
 | 4     | Plan: Update MVP Knowledge                                                                                                     | `DRAFT` |
 
