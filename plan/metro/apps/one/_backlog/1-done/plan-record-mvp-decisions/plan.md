@@ -2,7 +2,7 @@
 
 **ID:** `record-mvp-decisions`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -103,15 +103,15 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 ## Items:
 
-| Iteration / Instructions                                                         | Status  |
-| -------------------------------------------------------------------------------- | ------- |
-| Iteration: Record Beat-One Decision `./instructions/record-beat-one-decision.md` | `READY` |
+| Iteration / Instructions                                                         | Status |
+| -------------------------------------------------------------------------------- | ------ |
+| Iteration: Record Beat-One Decision `./instructions/record-beat-one-decision.md` | `DONE` |
 
 ### Iteration: Record Beat-One Decision
 
 **Id:** `record-beat-one-decision`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Record the accepted beat-one measure-start sample decision in the UX design and application ADR.
 
@@ -132,9 +132,9 @@ Planning is maintained under `$PROJECT`; implementation evidence comes from `$ME
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| -------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `record-beat-one-decision` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch     | Policy   | Hash      | Status      |
+| -------------------------- | ---------------------------------- | -------- | --------- | ----------- |
+| `record-beat-one-decision` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `5726dd5` | `COMMITTED` |     |
 
 ##### Commit: `record-beat-one-decision`
 
@@ -157,7 +157,7 @@ docs(metro-one): Record beat-one sample decision for MVP.
 
 ### Next
 
-Delegate `record-beat-one-decision`.
+Plan complete. Next: draft Plan: Consolidate Application Architecture (Phase 4).
 
 ### Blockers
 

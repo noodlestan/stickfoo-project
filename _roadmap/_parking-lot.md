@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Delegate `record-beat-one-decision` (`READY` in `3-now`) — record the beat-one sample decision in metro knowledge.
+- Draft + refine Plan: Consolidate Application Architecture (Phase 4, outline in milestone) — audit boundaries/cross-layer deps, then delegate.
 
 ## PENDING
 

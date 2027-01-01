@@ -4,7 +4,7 @@
 
 **Iteration Id:** `record-beat-one-decision`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-record-mvp-decisions/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-record-mvp-decisions/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-record-mvp-decisions/instructions/record-beat-one-decision__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-record-mvp-decisions/instructions/record-beat-one-decision__report.md`.
 4. Generate the response and send it back to the delegator.
 5. Keep the response terse: done line, artefacts created/changed, commit hash. The full trail lives in the report file.
 
@@ -48,7 +48,7 @@ Record the accepted MVP decision that the measure-start sample replaces the ordi
 
 ## Mandatory Reading
 
-- `$PROJECT/_backlog/3-now/plan-record-mvp-decisions/plan.md` — Summary, iteration `record-beat-one-decision`, Findings, Decisions.
+- `$PROJECT/_backlog/1-done/plan-record-mvp-decisions/plan.md` — Summary, iteration `record-beat-one-decision`, Findings, Decisions.
 - `$APP/knowledge/design/ux-mvp.md` and `$APP/knowledge/adr/application.md` — the documents being updated (note the ADR's beat-one bullet currently only indexes this decision).
 - `$APP/src/app/audio/services/Metronome/createMetronomeService.ts` and `$APP/src/app/audio/services/Metronome/private/getMetronomeNotes.ts` — implemented note/sample selection to verify.
 - `$APP/src/app/audio/services/Sampler/createSamplerService.ts` — sampler readiness behaviour to verify.
