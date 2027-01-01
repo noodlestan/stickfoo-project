@@ -2,7 +2,7 @@
 
 **ID:** `complete-mvp-cleanup`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -113,23 +113,25 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 ## Items:
 
-| Iteration                                            | Status     |
-| ---------------------------------------------------- | ---------- |
-| Iteration: Remove Unused Dependencies                | `PLANNING` |
-| Iteration: Normalize Scripts and Configs             | `PLANNING` |
-| Iteration: Sweep Documentation Links and Assumptions | `PLANNING` |
+| Iteration                                            | Status  |
+| ---------------------------------------------------- | ------- |
+| Iteration: Remove Unused Dependencies                | `READY` |
+| Iteration: Normalize Scripts and Configs             | `READY` |
+| Iteration: Sweep Documentation Links and Assumptions | `READY` |
 
 ### Iteration: Remove Unused Dependencies
 
 **Id:** `remove-unused-dependencies`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Remove every dependency with no import, config, script, or guide consumer, and stop shipping the dev-tools UI in the production root, without changing behaviour.
 
 **Description:** Three manifest dependencies have zero consumers anywhere in `$METRO` (outside `node_modules`): `vite-plugin-solid-svg` (no `.svg` file exists; the Vite config registers only `solid()`), `@noodlestan/tsconfig` (no `tsconfig.json` extends it), and `@noodlestan/conventions-unit-tests` (duplicates `conventions-typescript-testing` and is referenced by neither guide). Separately, `@no-comply/solid-dev-tools` is imported only to render the no-op `DebugStyles` component in the UI root; its stylesheet scopes to `[data-debug]` surfaces, which the app never renders. Remove the manifest entries, the `DebugStyles` usage, and its Vite/layer traces; regenerate the single root lockfile. Each commit is independently green (`npm run ci` in `$APP` and at `$METRO`, plus `npm run peer:check`).
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/remove-unused-dependencies.md`
 
 **Changes:**
 
@@ -195,13 +197,15 @@ refactor(metro-one): Stop shipping dev-tools `DebugStyles` in the UI root.
 
 **Id:** `normalize-scripts-and-configs`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Give `start`/`preview` one composition path and align the app engine and Prettier-ignore config with the monorepo root, without renaming any turbo- or lefthook-referenced script.
 
 **Description:** The app `start` script duplicates the `build` body inline (`vite build && vite preview`) instead of composing the named `build` and `preview` scripts, so the three preview entries can drift. The app declares Node `>=22` while the root pins `^24.0.0` (`.nvmrc`, `packageManager`, `devEngines`), and the root `.prettierignore` lists two paths that do not exist (`.coverage/`, `env.d.ts`) while missing the real `coverage/` output. Normalize those three points and correct the root README script descriptions. No script is renamed or removed: root `turbo`/`dev`/`clean`/`lint`/`lint:fix`/`ci:root`/`ci`/`peer:check` and app `dev`/`preview`/`build`/`build:clean`/`test`/`test:ci`/`test:watch`/`lint`/`lint:fix`/`ci` are all referenced by `turbo.json`, `lefthook.yml`, the CI chains, or convention, and turbo task names must match package script names.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/normalize-scripts-and-configs.md`
 
 **Changes:**
 
@@ -244,13 +248,15 @@ configs(metro-one): Normalize app `start` script, engines, and Prettier ignores.
 
 **Id:** `sweep-documentation-links-and-assumptions`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Make every guide path, README claim, and knowledge reference resolve to the current paths, scripts, and symbols, and record the sanctioned workarounds against the installed releases — documentation and comment only.
 
 **Description:** The audit resolved all 53 relative links in `$APP/knowledge/**` (none broken), but backticked guide paths, READMEs, and verification prose have rotted: the root guide lists a conventions package that is not installed, the app README describes the planning repository's folders, the overview verification block runs a `test:unit` script that does not exist, and W8 still cites `@no-comply/standard-ui@0.0.11` while 0.0.13 is installed. Fix those references in place, refresh the W8 version wording (the workaround itself stays — see Decisions), and re-verify the testing count claim against CI output. Broader prose polish (Phase 1 labels beyond the verification heading, completing the `$APP/_guide.md` sections) is deferred to Plan: Update MVP Knowledge.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/sweep-documentation-links-and-assumptions.md`
 
 **Changes:**
 
@@ -295,7 +301,7 @@ docs(metro-one): Fix stale guide paths, app README, and verification commands.
 
 ### Next
 
-Write self-contained instructions for the three `PLANNING` iterations (`remove-unused-dependencies`, `normalize-scripts-and-configs`, `sweep-documentation-links-and-assumptions`) via the write-plan Write Instructions step. This refinement creates no instruction files.
+Delegate the three `READY` iterations in dependency order: `remove-unused-dependencies`, then `normalize-scripts-and-configs`, then `sweep-documentation-links-and-assumptions`.
 
 ### Blockers
 

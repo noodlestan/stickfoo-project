@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Draft + refine Plan: Complete MVP Cleanup (Phase 4, outline in milestone) — unused deps/files, script normalization, prototype-assumption sweep, then delegate.
+- Delegate `complete-mvp-cleanup` iterations (`READY` in `3-now`) — unused deps, script normalization, documentation-link sweep.
 
 ## PENDING
 
