@@ -751,7 +751,7 @@ Phase 1 and Phase 2 plan records, and the completed POC analysis plans, are capt
 
 - None.
 
-### Plan: Consolidate Application Architecture `$PROJECT/_backlog/6-plan/plan-consolidate-application-architecture/plan.md`
+### Plan: Consolidate Application Architecture
 
 **Status:** `DRAFT`
 
