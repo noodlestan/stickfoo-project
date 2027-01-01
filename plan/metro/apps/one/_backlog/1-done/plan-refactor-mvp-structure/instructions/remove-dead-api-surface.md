@@ -4,7 +4,7 @@
 
 **Iteration Id:** `remove-dead-api-surface`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/instructions/remove-dead-api-surface__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/instructions/remove-dead-api-surface__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `remove-dead-api-surface`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ This is iteration 1 of the 3-iteration plan **Refactor MVP Structure**. The prov
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/plan.md` — the plan being executed; read the Summary, iteration `remove-dead-api-surface`, its two commit blueprints, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md` — the plan being executed; read the Summary, iteration `remove-dead-api-surface`, its two commit blueprints, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -317,5 +317,5 @@ Execute from `$METRO`:
 - Verify `$APP` `npm run ci` passes after each commit, with the exact commands and counts recorded in the report.
 - Verify the production greps: no `shouldTrigger`, `goTo`, `isLooping`, `onSkip`, `skipListeners`, or `TIMELINE_NUM_TRAILING_MEASURES` hits in `$APP/src`; `TIMELINE_NUM_PRE_ROLL_MEASURES` still present in the constant, barrel, and `makePreRollMeasures.ts`.
 - Verify the two edited loop-start test cases pass with their loop-count, sounding-signature, and schedule-reset assertions unchanged.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/instructions/remove-dead-api-surface__report.md` with changed files, test evidence, both commit hashes, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/instructions/remove-dead-api-surface__report.md` with changed files, test evidence, both commit hashes, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.

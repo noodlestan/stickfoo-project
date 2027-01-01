@@ -4,7 +4,7 @@
 
 **Iteration Id:** `rename-beats-custom-property`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/instructions/rename-beats-custom-property__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/instructions/rename-beats-custom-property__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `rename-beats-custom-property`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ This is iteration 2 of the 3-iteration plan **Refactor MVP Structure**. It has n
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/plan.md` — the plan being executed; read the Summary, iteration `rename-beats-custom-property`, its commit blueprint, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md` — the plan being executed; read the Summary, iteration `rename-beats-custom-property`, its commit blueprint, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -226,5 +226,5 @@ Execute from `$METRO`:
 - Verify `$APP` `npm run ci` passes, with the exact commands and counts recorded in the report.
 - Verify the production greps: no exact `--beats` hits in `$APP/src`; `--__beats` occurs only in `BeatSpaces.tsx`, `BeatSpaces.module.scss`, and `BeatSpaces.test.tsx`.
 - Verify `BeatSpaces.test.tsx` passes unchanged apart from the renamed title/assertion — expectations (`'12'`, beat states, numbering) identical.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/instructions/rename-beats-custom-property__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/instructions/rename-beats-custom-property__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.

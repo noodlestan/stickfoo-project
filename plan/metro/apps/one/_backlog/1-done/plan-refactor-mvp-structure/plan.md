@@ -2,7 +2,7 @@
 
 **ID:** `refactor-mvp-structure`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -109,17 +109,17 @@ Planning is maintained under `$PROJECT`; implementation and verification are per
 
 ## Items:
 
-| Iteration                                          | Status  |
-| -------------------------------------------------- | ------- |
-| Iteration: Remove Dead API Surface                 | `READY` |
-| Iteration: Rename BeatSpaces Custom Property       | `READY` |
-| Iteration: Align Knowledge With Refactored Surface | `READY` |
+| Iteration                                          | Status |
+| -------------------------------------------------- | ------ |
+| Iteration: Remove Dead API Surface                 | `DONE` |
+| Iteration: Rename BeatSpaces Custom Property       | `DONE` |
+| Iteration: Align Knowledge With Refactored Surface | `DONE` |
 
 ### Iteration: Remove Dead API Surface
 
 **Id:** `remove-dead-api-surface`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Remove the proven-dead Transport and Timeline API surface deferred from the architecture consolidation, without changing playback behaviour.
 
@@ -190,7 +190,7 @@ refactor(timeline): Remove unused `TIMELINE_NUM_TRAILING_MEASURES`.
 
 **Id:** `rename-beats-custom-property`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Align the internal BeatSpaces custom property with the SCSS conventions-required `--__` prefix, per the milestone follow-up.
 
@@ -238,7 +238,7 @@ rename(flash): Rename `--beats` custom property to `--__beats`.
 
 **Id:** `align-knowledge-with-refactored-surface`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the `$APP` knowledge describe the post-refactor surface and record the sanctioned/deferred seams accurately.
 
@@ -290,7 +290,7 @@ docs(metro-one): Align knowledge with refactored MVP surface.
 
 ### Next
 
-Delegate iterations in dependency order: `remove-dead-api-surface`, then `rename-beats-custom-property`, then `align-knowledge-with-refactored-surface` (all `READY`).
+Plan complete. Next: draft Plan: Consolidate MVP Test Coverage (Phase 4).
 
 ### Blockers
 

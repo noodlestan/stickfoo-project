@@ -10,7 +10,7 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## ACTIONABLE
 
-- Delegate `refactor-mvp-structure` iterations (`READY` in `3-now`) — remove dead surface and rename the SCSS property without behaviour change.
+- Draft + refine Plan: Consolidate MVP Test Coverage (Phase 4, outline in milestone) — consolidate phase coverage into the standard commands, then delegate.
 
 ## PENDING
 

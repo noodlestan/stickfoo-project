@@ -4,7 +4,7 @@
 
 **Iteration Id:** `align-knowledge-with-refactored-surface`
 
-**Plan file:** `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/plan.md`
+**Plan file:** `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md`
 
 ## Before you Start
 
@@ -20,7 +20,7 @@ RULE: If a file listed under `## Mandatory Reading` cannot be read, execute the 
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/instructions/align-knowledge-with-refactored-surface__report.md`.
+3. Use the `render-template` skill (`$WORKSPACE/.agents/skills/render-template/SKILL.md`) with the `$DOMAINS/plans/templates/instructions-report.tart` template to render your report and write it to `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/instructions/align-knowledge-with-refactored-surface__report.md`.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `align-knowledge-with-refactored-surface`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -55,7 +55,7 @@ This is iteration 3 of the 3-iteration plan **Refactor MVP Structure**, and it d
 
 Plan and process:
 
-- `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/plan.md` — the plan being executed; read the Summary, iteration `align-knowledge-with-refactored-surface`, its commit blueprint, Findings, and Decisions.
+- `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/plan.md` — the plan being executed; read the Summary, iteration `align-knowledge-with-refactored-surface`, its commit blueprint, Findings, and Decisions.
 - `$WORKSPACE/_guide.md`
 - `$PROJECT/_guide.md`
 - `$METRO/_guide.md`
@@ -261,5 +261,5 @@ Execute from `$METRO`:
 - Verify `$APP` `npm run ci` passes, with the exact commands and counts recorded in the report.
 - Verify the knowledge greps: no `AudioProof` or exact-`--beats` hits in `$APP/knowledge`; `--__beats` only in `components.md` and `ux-mvp.md`; the D1 bullet no longer mentions Plan: Refactor MVP Structure; the D4 bullet names only `start()` and the `loopCount` effect as window call sites.
 - Verify only the four planned knowledge files changed in `$METRO` and no code under `$APP/src` changed.
-- Verify the report was written to `$PROJECT/_backlog/3-now/plan-refactor-mvp-structure/instructions/align-knowledge-with-refactored-surface__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
+- Verify the report was written to `$PROJECT/_backlog/1-done/plan-refactor-mvp-structure/instructions/align-knowledge-with-refactored-surface__report.md` with changed files, test evidence, commit hash, and blockers (`NONE` if none).
 - Report according to the "How to Report Back to the Delegator" instructions.
