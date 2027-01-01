@@ -2,7 +2,7 @@
 
 **ID:** `port-studio-service-layer`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -147,19 +147,19 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 ## Items:
 
-| Iteration / Instructions                                                                          | Status  |
-| ------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Port Music-Time Foundation `./instructions/port-music-time-foundation.md`              | `READY` |
-| Iteration: Port Timeline and Song Services `./instructions/port-timeline-services.md`             | `READY` |
-| Iteration: Port Transport Scheduler `./instructions/port-transport-scheduler.md`                  | `READY` |
-| Iteration: Rewire Metronome Consumer `./instructions/rewire-metronome-consumer.md`                | `READY` |
-| Iteration: Wire Flash and Settings to Transport Time `./instructions/wire-flash-settings-loop.md` | `READY` |
+| Iteration / Instructions                                                                          | Status |
+| ------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Port Music-Time Foundation `./instructions/port-music-time-foundation.md`              | `DONE` |
+| Iteration: Port Timeline and Song Services `./instructions/port-timeline-services.md`             | `DONE` |
+| Iteration: Port Transport Scheduler `./instructions/port-transport-scheduler.md`                  | `DONE` |
+| Iteration: Rewire Metronome Consumer `./instructions/rewire-metronome-consumer.md`                | `DONE` |
+| Iteration: Wire Flash and Settings to Transport Time `./instructions/wire-flash-settings-loop.md` | `DONE` |
 
 ### Iteration: Port Music-Time Foundation
 
 **Id:** `port-music-time-foundation`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Land the PoC musical-time vocabulary — types, frame constants, signature beat math, div-correct Tone conversions, and the pure Timeline lookups the utilities import — as tested pure modules with no playback behaviour change.
 
@@ -191,9 +191,9 @@ Planning is maintained under `$PROJECT`; implementation and package verification
 
 #### Commits:
 
-| ID                           | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ---------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `port-music-time-foundation` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                           | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| ---------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `port-music-time-foundation` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `6a151784617955b6814febbef9773cd38423dd78` | `COMMITTED` |
 
 ##### Commit: `port-music-time-foundation`
 
@@ -217,7 +217,7 @@ build(music-time): Port musical time types and utilities from Studio PoC.
 
 **Id:** `port-timeline-services`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Produce the PoC Timeline in Metro One: Song/SongParts data services, the signature track, and measure generation including pre-roll at the 100-quarter offset, plus the computed loop window — with no playback consumer yet.
 
@@ -248,9 +248,9 @@ build(music-time): Port musical time types and utilities from Studio PoC.
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| ------------------------ | ---------------------------------- | -------- | ----- | ---------- |
-| `port-timeline-services` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| ------------------------ | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `port-timeline-services` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `3ca2659f27154c01ecb41e6078a4917b2b787226` | `COMMITTED` |
 
 ##### Commit: `port-timeline-services`
 
@@ -274,7 +274,7 @@ build(timeline): Port Timeline and Song services from Studio PoC.
 
 **Id:** `port-transport-scheduler`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Replace the thin Transport wrapper with the PoC scheduler — signal store, quarter-note event tick, 32nd-note UI time refresh, schedule registry, timeline-computed looping, live tempo sync — and adapt the Metronome minimally to the new `schedule()` API in the same iteration so playback keeps clicking signature beats.
 
@@ -316,9 +316,9 @@ build(timeline): Port Timeline and Song services from Studio PoC.
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| -------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `port-transport-scheduler` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| -------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `port-transport-scheduler` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `f42ede0b9857d85e6f80ecaa618f04a79d6fa16c` | `COMMITTED` |
 
 ##### Commit: `port-transport-scheduler`
 
@@ -342,7 +342,7 @@ build(transport): Port timeline scheduler and looping from Studio PoC.
 
 **Id:** `rewire-metronome-consumer`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the Metronome a timeline consumer: scheduled per beat through `createTransportSchedule`, generating accent-pattern notes with div-aware subdivisions, ending the counter-wrap implementation.
 
@@ -376,9 +376,9 @@ build(transport): Port timeline scheduler and looping from Studio PoC.
 
 #### Commits:
 
-| ID                          | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| --------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `rewire-metronome-consumer` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                          | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| --------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `rewire-metronome-consumer` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `0c277c212c778bec33193f26ccde4da4036c1c2b` | `COMMITTED` |
 
 ##### Commit: `rewire-metronome-consumer`
 
@@ -402,7 +402,7 @@ build(metronome): Rewire Metronome as a transport-schedule consumer.
 
 **Id:** `wire-flash-settings-loop`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Point the UI at the new time source: Flash beats and bar position derive from `Transport.time` via the CurrentMeasure selector, and settings signature edits apply at the next loop while tempo stays live.
 
@@ -431,9 +431,9 @@ build(metronome): Rewire Metronome as a transport-schedule consumer.
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch     | Policy   | Hash  | Status     |
-| -------------------------- | ---------------------------------- | -------- | ----- | ---------- |
-| `wire-flash-settings-loop` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch     | Policy   | Hash                                       | Status      |
+| -------------------------- | ---------------------------------- | -------- | ------------------------------------------ | ----------- |
+| `wire-flash-settings-loop` | Stickfoo Metro / `$METRO` / `main` | `NOPUSH` | `257835dd6ecb0dc0f08aaf4abc48606a6005a315` | `COMMITTED` |
 
 ##### Commit: `wire-flash-settings-loop`
 
@@ -457,7 +457,7 @@ build(flash): Drive Flash from transport time and next-loop signatures.
 
 ### Next
 
-Delegate the `READY` iterations in dependency order: `port-music-time-foundation` → `port-timeline-services` → `port-transport-scheduler` → `rewire-metronome-consumer` → `wire-flash-settings-loop`.
+All five iterations are `DONE`: `port-music-time-foundation` → `port-timeline-services` → `port-transport-scheduler` → `rewire-metronome-consumer` → `wire-flash-settings-loop`.
 
 ---
 
@@ -514,6 +514,7 @@ Delegate the `READY` iterations in dependency order: `port-music-time-foundation
 - **Library extraction** — after the port proves the layers in Metro One, extract `music-time`, `timeline`, and `transport-scheduler` packages from the ported code (not from the pre-port thin wrappers).
 - **Count-in** — surface pre-roll measures as an optional count-in once the loop model is stable.
 - **Finite routines** — a practice routine that ends (post-roll end measure) instead of looping forever.
+- **Pre-extraction seams (architect review)** — inject the Tone transport instead of `getTransport()` inside the factory and drop import-time seeding in index singletons; invert the signature push (transport emits measure/loop events, the app owns the sounding store); move Timeline lookups and `getBeatsFromSignature` into the music-time core to break the `time` ↔ `services/Timeline`/`Signature` folder cycle; expose Transport's sounding snapshot for `CurrentMeasure` instead of the live timeline memo; honour stored loop start/end for Pattern Mode subranges and a true pause API (`stop()` is pause+rewind) for the pause/bar-counter roadmap; replace hard-coded subdivisions-by-`div` with a user setting and the hard-coded `DEFAULT_PART_ID` in Settings.
 
 ### Feedback
 
