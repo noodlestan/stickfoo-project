@@ -4,13 +4,14 @@ WIP tracker for actionable, pending, blocking, and follow-up work. Completed ite
 
 ## Ongoing
 
-- **Stickfoo Project roadmap** — coordinator milestone continues; Metro One MVP milestone is complete (`DONE` in `1-done`), next application milestone to be created (prototype) [Milestone: Stickfoo Project](3-now/milestone-one/milestone.md)
+- **Stickfoo Project roadmap** — coordinator milestone continues; Metro One MVP milestone is complete (`DONE` in `1-done`); feature cards refined in `knowledge/planning/roadmap.md` — next product milestone proposed: Metronome Essentials + Accents (debt-first) [Milestone: Stickfoo Project](3-now/milestone-one/milestone.md)
 
 ---
 
 ## ACTIONABLE
 
-- Create the separate prototype milestone (carried from the completed MVP milestone follow-ups) under the root roadmap.
+- Draft the next product milestone (Metronome Essentials + Accents) from the refined feature cards — debt plans first (`audio-services-provider`, `signature-push-inversion`), then `accents` toggle+defaults.
+- Create the prototype milestone (spike container: physical/LED visualisation earn-or-drop decisions) under the root roadmap.
 
 ## PENDING
 
